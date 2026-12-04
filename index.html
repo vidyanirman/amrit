@@ -425,7 +425,7 @@
   .asdg-build-orbit.orbit-a{transform:rotateX(68deg) rotateZ(-22deg);animation:asdg-build-orbit-a 7s linear infinite}
   .asdg-build-orbit.orbit-b{width:clamp(205px,44vw,290px);height:clamp(110px,22vw,145px);border-color:rgba(196,255,215,.24);transform:rotateX(68deg) rotateZ(64deg);animation:asdg-build-orbit-b 9s linear infinite}
   .asdg-build-depth{position:absolute;width:clamp(150px,32vw,210px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(22,214,105,.16),rgba(9,67,34,.06) 55%,transparent 72%);filter:blur(9px);animation:asdg-depth-pulse 3.5s ease-in-out infinite}
-  .asdg-build-logo{position:relative;z-index:2;width:clamp(205px,47vw,290px);height:auto;overflow:visible;filter:drop-shadow(0 0 16px rgba(36,231,112,.15));transform:rotateX(7deg) rotateY(-8deg);animation:asdg-logo-hover 5s ease-in-out infinite}
+  .asdg-build-logo{position:relative;z-index:2;width:clamp(205px,47vw,290px);height:clamp(190px,38vw,270px);object-fit:contain;overflow:visible;filter:drop-shadow(0 0 22px rgba(36,231,112,.3));transform:rotateX(7deg) rotateY(-8deg);animation:asdg-logo-hover 5s ease-in-out infinite}
   .asdg-logo-frame,.asdg-logo-a,.asdg-logo-s,.asdg-logo-baseline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
   .asdg-logo-frame{stroke:rgba(133,255,173,.6);stroke-width:1.4;filter:drop-shadow(0 0 5px #29e878)}
   .asdg-logo-a{stroke:url(#asdgStrokeA);stroke-width:8;filter:drop-shadow(0 0 9px rgba(44,255,128,.65))}
@@ -654,14 +654,7 @@
       <div class="asdg-build-grid-disc" aria-hidden="true"></div>
       <div class="asdg-build-orbit orbit-a" aria-hidden="true"></div><div class="asdg-build-orbit orbit-b" aria-hidden="true"></div>
       <div class="asdg-build-depth" aria-hidden="true"></div>
-      <svg class="asdg-build-logo" id="asdgBuildLogo" viewBox="0 0 260 190" role="img" aria-label="AS monogram being drawn">
-        <defs><linearGradient id="asdgStrokeA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8ffe5"/><stop offset=".48" stop-color="#3df28a"/><stop offset="1" stop-color="#0c9b4b"/></linearGradient><linearGradient id="asdgStrokeS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fff7"/><stop offset="1" stop-color="#8afab0"/></linearGradient></defs>
-        <path class="asdg-logo-frame" pathLength="1000" d="M48 17 H212 Q239 17 239 44 V146 Q239 173 212 173 H48 Q21 173 21 146 V44 Q21 17 48 17Z"/>
-        <path class="asdg-logo-a" pathLength="1000" d="M48 137 L91 49 Q96 39 101 49 L144 137 M66 105 H126"/>
-        <path class="asdg-logo-s" pathLength="1000" d="M207 65 C193 47 157 44 147 62 C132 89 198 91 198 119 C198 148 157 151 137 130"/>
-        <path class="asdg-logo-baseline" pathLength="1000" d="M55 153 H205"/>
-        <circle class="asdg-logo-node node-one" cx="91" cy="49" r="4"/><circle class="asdg-logo-node node-two" cx="207" cy="65" r="4"/><circle class="asdg-logo-node node-three" cx="137" cy="130" r="4"/>
-      </svg>
+      <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=7" alt="AS Digital Graphics official AS logo" decoding="async" fetchpriority="high">
       <div class="asdg-build-crosshair crosshair-one" aria-hidden="true"></div><div class="asdg-build-crosshair crosshair-two" aria-hidden="true"></div>
       <div class="asdg-build-dim dim-top" aria-hidden="true">AS / 001</div><div class="asdg-build-dim dim-bottom" aria-hidden="true">VECTOR IDENTITY</div>
     </div>
