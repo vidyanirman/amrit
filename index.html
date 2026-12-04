@@ -508,6 +508,31 @@
   @media(max-width:480px){.asdg-logo-disc{width:clamp(166px,54vw,205px)}}
   @media(prefers-reduced-motion:reduce){.asdg-logo-disc,.asdg-logo-disc:before,.asdg-logo-disc:after{animation:none!important}}
 
+  /* Premium mobile-safe intro polish */
+  .asdg-blueprint-intro{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:contain}
+  .asdg-blueprint-intro .asdg-build-content{position:relative;z-index:4;transform:translateZ(0)}
+  .asdg-logo-disc{outline:1px solid rgba(170,218,255,.14);outline-offset:8px}
+  .asdg-logo-disc:before{background:conic-gradient(from 0deg,transparent 0 68%,rgba(172,224,255,.85) 78%,transparent 88%);mask:radial-gradient(circle,transparent 63%,#000 65%);inset:-15px}
+  .asdg-logo-disc:after{inset:-27px;border-style:dotted;opacity:.8}
+  .asdg-logo-disc .asdg-build-logo{border-radius:50%}
+  .asdg-blueprint-intro .asdg-build-grid-disc{filter:drop-shadow(0 0 12px rgba(68,157,255,.2))}
+  .asdg-blueprint-intro .asdg-build-orbit{filter:drop-shadow(0 0 7px rgba(78,164,255,.25))}
+  .asdg-blueprint-intro .asdg-build-crosshair{box-shadow:0 0 14px rgba(101,181,255,.28)}
+  .asdg-blueprint-intro .asdg-build-label{color:#a8c9ed;text-shadow:0 0 16px rgba(61,145,255,.25)}
+  .asdg-blueprint-intro .asdg-build-loader .asdg-track{box-shadow:0 0 28px rgba(45,139,255,.25),0 0 0 7px rgba(67,147,255,.045)}
+  .asdg-blueprint-intro .asdg-build-loader .asdg-track:after{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(143,204,255,.16);pointer-events:none}
+  .asdg-replay-intro{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(110,183,255,.48);box-shadow:0 8px 28px rgba(0,0,0,.32),0 0 22px rgba(48,133,255,.13);padding:11px 16px}
+  .asdg-replay-intro:active{transform:scale(.96)}
+  @media(max-width:480px){
+    .asdg-blueprint-intro .asdg-build-content{width:100%;max-width:100%;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+    .asdg-blueprint-intro .asdg-logo-build-stage{height:clamp(220px,36dvh,300px)}
+    .asdg-logo-disc{width:clamp(154px,48vw,190px)}
+    .asdg-logo-disc:after{inset:-20px}
+    .asdg-blueprint-intro .asdg-build-loader{margin-top:5px}
+    .asdg-replay-intro{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  }
+  @media(prefers-reduced-motion:reduce){.asdg-blueprint-intro .asdg-build-grid-disc,.asdg-blueprint-intro .asdg-build-orbit{animation:none!important}}
+
 </style>
 
 <style id="founders-gallery-portal-card-style">
@@ -2157,6 +2182,17 @@
   };
   enterEarly?.addEventListener('click',exitIntro);
   replay?.addEventListener('click',startIntro);
+
+  // Mobile browsers may restore the page from BFCache on pull-to-refresh/back navigation.
+  // Re-run the intro when the restored page is shown, instead of leaving the old hidden state.
+  window.addEventListener('pagehide',()=>{
+    if(frameId){cancelAnimationFrame(frameId);frameId=null;}
+    clearTimeout(removeTimer);
+  });
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted)startIntro();
+  });
+
   startIntro();
 })();
 </script>
