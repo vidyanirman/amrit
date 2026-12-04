@@ -2178,14 +2178,20 @@
   };
   enterEarly?.addEventListener('click',exitIntro);
 
-  // Mobile browsers may restore the page from BFCache on pull-to-refresh/back navigation.
-  // Re-run the intro when the restored page is shown, instead of leaving the old hidden state.
+  // Keep the intro for a fresh website load only. When the browser restores
+  // this page from BFCache (for example, Back from a portal), skip the intro.
   window.addEventListener('pagehide',()=>{
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
     clearTimeout(removeTimer);
   });
   window.addEventListener('pageshow',event=>{
-    if(event.persisted)startIntro();
+    if(!event.persisted)return;
+    exited=true;
+    if(frameId){cancelAnimationFrame(frameId);frameId=null;}
+    clearTimeout(removeTimer);
+    intro.classList.add('hide');
+    document.body.classList.remove('asdg-intro-lock');
+    document.body.style.overflow='';
   });
 
   startIntro();
