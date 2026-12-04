@@ -336,7 +336,7 @@
 <style id="asdg-intro-style">
   :root{--asdg-bg:#030704;--asdg-green:#19d66b;--asdg-mint:#a0ffc3}
   .asdg-intro,.asdg-intro *{box-sizing:border-box}
-  body.asdg-intro-lock{overflow:hidden}
+  body.asdg-intro-lock{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto}
   .asdg-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(22,150,75,.19),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(11,61,31,.3),transparent 55%),linear-gradient(145deg,#020403,#07130b 55%,#020403);font-family:Inter,system-ui,Arial,sans-serif;color:#f2fff6;transition:opacity .9s ease,visibility .9s ease}
   .asdg-intro:before{content:"";position:absolute;width:min(90vw,760px);aspect-ratio:1;border:1px solid rgba(83,255,147,.08);border-radius:50%;box-shadow:0 0 100px rgba(25,214,107,.05),inset 0 0 90px rgba(25,214,107,.035);animation:asdg-orbit 18s linear infinite}
   .asdg-intro:after{content:"";position:absolute;width:min(72vw,590px);aspect-ratio:1;border:1px dashed rgba(100,255,160,.12);border-radius:50%;animation:asdg-orbit 28s linear infinite reverse}
@@ -509,7 +509,7 @@
   @media(prefers-reduced-motion:reduce){.asdg-logo-disc,.asdg-logo-disc:before,.asdg-logo-disc:after{animation:none!important}}
 
   /* Premium mobile-safe intro polish */
-  .asdg-blueprint-intro{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:contain}
+  .asdg-blueprint-intro{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior-y:auto;touch-action:pan-y pinch-zoom}
   .asdg-blueprint-intro .asdg-build-content{position:relative;z-index:4;transform:translateZ(0)}
   .asdg-logo-disc{outline:1px solid rgba(170,218,255,.14);outline-offset:8px}
   .asdg-logo-disc:before{background:conic-gradient(from 0deg,transparent 0 68%,rgba(172,224,255,.85) 78%,transparent 88%);mask:radial-gradient(circle,transparent 63%,#000 65%);inset:-15px}
@@ -2097,7 +2097,8 @@
       title.textContent=card.dataset.founderName||'Founder';
       viewer.classList.add('open');
       viewer.setAttribute('aria-hidden','false');
-      document.body.style.overflow='hidden';
+      document.body.style.overflowY='auto';
+    document.body.style.overscrollBehaviorY='auto';
       viewerImg.style.display='none';
       loading.style.display='block';
       loading.textContent='LOADING PHOTO…';
@@ -2122,7 +2123,8 @@
     clearTimeout(openTimer);
     viewer.classList.remove('open');
     viewer.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
+    document.body.style.overflowY='';
+    document.body.style.overscrollBehaviorY='';
   };
   viewer.querySelector('.founder-viewer-close').addEventListener('click',close);
   viewer.addEventListener('click',e=>{if(e.target===viewer)close();});
