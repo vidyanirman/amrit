@@ -709,6 +709,46 @@
   .instagram-services-portal:hover{border-color:#fb7185!important;box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 30px rgba(236,72,153,.17)!important}
 </style>
 
+
+<style id="vidyanirman-compact-portal-leadership-cards">
+  /* Compact Vidya Nirman visit panel with matching leadership cards beneath it. */
+  #vidyanirman-portal{padding-top:3.5rem!important;padding-bottom:3.5rem!important}
+  #vidyanirman-portal>.max-w-7xl{max-width:1120px}
+  #vidyanirman-portal .text-center.max-w-3xl{margin-bottom:2rem!important}
+  #vidyanirman-portal .portal-feature-card{max-width:1020px;margin:0 auto;grid-template-columns:.78fr 1.22fr;border-radius:22px}
+  #vidyanirman-portal .portal-card-art{min-height:275px}
+  #vidyanirman-portal .portal-card-copy{padding:clamp(20px,3vw,36px)}
+  #vidyanirman-portal .portal-card-copy h3{font-size:clamp(1.65rem,3vw,2.25rem)}
+  #vidyanirman-portal .portal-card-copy .portal-feature-list{gap:9px 12px;margin-top:17px}
+  #vidyanirman-portal .portal-card-copy .portal-feature-list span{font-size:11px}
+  #vidyanirman-portal .portal-card-copy .flex.flex-wrap.items-center.gap-4.mt-8{margin-top:22px}
+  .vn-leadership-row{width:min(100%,1020px);margin:18px auto 0;display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+  .vn-leader-card{position:relative;display:flex;align-items:center;gap:17px;min-width:0;padding:19px 21px;border:1px solid rgba(74,222,128,.25);border-radius:18px;background:linear-gradient(125deg,rgba(12,34,20,.98),rgba(5,12,8,.98));box-shadow:0 14px 38px rgba(0,0,0,.28);overflow:hidden}
+  .vn-leader-card:after{content:"";position:absolute;width:150px;height:150px;right:-65px;top:-85px;border-radius:50%;background:rgba(34,197,94,.12);filter:blur(22px);pointer-events:none}
+  .vn-leader-logo{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;padding:7px;border-radius:16px;border:1px solid rgba(134,239,172,.28);background:linear-gradient(145deg,#102719,#050a07);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .vn-leader-logo img{width:100%;height:100%;object-fit:contain}
+  .vn-leader-copy{position:relative;z-index:1;min-width:0}
+  .vn-leader-role{display:block;color:#86efac;font-size:9px;font-weight:900;letter-spacing:.17em;margin-bottom:5px}
+  .vn-leader-copy h3{color:#f0fdf4;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:900;line-height:1.2}
+  .vn-leader-copy p{color:#a9c0b0;font-size:11px;line-height:1.6;margin-top:7px}
+  .vn-founder-quotes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .vn-founder-quotes span{padding:5px 8px;border:1px solid rgba(74,222,128,.17);border-radius:8px;background:rgba(34,197,94,.07);color:#c9f7d5;font-size:9px;font-weight:650}
+  .vn-cofounder-card{justify-content:center}
+  .vn-cofounder-monogram{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#14532d,#07150c);border:1px solid rgba(134,239,172,.3);color:#dcfce7;font-size:17px;font-weight:950;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  @media(max-width:700px){
+    #vidyanirman-portal{padding-top:2.8rem!important;padding-bottom:2.8rem!important}
+    #vidyanirman-portal .portal-feature-card{grid-template-columns:1fr}
+    #vidyanirman-portal .portal-card-art{min-height:205px}
+    #vidyanirman-portal .portal-card-copy{padding:21px}
+    #vidyanirman-portal .portal-feature-list{grid-template-columns:1fr 1fr}
+    .vn-leadership-row{grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .vn-leader-card{padding:15px;gap:13px}
+    .vn-leader-logo{width:62px;height:62px;flex-basis:62px}
+    .vn-cofounder-card{justify-content:flex-start}
+  }
+  @media(max-width:380px){#vidyanirman-portal .portal-feature-list{grid-template-columns:1fr}.vn-leader-card{align-items:flex-start}.vn-leader-logo{width:54px;height:54px;flex-basis:54px}}
+</style>
+
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics logo construction intro">
@@ -1032,6 +1072,28 @@
               <span class="portal-url">vidyanirman.online</span>
             </div>
           </div>
+        </div>
+        <div class="vn-leadership-row" aria-label="Vidya Nirman leadership">
+          <article class="vn-leader-card vn-founder-card">
+            <div class="vn-leader-logo"><img src="./logo.png?v=8" alt="AS Digital Graphics logo" loading="lazy"></div>
+            <div class="vn-leader-copy">
+              <span class="vn-leader-role">FOUNDER · VIDYA NIRMAN</span>
+              <h3>Amrit Singh</h3>
+              <p>Building learning experiences with curiosity, creativity and purpose.</p>
+              <div class="vn-founder-quotes">
+                <span>“Learn today. Lead tomorrow.”</span>
+                <span>“Ideas grow when learning never stops.”</span>
+              </div>
+            </div>
+          </article>
+          <article class="vn-leader-card vn-cofounder-card">
+            <div class="vn-cofounder-monogram" aria-hidden="true">YP</div>
+            <div class="vn-leader-copy">
+              <span class="vn-leader-role">CO-FOUNDER · VIDYA NIRMAN</span>
+              <h3>Yatharth Prakash Yadav</h3>
+              <p>Supporting the vision and growth of the learning platform.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
