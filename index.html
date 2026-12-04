@@ -496,6 +496,18 @@
   .asdg-replay-intro.visible{display:flex}
   @media(max-width:480px){.asdg-build-content{padding:10px 7px}.asdg-logo-build-stage{height:260px}.asdg-blueprint-corner{width:22px;height:22px}}
 
+  /* Official logo sits inside a dimensional animated circular badge. */
+  .asdg-logo-disc{position:relative;z-index:3;width:clamp(178px,39vw,238px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;isolation:isolate;background:radial-gradient(circle at 32% 23%,rgba(255,255,255,.20),transparent 30%),radial-gradient(circle at 50% 55%,#12396b 0%,#071a36 58%,#030b19 100%);border:1px solid rgba(153,207,255,.72);box-shadow:inset 0 0 26px rgba(89,165,255,.24),inset -15px -18px 30px rgba(0,0,0,.52),0 0 34px rgba(42,139,255,.28),0 20px 55px rgba(0,0,0,.48);animation:asdg-logo-disc-float 4.8s ease-in-out infinite}
+  .asdg-logo-disc:before,.asdg-logo-disc:after{content:"";position:absolute;inset:-12px;border-radius:50%;pointer-events:none}
+  .asdg-logo-disc:before{border:2px solid transparent;border-top-color:#8bcaff;border-right-color:rgba(87,165,255,.72);box-shadow:0 0 17px rgba(59,150,255,.32);animation:asdg-logo-disc-spin 5.5s linear infinite}
+  .asdg-logo-disc:after{inset:-22px;border:1px dashed rgba(120,190,255,.38);box-shadow:0 0 20px rgba(48,132,255,.12);animation:asdg-logo-disc-spin 13s linear infinite reverse}
+  .asdg-blueprint-intro .asdg-build-logo{width:78%;height:78%;max-width:none;object-fit:contain;position:relative;z-index:2;transform:none;animation:none;filter:drop-shadow(0 5px 13px rgba(0,0,0,.42)) drop-shadow(0 0 16px rgba(103,181,255,.24))}
+  .asdg-blueprint-intro.build-complete .asdg-logo-disc{box-shadow:inset 0 0 30px rgba(89,165,255,.32),0 0 48px rgba(42,139,255,.48),0 20px 55px rgba(0,0,0,.48)}
+  @keyframes asdg-logo-disc-spin{to{transform:rotate(360deg)}}
+  @keyframes asdg-logo-disc-float{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-7px) rotateX(4deg)}}
+  @media(max-width:480px){.asdg-logo-disc{width:clamp(166px,54vw,205px)}}
+  @media(prefers-reduced-motion:reduce){.asdg-logo-disc,.asdg-logo-disc:before,.asdg-logo-disc:after{animation:none!important}}
+
 </style>
 
 <style id="founders-gallery-portal-card-style">
@@ -688,7 +700,9 @@
       <div class="asdg-build-grid-disc" aria-hidden="true"></div>
       <div class="asdg-build-orbit orbit-a" aria-hidden="true"></div><div class="asdg-build-orbit orbit-b" aria-hidden="true"></div>
       <div class="asdg-build-depth" aria-hidden="true"></div>
-      <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=7" alt="AS Digital Graphics official AS logo" decoding="async" fetchpriority="high">
+      <div class="asdg-logo-disc" aria-label="AS Digital Graphics logo in animated circular frame">
+        <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=8" alt="AS Digital Graphics official AS logo" decoding="async" fetchpriority="high">
+      </div>
       <div class="asdg-build-crosshair crosshair-one" aria-hidden="true"></div><div class="asdg-build-crosshair crosshair-two" aria-hidden="true"></div>
       <div class="asdg-build-dim dim-top" aria-hidden="true">AS / 001</div><div class="asdg-build-dim dim-bottom" aria-hidden="true">VECTOR IDENTITY</div>
     </div>
@@ -2096,6 +2110,7 @@
   const intro=document.getElementById('asdgIntro');
   if(!intro)return;
   const bar=document.getElementById('asdgProgress');
+  const track=intro.querySelector('.asdg-track');
   const percent=document.getElementById('asdgPercent');
   const status=document.getElementById('asdgStatus');
   const enterEarly=document.getElementById('asdgEnterEarly');
@@ -2106,6 +2121,7 @@
     if(exited)return;
     exited=true;
     clearTimeout(removeTimer);
+    if(frameId){cancelAnimationFrame(frameId);frameId=null;}
     intro.classList.add('hide');
     document.body.classList.remove('asdg-intro-lock');
     document.body.style.overflow='';
@@ -2115,7 +2131,7 @@
     if(exited||!intro.isConnected)return;
     const value=Math.min(100,Math.round(((now-startTime)/5600)*100));
     percent.textContent=value+'%';
-    bar.style.setProperty('--load-angle',(value*3.6)+'deg');
+    track?.style.setProperty('--load-angle',(value*3.6)+'deg');
     const current=[...messages].reverse().find(([threshold])=>value>=threshold);
     if(current)status.textContent=current[1];
     if(value<100){frameId=requestAnimationFrame(frame);return;}
@@ -2131,7 +2147,10 @@
     document.body.classList.add('asdg-intro-lock');
     document.body.style.overflow='hidden';
     percent.textContent='0%';
-    bar.style.setProperty('--load-angle','0deg');
+    if(track)track.style.setProperty('--load-angle','0deg');
+    if(bar){bar.style.width='0%';bar.style.transition='none';}
+    void intro.offsetWidth;
+    if(bar)requestAnimationFrame(()=>{bar.style.transition='width .08s linear';});
     status.textContent=messages[0][1];
     startTime=performance.now();
     frameId=requestAnimationFrame(frame);
