@@ -747,6 +747,23 @@
     .vn-cofounder-card{justify-content:flex-start}
   }
   @media(max-width:380px){#vidyanirman-portal .portal-feature-list{grid-template-columns:1fr}.vn-leader-card{align-items:flex-start}.vn-leader-logo{width:54px;height:54px;flex-basis:54px}}
+
+  .vn-brand-feature-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,1020px);min-height:190px;margin:18px auto 0;padding:28px 34px;display:flex;align-items:center;justify-content:center;gap:28px;border:1px solid rgba(74,222,128,.3);border-radius:22px;background:linear-gradient(115deg,#07130b 0%,#102719 48%,#050b07 100%);box-shadow:0 18px 48px rgba(0,0,0,.3)}
+  .vn-brand-feature-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 25% 50%,rgba(34,197,94,.2),transparent 35%),linear-gradient(110deg,transparent 30%,rgba(134,239,172,.08),transparent 70%);animation:vn-brand-shimmer 5s ease-in-out infinite}
+  .vn-brand-logo-motion{position:relative;z-index:2;width:116px;height:116px;flex:0 0 116px;padding:9px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#173c25,#030805);border:1px solid rgba(134,239,172,.55);box-shadow:0 0 0 7px rgba(34,197,94,.07),0 0 34px rgba(34,197,94,.22);animation:vn-brand-float 3.6s ease-in-out infinite}
+  .vn-brand-logo-motion:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(134,239,172,.42);border-radius:50%;animation:vn-brand-ring 3.2s ease-out infinite}
+  .vn-brand-logo-motion img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+  .vn-brand-feature-copy{position:relative;z-index:2;text-align:left}
+  .vn-brand-eyebrow{color:#86efac;font-size:10px;font-weight:900;letter-spacing:.22em}
+  .vn-brand-feature-copy h3{margin-top:7px;color:#f0fdf4;font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:950;letter-spacing:-.035em}
+  .vn-brand-feature-copy p{margin-top:7px;color:#b6d3bf;font-size:13px}
+  .vn-brand-orbit{position:absolute;z-index:0;width:230px;height:230px;border:1px solid rgba(74,222,128,.12);border-radius:50%;pointer-events:none}
+  .vn-brand-orbit-one{right:-65px;top:-125px}.vn-brand-orbit-two{left:-130px;bottom:-165px;width:300px;height:300px}
+  @keyframes vn-brand-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  @keyframes vn-brand-ring{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+  @keyframes vn-brand-shimmer{0%,100%{opacity:.55}50%{opacity:1}}
+  @media(max-width:600px){.vn-brand-feature-card{min-height:170px;padding:23px 16px;gap:17px;border-radius:18px}.vn-brand-logo-motion{width:88px;height:88px;flex-basis:88px}.vn-brand-feature-copy h3{font-size:1.35rem}.vn-brand-feature-copy p{font-size:11px}}
+  @media(max-width:360px){.vn-brand-feature-card{gap:12px;padding:18px 12px}.vn-brand-logo-motion{width:72px;height:72px;flex-basis:72px}.vn-brand-feature-copy h3{font-size:1.15rem}}
 </style>
 
 </head>
@@ -1073,29 +1090,19 @@
             </div>
           </div>
         </div>
-        <div class="vn-leadership-row" aria-label="Vidya Nirman leadership">
-          <article class="vn-leader-card vn-founder-card">
-            <div class="vn-leader-logo"><img src="./logo.png?v=8" alt="AS Digital Graphics logo" loading="lazy"></div>
-            <div class="vn-leader-copy">
-              <span class="vn-leader-role">FOUNDER · VIDYA NIRMAN</span>
-              <h3>Amrit Singh</h3>
-              <p>Building learning experiences with curiosity, creativity and purpose.</p>
-              <div class="vn-founder-quotes">
-                <span>“Learn today. Lead tomorrow.”</span>
-                <span>“Ideas grow when learning never stops.”</span>
-              </div>
-            </div>
-          </article>
-          <article class="vn-leader-card vn-cofounder-card">
-            <div class="vn-cofounder-monogram" aria-hidden="true">YP</div>
-            <div class="vn-leader-copy">
-              <span class="vn-leader-role">CO-FOUNDER · VIDYA NIRMAN</span>
-              <h3>Yatharth Prakash Yadav</h3>
-              <p>Supporting the vision and growth of the learning platform.</p>
-            </div>
-          </article>
+        <div class="vn-brand-feature-card" aria-label="AS Digital Graphics brand feature">
+          <div class="vn-brand-logo-motion">
+            <img src="./logo.png?v=8" alt="AS Digital Graphics logo" loading="lazy">
+          </div>
+          <div class="vn-brand-feature-copy">
+            <span class="vn-brand-eyebrow">CREATED WITH VISION</span>
+            <h3>AS Digital Graphics</h3>
+            <p>Ideas into identity. Creativity into impact.</p>
+          </div>
+          <span class="vn-brand-orbit vn-brand-orbit-one"></span>
+          <span class="vn-brand-orbit vn-brand-orbit-two"></span>
         </div>
-      </div>
+            </div>
     </section>
 
     <!-- AS Digital Graphics: Creative Hub Portal Dashboard -->
