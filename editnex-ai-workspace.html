@@ -10,9 +10,9 @@
 <style>
 :root{color-scheme:dark;--bg:#06110a;--panel:#0b1b11;--panel2:#102719;--line:rgba(115,231,153,.14);--green:#35d06f;--mint:#8bf0b0;--text:#effcf2;--muted:#8ca995}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 16% -10%,rgba(25,154,75,.24),transparent 40%),radial-gradient(ellipse at 95% 100%,rgba(12,105,62,.22),transparent 38%),linear-gradient(135deg,#030a06,#07180e 52%,#041009);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+html{height:100%;overflow:hidden} body{margin:0;height:100%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 16% -10%,rgba(25,154,75,.24),transparent 40%),radial-gradient(ellipse at 95% 100%,rgba(12,105,62,.22),transparent 38%),linear-gradient(135deg,#030a06,#07180e 52%,#041009);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 button,textarea{font:inherit}
-.shell{width:min(1500px,100%);min-height:100vh;margin:auto;padding:18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}
+.shell{width:min(1500px,100%);height:100dvh;min-height:0;margin:auto;padding:18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}
 .sidebar,.workspace{border:1px solid var(--line);background:linear-gradient(155deg,rgba(12,30,18,.96),rgba(6,18,11,.96));box-shadow:0 24px 80px #0005;border-radius:25px}
 .sidebar{padding:22px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{display:flex;align-items:center;gap:12px;padding:2px 4px}
@@ -24,12 +24,12 @@ button,textarea{font:inherit}
 .nav-item{padding:11px 12px;border-radius:12px;color:#c5dccb;font-size:13px;background:#ffffff06;border:1px solid transparent}
 .nav-item.active{background:#143a22;border-color:#4acb7a30;color:#e5ffed}
 .sidebar-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);color:#7e9b86;font-size:11px}
-.workspace{min-height:calc(100vh - 36px);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.workspace{height:calc(100dvh - 36px);min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .topbar{height:76px;flex:none;padding:0 27px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#07160d9c}
 .top-title{font-weight:800;letter-spacing:.3px}.top-sub{font-size:11px;color:#86a892;margin-top:2px}
 .live{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;border:1px solid #39bd6a45;background:#12351f;color:#a9f2bf;font-size:11px;font-weight:700}
 .live i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;display:block}
-.main{width:min(850px,100%);margin:0 auto;padding:35px 26px 22px;flex:1;display:flex;flex-direction:column}
+.main{width:min(850px,100%);margin:0 auto;padding:35px 26px 22px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 30px;padding-top:10px}
 .hero-logo{width:76px;height:76px;object-fit:contain;padding:9px;border-radius:24px;background:linear-gradient(145deg,#153d24,#0b2515);border:1px solid #55d78345;box-shadow:0 12px 45px #16a34a24;margin-bottom:18px}
 .eyebrow{color:#82d99c;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:9px}
@@ -47,7 +47,7 @@ h1 span{background:linear-gradient(90deg,#d1fae0,#5ce58b,#a7f3c0);background-cli
 .message.user .avatar{background:#1b3d2a;color:#b7f7ca;font-size:11px;font-weight:800}
 .bubble{padding:12px 15px;border:1px solid var(--line);border-radius:5px 16px 16px 16px;background:#102319;color:#e5f6e9;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 8px 24px #0002}
 .message.user .bubble{border-radius:16px 5px 16px 16px;background:linear-gradient(135deg,#17472a,#10351f);border-color:#4acb7a35}
-.composer-area{padding:16px 24px 20px;border-top:1px solid var(--line);background:rgba(4,14,8,.82)}
+.composer-area{flex:none;padding:16px 24px max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(4,14,8,.82)}
 .composer{width:min(850px,100%);margin:auto;display:flex;align-items:flex-end;gap:10px;padding:10px 11px 10px 17px;border:1px solid #3cae654d;border-radius:18px;background:#0c2114;box-shadow:0 10px 36px #0004}
 .composer:focus-within{border-color:#58db84a8;box-shadow:0 0 0 3px #22c55e12,0 12px 36px #0004}
 textarea{flex:1;min-width:0;resize:none;max-height:150px;min-height:28px;border:0;outline:0;background:transparent;color:#effcf2;padding:4px 0;line-height:1.5}
@@ -55,20 +55,53 @@ textarea::placeholder{color:#789582}
 .send{width:43px;height:43px;flex:none;border:0;border-radius:13px;background:linear-gradient(145deg,#65e88f,#1da653 75%,#117443);color:#041109;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px #22c55e30;transition:.2s}
 .send:hover{transform:translateY(-2px);filter:brightness(1.08)}.send:disabled{opacity:.45;cursor:wait;transform:none}
 .hint{text-align:center;color:#668572;font-size:10px;margin:9px 0 0}
-@media(max-width:760px){.shell{display:block;padding:8px}.sidebar{display:none}.workspace{min-height:calc(100dvh - 16px);border-radius:19px}.topbar{height:66px;padding:0 16px}.main{padding:25px 14px 15px}.welcome{margin-top:auto}.suggestions{grid-template-columns:1fr;gap:8px;margin-top:22px}.suggestion{min-height:58px}.composer-area{padding:12px 11px 14px}.hero-logo{width:66px;height:66px}.live{font-size:10px;padding:6px 9px}}
+ .menu-toggle{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#102719;color:#dfffea;font-size:19px;cursor:pointer;margin-right:10px}
+.history-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.history-item{display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:1px solid transparent;border-radius:11px;background:transparent;color:#aac5b2;text-align:left;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item:hover,.history-item.active{background:#143a22;border-color:#4acb7a30;color:#edfff1}
+.history-item span{overflow:hidden;text-overflow:ellipsis}
+.sidebar-backdrop{display:none}
+@media(max-width:760px){
+ html,body{height:100%;overflow:hidden}
+ .shell{display:block;padding:0;height:100dvh;min-height:0}
+ .sidebar{display:flex;position:fixed;z-index:30;inset:0 auto 0 0;width:min(84vw,310px);height:100dvh;border-radius:0 22px 22px 0;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 70px #0009}
+ body.sidebar-open .sidebar{transform:translateX(0)}
+ .sidebar-backdrop{display:block;position:fixed;z-index:29;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s}
+ body.sidebar-open .sidebar-backdrop{opacity:1;pointer-events:auto}
+ .workspace{height:100dvh;min-height:0;border:0;border-radius:0}
+ .topbar{height:62px;padding:0 12px;justify-content:flex-start}
+ .topbar-left{display:flex;align-items:center;min-width:0}
+ .topbar-right{margin-left:auto}
+ .menu-toggle{display:block;flex:none}
+ .main{padding:18px 13px 18px;width:100%;min-height:0}
+ .welcome{margin:auto auto 24px;padding-top:8px}
+ .suggestions{grid-template-columns:1fr;gap:8px;margin-top:19px}
+ .suggestion{min-height:54px;padding:10px 13px}
+ .messages{padding:4px 0 16px}
+ .message{max-width:96%}
+ .composer-area{padding:10px 10px max(10px,env(safe-area-inset-bottom));}
+ .composer{padding:8px 9px 8px 13px;gap:8px;border-radius:16px}
+ textarea{font-size:16px;max-height:112px}
+ .send{width:40px;height:40px}
+ .hint{font-size:9px;margin-top:6px}
+ .hero-logo{width:62px;height:62px}
+ .live{font-size:9px;padding:6px 8px}
+}
+
 @media(prefers-reduced-motion:no-preference){.hero-logo{animation:softGlow 4s ease-in-out infinite alternate}@keyframes softGlow{to{box-shadow:0 14px 48px #22c55e38;transform:translateY(-2px)}}}
 </style>
 </head>
 <body>
 <div class="shell">
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <aside class="sidebar">
  <div class="brand"><img src="logo.png" alt="AS Digital Graphics logo"><div><div class="brand-name">EDITNEX AI</div><div class="brand-sub">BY AS DIGITAL GRAPHICS</div></div></div>
- <button class="new-chat" id="newChat">＋ &nbsp; Start a new chat</button>
- <div><div class="side-heading">WORKSPACE</div><div class="nav-item active">✦ &nbsp; AI Assistant</div></div>
+ <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>
+ <div><div class="side-heading">PAST CHATS</div><div class="history-list" id="historyList"><div class="nav-item">Your conversations will appear here</div></div></div>
  <div class="sidebar-foot">A smarter space for ideas, learning and creativity.</div>
 </aside>
 <main class="workspace">
- <header class="topbar"><div><div class="top-title">EDITNEX AI <span style="color:#72e99a">2.0</span></div><div class="top-sub">Your intelligent creative workspace</div></div><div class="live"><i></i> ONLINE</div></header>
+ <header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menuToggle" aria-label="Open chat history">☰</button><div><div class="top-title">EDITNEX AI <span style="color:#72e99a">2.0</span></div><div class="top-sub">Your intelligent creative workspace</div></div></div><div class="live topbar-right"><i></i> ONLINE</div></header>
  <section class="main">
   <div class="welcome" id="welcome">
    <img class="hero-logo" src="logo.png" alt="AS Digital Graphics">
@@ -92,15 +125,22 @@ textarea::placeholder{color:#789582}
 </div>
 <script>
 const API_URL="https://editnex-ai.onrender.com/api/chat";
-const form=document.getElementById("chatForm"),input=document.getElementById("prompt"),messages=document.getElementById("messages"),welcome=document.getElementById("welcome"),send=document.getElementById("send");
-const history=[];let busy=false;
-function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else{avatar.textContent="YOU"}const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(avatar,bubble);messages.append(row);row.scrollIntoView({behavior:"smooth",block:"end"});return bubble}
-async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20)}catch(error){pending.textContent=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.")}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
-form.addEventListener("submit",e=>{e.preventDefault();submitMessage()});
-input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitMessage()}});
-input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"});
+const form=document.getElementById("chatForm"),input=document.getElementById("prompt"),messages=document.getElementById("messages"),welcome=document.getElementById("welcome"),send=document.getElementById("send"),historyList=document.getElementById("historyList");
+const STORE_KEY="editnex_ai_conversations_v1";let conversations=loadConversations(),activeId=null,history=[],busy=false;
+function loadConversations(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch{return[]}}
+function saveConversations(){try{localStorage.setItem(STORE_KEY,JSON.stringify(conversations))}catch{}}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function closeSidebar(){document.body.classList.remove("sidebar-open")}
+function renderHistory(){historyList.replaceChildren();if(!conversations.length){const empty=document.createElement("div");empty.className="nav-item";empty.textContent="No past chats yet";historyList.append(empty);return}conversations.slice().reverse().forEach(chat=>{const b=document.createElement("button");b.className="history-item"+(chat.id===activeId?" active":"");b.type="button";b.title=chat.title;const ic=document.createElement("span");ic.textContent="◷";const label=document.createElement("span");label.textContent=chat.title;b.append(ic,label);b.addEventListener("click",()=>openConversation(chat.id));historyList.append(b)})}
+function newConversation(){if(busy)return;activeId=null;history=[];messages.replaceChildren();welcome.hidden=false;welcome.style.display="block";input.value="";input.style.height="auto";renderHistory();closeSidebar();input.focus()}
+function ensureConversation(firstMessage){if(activeId)return conversations.find(x=>x.id===activeId);const chat={id:makeId(),title:firstMessage.slice(0,42)+(firstMessage.length>42?"…":""),messages:[],updated:Date.now()};conversations.push(chat);activeId=chat.id;renderHistory();return chat}
+function openConversation(id){if(busy)return;const chat=conversations.find(x=>x.id===id);if(!chat)return;activeId=id;history=chat.messages.filter(m=>m.role==="user"||m.role==="assistant").slice(-20);messages.replaceChildren();welcome.style.display="none";welcome.hidden=true;chat.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();closeSidebar()}
+function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else avatar.textContent="YOU";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(avatar,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;return bubble}
+async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
+form.addEventListener("submit",e=>{e.preventDefault();submitMessage()});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitMessage()}});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,112)+"px"});
 document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{input.value=btn.querySelector("small").textContent;input.focus()}));
-document.getElementById("newChat").addEventListener("click",()=>{if(busy)return;messages.replaceChildren();history.length=0;welcome.hidden=false;welcome.style.display="block";input.value="";input.focus()});
+document.getElementById("newChat").addEventListener("click",newConversation);document.getElementById("menuToggle").addEventListener("click",()=>document.body.classList.toggle("sidebar-open"));document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);
+renderHistory();
 </script>
 </body>
 </html>
