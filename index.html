@@ -910,6 +910,13 @@
 @media(max-width:480px){#asdgIntro .asdg-new-content{width:94vw;padding:8px 4px}#asdgIntro .asdg-new-kicker{font-size:8px;letter-spacing:.16em;gap:8px}#asdgIntro .asdg-new-logo-wrap{width:min(78vw,270px);height:min(32vh,245px);min-height:165px;margin-top:14px}#asdgIntro .asdg-new-title{font-size:clamp(23px,7vw,32px)}#asdgIntro .asdg-new-subtitle{font-size:7px;letter-spacing:.17em}#asdgIntro .asdg-new-loader{margin-top:25px}#asdgIntro .asdg-enter-early{width:min(82vw,290px);min-width:0;padding:14px 18px}}
 @media(max-height:650px){#asdgIntro .asdg-new-content{padding:4px}#asdgIntro .asdg-new-logo-wrap{height:28vh;min-height:130px;margin-top:8px}#asdgIntro .asdg-new-loader{margin-top:15px}#asdgIntro .asdg-enter-early{margin-top:14px!important;padding:11px 20px!important}#asdgIntro .asdg-new-footnote{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){#asdgIntro *,#asdgIntro *:before,#asdgIntro *:after{animation:none!important;transition:none!important}}
+
+/* Center the live percentage inside the filling progress bar */
+#asdgIntro .asdg-new-loader-meta{margin-bottom:9px!important}
+#asdgIntro .asdg-track{height:25px!important;border-radius:5px!important;overflow:hidden!important;isolation:isolate}
+#asdgIntro .asdg-progress{position:absolute!important;left:0!important;top:0!important;height:100%!important;min-width:0!important;z-index:1;background:linear-gradient(90deg,#087d3b 0%,#20c968 58%,#9bffc0 100%)!important;box-shadow:0 0 18px rgba(57,233,130,.62)!important}
+#asdgIntro .asdg-percent-inside{position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#effff4!important;font:800 12px/1 ui-monospace,monospace!important;letter-spacing:.05em!important;text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.45)!important;pointer-events:none!important;font-variant-numeric:tabular-nums!important}
+
 </style>
 </head>
 <body class="overflow-x-hidden antialiased">
@@ -924,8 +931,8 @@
     <h1 class="asdg-new-title">AS DIGITAL <span>GRAPHICS</span></h1>
     <p class="asdg-new-subtitle">CREATIVE STUDIO · DESIGN · DIGITAL EXPERIENCE</p>
     <div class="asdg-new-loader">
-      <div class="asdg-new-loader-meta"><span id="asdgStatus">Preparing your experience</span><strong id="asdgPercent">0%</strong></div>
-      <div class="asdg-track"><div class="asdg-progress" id="asdgProgress"></div></div>
+      <div class="asdg-new-loader-meta"><span id="asdgStatus">Preparing your experience</span></div>
+      <div class="asdg-track"><div class="asdg-progress" id="asdgProgress"></div><strong id="asdgPercent" class="asdg-percent-inside">0%</strong></div>
       <div class="asdg-new-loader-foot"><span>SYSTEM INITIALIZATION</span><span>100% READY</span></div>
     </div>
     <button class="asdg-enter-early" id="asdgEnterEarly" type="button"><span>ENTER EDITNEX</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
