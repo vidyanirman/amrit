@@ -40,7 +40,7 @@ h1 span{background:linear-gradient(90deg,#d1fae0,#5ce58b,#a7f3c0);background-cli
 .suggestion{min-height:67px;text-align:left;padding:13px 15px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(140deg,#102719b8,#0a1b11b8);color:#d8eddd;cursor:pointer;transition:all .2s}
 .suggestion:hover{transform:translateY(-2px);border-color:#4acb7a70;background:#143722}
 .suggestion b{display:block;font-size:12px;margin-bottom:3px;color:#e8fff0}.suggestion small{font-size:11px;color:#8fae98}
-.messages{display:flex;flex-direction:column;gap:17px;padding:5px 0 20px}
+.messages{display:flex;flex:1 1 auto;min-height:0;width:100%;flex-direction:column;gap:17px;padding:5px 0 20px;overflow-y:auto;overscroll-behavior:contain;align-self:stretch}
 .message{display:flex;gap:10px;align-items:flex-start;max-width:92%}.message.user{margin-left:auto;flex-direction:row-reverse}
 .avatar{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;background:#153d24;border:1px solid #53d77d35;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:contain;padding:4px}
