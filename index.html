@@ -546,10 +546,11 @@
 </style>
 
 <style id="editnex-ai-chat-styles">
-  #editnex-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:12000;width:62px;height:62px;border:1px solid rgba(134,239,172,.55);border-radius:20px;background:linear-gradient(145deg,#22c55e,#14532d 72%);color:#031008;box-shadow:0 14px 42px rgba(0,0,0,.48),0 0 28px rgba(34,197,94,.22);display:grid;place-items:center;cursor:pointer;transition:transform .25s,box-shadow .25s}
-  #editnex-ai-launcher:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 35px rgba(34,197,94,.35)}
-  #editnex-ai-launcher i{font-size:24px}
-  #editnex-ai-launcher .editnex-launch-label{position:absolute;right:72px;white-space:nowrap;padding:8px 11px;border:1px solid rgba(74,222,128,.25);border-radius:10px;background:#0b1710;color:#d9fbe2;font:800 11px Poppins,sans-serif;letter-spacing:.04em;box-shadow:0 8px 24px #0005}
+  #editnex-ai-launcher{position:fixed;right:16px;bottom:16px;z-index:12000;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:44px;padding:5px 13px 5px 7px;border:1px solid rgba(134,239,172,.48);border-radius:999px;background:linear-gradient(145deg,rgba(18,65,37,.97),rgba(5,22,12,.97));color:#eaffef;text-decoration:none;box-shadow:0 7px 22px rgba(0,0,0,.32),0 0 15px rgba(34,197,94,.12);cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s}
+  #editnex-ai-launcher:hover{transform:translateY(-2px);border-color:rgba(134,239,172,.8);box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 20px rgba(34,197,94,.2)}
+  #editnex-ai-launcher .editnex-launch-logo{width:29px;height:29px;flex:0 0 29px;object-fit:contain;border-radius:50%;background:#07110b}
+  #editnex-ai-launcher .editnex-launch-label{position:static;white-space:nowrap;padding:0;border:0;background:transparent;color:#eaffef;font:700 12px Poppins,sans-serif;letter-spacing:.01em;box-shadow:none}
+  @media(max-width:480px){#editnex-ai-launcher{right:12px;bottom:12px;height:40px;gap:7px;padding:4px 11px 4px 6px}#editnex-ai-launcher .editnex-launch-logo{width:27px;height:27px;flex-basis:27px}#editnex-ai-launcher .editnex-launch-label{font-size:11px}}
   #editnex-ai-panel{position:fixed;right:22px;bottom:96px;z-index:12001;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(74,222,128,.32);border-radius:22px;background:linear-gradient(160deg,#0b1710,#050a07 75%);color:#e8f5eb;box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 35px rgba(34,197,94,.10);font-family:Poppins,sans-serif}
   #editnex-ai-panel.open{display:flex;animation:editnex-chat-in .24s ease-out}
   @keyframes editnex-chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -2305,8 +2306,9 @@
 </script>
 
 <!-- EDITNEX AI opens as a dedicated standalone workspace -->
-<a id="editnex-ai-launcher" href="./editnex-ai-workspace.html" aria-label="Open EDITNEX AI workspace" title="Open EDITNEX AI">
-  <span class="editnex-launch-label">Open EDITNEX AI</span><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+<a id="editnex-ai-launcher" href="./editnex-ai-workspace.html" aria-label="Open EDITNEX AI workspace" title="EDITNEX AI">
+  <img class="editnex-launch-logo" src="./logo.png" alt="AS Digital Graphics logo">
+  <span class="editnex-launch-label">EDITNEX AI</span>
 </a>
 
 <style id="editnex-ai-chat-layout-adjustment">
