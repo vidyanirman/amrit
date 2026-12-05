@@ -89,6 +89,19 @@ textarea::placeholder{color:#789582}
 }
 
 @media(prefers-reduced-motion:no-preference){.hero-logo{animation:softGlow 4s ease-in-out infinite alternate}@keyframes softGlow{to{box-shadow:0 14px 48px #22c55e38;transform:translateY(-2px)}}}
+
+/* Voice input and answer read-aloud controls */
+.voice-lang{width:76px;flex:none;padding:8px 5px;border:1px solid #3cae654d;border-radius:11px;background:#102719;color:#bce8c8;font-size:11px;outline:none}
+.voice-btn{width:42px;height:42px;flex:none;border:1px solid #4acb7a55;border-radius:13px;background:#102719;color:#a9f2bf;font-size:18px;cursor:pointer;transition:.2s}
+.voice-btn:hover,.voice-btn.listening{border-color:#65e992;background:#17472a;box-shadow:0 0 0 3px #22c55e18}
+.voice-btn.listening{animation:micPulse 1.2s infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 7px #22c55e12}}
+.read-controls{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:8px;border-top:1px solid #73e7991c}
+.read-btn{padding:5px 9px;border:1px solid #4acb7a40;border-radius:9px;background:#0b2114;color:#a9e9bb;font-size:10px;font-weight:700;cursor:pointer}
+.read-btn:hover,.read-btn.active{background:#17472a;border-color:#58db84}
+.read-status{color:#7fa88b;font-size:10px}
+@media(max-width:760px){.voice-btn{width:38px;height:40px}.voice-lang{width:68px;font-size:10px;padding:7px 3px}.read-btn{min-height:30px}}
+
 </style>
 </head>
 <body>
@@ -118,8 +131,8 @@ textarea::placeholder{color:#789582}
   <div class="messages" id="messages" aria-live="polite"></div>
  </section>
  <footer class="composer-area">
-  <form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Ask EDITNEX AI anything..." aria-label="Message EDITNEX AI"></textarea><button class="send" id="send" type="submit" aria-label="Send">↑</button></form>
-  <div class="hint">ENTER TO SEND&nbsp; · &nbsp;SHIFT + ENTER FOR A NEW LINE</div>
+  <form class="composer" id="chatForm"><select class="voice-lang" id="voiceLang" aria-label="Voice input language" title="Voice input language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select><button class="voice-btn" id="voiceInput" type="button" aria-label="Start voice input" title="Speak your message">🎙</button><textarea id="prompt" rows="1" placeholder="Type or speak to EDITNEX AI..." aria-label="Message EDITNEX AI"></textarea><button class="send" id="send" type="submit" aria-label="Send">↑</button></form>
+  <div class="hint" id="voiceHint">TAP 🎙 TO SPEAK&nbsp; · &nbsp; ENTER TO SEND&nbsp; · &nbsp; SHIFT + ENTER FOR A NEW LINE</div>
  </footer>
 </main>
 </div>
@@ -127,6 +140,7 @@ textarea::placeholder{color:#789582}
 const API_URL="https://editnex-ai.onrender.com/api/chat";
 const form=document.getElementById("chatForm"),input=document.getElementById("prompt"),messages=document.getElementById("messages"),welcome=document.getElementById("welcome"),send=document.getElementById("send"),historyList=document.getElementById("historyList");
 const STORE_KEY="editnex_ai_conversations_v1";let conversations=loadConversations(),activeId=null,history=[],busy=false;
+let activeUtterance=null,activeReadButton=null,recognition=null,listening=false;
 function loadConversations(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch{return[]}}
 function saveConversations(){try{localStorage.setItem(STORE_KEY,JSON.stringify(conversations))}catch{}}
 function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -135,11 +149,50 @@ function renderHistory(){historyList.replaceChildren();if(!conversations.length)
 function newConversation(){if(busy)return;activeId=null;history=[];messages.replaceChildren();welcome.hidden=false;welcome.style.display="block";input.value="";input.style.height="auto";renderHistory();closeSidebar();input.focus()}
 function ensureConversation(firstMessage){if(activeId)return conversations.find(x=>x.id===activeId);const chat={id:makeId(),title:firstMessage.slice(0,42)+(firstMessage.length>42?"…":""),messages:[],updated:Date.now()};conversations.push(chat);activeId=chat.id;renderHistory();return chat}
 function openConversation(id){if(busy)return;const chat=conversations.find(x=>x.id===id);if(!chat)return;activeId=id;history=chat.messages.filter(m=>m.role==="user"||m.role==="assistant").slice(-20);messages.replaceChildren();welcome.style.display="none";welcome.hidden=true;chat.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();closeSidebar()}
-function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else avatar.textContent="YOU";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(avatar,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;return bubble}
-async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
+function addAssistantControls(row,bubble,text){
+ const controls=document.createElement("div");controls.className="read-controls";
+ const read=document.createElement("button");read.type="button";read.className="read-btn";read.textContent="▶ Read aloud";read.setAttribute("aria-label","Read this AI response aloud");
+ const status=document.createElement("span");status.className="read-status";status.textContent="Listen to response";
+ read.addEventListener("click",()=>speakResponse(text,read,status));
+ controls.append(read,status);bubble.append(controls);
+}
+function speakResponse(text,button,status){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){status.textContent="Read aloud is not supported in this browser.";return}
+ if(activeReadButton===button&&window.speechSynthesis.speaking){
+   if(window.speechSynthesis.paused){window.speechSynthesis.resume();button.textContent="Ⅱ Pause";status.textContent="Reading…"}
+   else{window.speechSynthesis.pause();button.textContent="▶ Resume";status.textContent="Paused"}
+   return;
+ }
+ window.speechSynthesis.cancel();
+ if(activeReadButton&&activeReadButton!==button){activeReadButton.textContent="▶ Read aloud"}
+ const clean=text.trim();if(!clean)return;
+ const utterance=new SpeechSynthesisUtterance(clean);
+ utterance.lang=/[\u0900-\u097F]/.test(clean)?"hi-IN":"en-IN";
+ utterance.rate=1;utterance.pitch=1;
+ activeUtterance=utterance;activeReadButton=button;button.textContent="Ⅱ Pause";status.textContent="Reading…";
+ utterance.onend=utterance.onerror=()=>{if(activeUtterance===utterance){button.textContent="▶ Read aloud";status.textContent="Listen to response";activeUtterance=null;activeReadButton=null}};
+ window.speechSynthesis.speak(utterance);
+}
+function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else avatar.textContent="YOU";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(avatar,bubble);messages.append(row);if(who==="assistant"&&text!=="Thinking…")addAssistantControls(row,bubble,text);messages.scrollTop=messages.scrollHeight;return bubble}
+async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;addAssistantControls(pending.parentElement,pending,data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
 form.addEventListener("submit",e=>{e.preventDefault();submitMessage()});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitMessage()}});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,112)+"px"});
 document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{input.value=btn.querySelector("small").textContent;input.focus()}));
 document.getElementById("newChat").addEventListener("click",newConversation);document.getElementById("menuToggle").addEventListener("click",()=>document.body.classList.toggle("sidebar-open"));document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);
+const voiceButton=document.getElementById("voiceInput"),voiceLang=document.getElementById("voiceLang"),voiceHint=document.getElementById("voiceHint");
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){voiceButton.disabled=true;voiceButton.title="Voice input is not supported in this browser";voiceHint.textContent="Voice input is not supported here · You can still type your message."}
+else{
+ voiceButton.addEventListener("click",()=>{
+  if(listening&&recognition){recognition.stop();return}
+  recognition=new SpeechRecognition();recognition.lang=voiceLang.value;recognition.continuous=false;recognition.interimResults=true;
+  let finalText="";
+  recognition.onstart=()=>{listening=true;voiceButton.classList.add("listening");voiceButton.textContent="■";voiceButton.setAttribute("aria-label","Stop voice input");voiceHint.textContent="Listening… speak now"};
+  recognition.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const part=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=part;else interim+=part}input.value=(finalText+interim).trim();input.style.height="auto";input.style.height=Math.min(input.scrollHeight,112)+"px"};
+  recognition.onerror=e=>{voiceHint.textContent=e.error==="not-allowed"?"Microphone permission was denied. Allow microphone access to use voice input.":"Voice input error. Please try again."};
+  recognition.onend=()=>{listening=false;voiceButton.classList.remove("listening");voiceButton.textContent="🎙";voiceButton.setAttribute("aria-label","Start voice input");if(input.value.trim()){voiceHint.textContent="Voice captured — review your text, then tap send.";input.focus()}else if(voiceHint.textContent==="Listening… speak now")voiceHint.textContent="No speech detected. Tap the microphone and try again."};
+  recognition.start();
+ });
+}
 renderHistory();
 </script>
 </body>
