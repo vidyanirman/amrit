@@ -75,6 +75,29 @@
     @media(max-width:700px){.team-grid{grid-template-columns:1fr;gap:18px}.person{padding:23px}.photo{width:94px;height:94px;flex-basis:94px}.person-info{padding-top:16px}.person h3{font-size:21px}}
     @media(prefers-reduced-motion:reduce){.person{animation:none!important}.person:after{transition:none!important}}
 </style>
+<style id="homepage-founder-card-visual-upgrade">
+/* Match the homepage's luminous founder showcase, with deeper glow and layered motion. */
+.team-grid{max-width:1120px;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr));perspective:1200px}
+.person{isolation:isolate;position:relative;overflow:hidden;min-height:340px;padding:28px;border-radius:26px!important;background:radial-gradient(ellipse at 12% 0%,rgba(34,197,94,.24),transparent 43%),radial-gradient(ellipse at 100% 100%,rgba(16,185,129,.16),transparent 46%),linear-gradient(145deg,#102b1b 0%,#09150e 54%,#050a07 100%)!important;border:1px solid rgba(74,222,128,.42)!important;box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(220,252,231,.12),0 0 32px rgba(34,197,94,.12)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s!important;animation:founderCardRise .8s cubic-bezier(.16,1,.3,1) both}
+.person:nth-child(2){animation-delay:.08s}.person:nth-child(3){animation-delay:.14s}.person:nth-child(4){animation-delay:.2s}.person:nth-child(5){animation-delay:.26s}.person:nth-child(6){animation-delay:.32s}.person:nth-child(7){animation-delay:.38s}.person:nth-child(8){animation-delay:.44s}.person:nth-child(9){animation-delay:.5s}
+.person:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#16a34a,#86efac,#d1fae5,transparent 90%)!important;opacity:1}
+.person:after{content:"";position:absolute;z-index:-1;inset:-70% -35%;width:65%;height:240%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(236,253,245,.13),transparent);pointer-events:none;transition:left .9s cubic-bezier(.2,.8,.2,1);left:-95%}
+.person:hover{transform:translateY(-11px) rotateX(2deg) scale(1.012)!important;border-color:rgba(134,239,172,.9)!important;box-shadow:0 30px 75px rgba(0,0,0,.55),0 0 0 1px rgba(74,222,128,.2),0 0 48px rgba(34,197,94,.24),inset 0 1px 0 rgba(220,252,231,.16)!important}
+.person:hover:after{left:130%}
+.photo{width:124px!important;height:124px!important;flex-basis:124px!important;position:relative;border:2px solid #86efac!important;border-radius:50%;background:linear-gradient(145deg,#166534,#07150c);box-shadow:0 0 0 6px rgba(34,197,94,.11),0 0 0 12px rgba(34,197,94,.05),0 0 38px rgba(74,222,128,.36),0 18px 44px rgba(0,0,0,.5)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s!important}
+.photo:after{content:"";position:absolute;inset:-9px;border:1px dashed rgba(134,239,172,.65);border-radius:50%;animation:founderOrbit 18s linear infinite;pointer-events:none}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.person:hover .photo{transform:scale(1.075) rotate(-3deg);border-color:#dcfce7!important;box-shadow:0 0 0 8px rgba(34,197,94,.16),0 0 0 15px rgba(34,197,94,.07),0 0 52px rgba(74,222,128,.5),0 20px 50px rgba(0,0,0,.55)!important}
+.person-info{position:relative;padding:20px 0 0!important;text-align:left!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.role{display:inline-flex!important;align-items:center;padding:6px 12px!important;border:1px solid rgba(74,222,128,.38)!important;border-radius:999px!important;background:linear-gradient(100deg,rgba(22,163,74,.25),rgba(16,185,129,.1))!important;color:#a7f3d0!important;font-size:9px!important;font-weight:950!important;letter-spacing:.14em!important;box-shadow:0 0 20px rgba(34,197,94,.1)}
+.person h3{margin:13px 0 0!important;color:#f0fdf4!important;font-size:clamp(20px,2.4vw,25px)!important;font-weight:950!important;letter-spacing:-.035em;line-height:1.15;text-shadow:0 3px 20px rgba(0,0,0,.4)}
+.person p{margin:12px 0 0!important;color:#c0d4c6!important;font-size:13px!important;line-height:1.85!important}
+.team-note{border:1px solid rgba(74,222,128,.3)!important;background:linear-gradient(110deg,rgba(20,83,45,.3),rgba(4,12,7,.85))!important;box-shadow:0 15px 40px rgba(0,0,0,.24),0 0 28px rgba(34,197,94,.08)}
+@keyframes founderCardRise{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes founderOrbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){.team-grid{grid-template-columns:1fr;gap:20px}.person{min-height:0;padding:24px!important}.photo{width:108px!important;height:108px!important;flex-basis:108px!important}.person h3{font-size:22px!important}}
+@media(prefers-reduced-motion:reduce){.person{animation:none!important;transition:none!important}.photo:after{animation:none!important}.person:after{display:none}}
+</style>
 </head>
 <body>
   <header class="wrap topbar">
