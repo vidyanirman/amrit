@@ -25,15 +25,16 @@ function sendJson(res, status, payload) {
 
 function applyCors(req, res) {
   const origin = req.headers.origin;
+  if (!origin) return true;
 
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  }
+  if (!ALLOWED_ORIGINS.includes(origin)) return false;
 
-  return !origin || ALLOWED_ORIGINS.includes(origin);
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Max-Age", "86400");
+  return true;
 }
 
 function isRateLimited(ip) {
@@ -151,26 +152,26 @@ async function handleChat(req, res) {
 }
 
 const server = http.createServer(async (req, res) => {
-  if (req.url === "/health" && req.method === "GET") {
-    return sendJson(res, 200, { ok: true, service: "editnex-ai-backend" });
+  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\\/+$/, "") || "/";
+
+  if (!applyCors(req, res)) {
+    return sendJson(res, 403, { error: "Origin not allowed." });
   }
 
-  if (req.url === "/api/chat" && req.method === "OPTIONS") {
-    if (!applyCors(req, res)) {
-      return sendJson(res, 403, { error: "Origin not allowed." });
-    }
+  if (req.method === "OPTIONS" && pathname === "/api/chat") {
     res.writeHead(204);
     return res.end();
   }
 
-  if (req.url === "/api/chat" && req.method === "POST") {
-    if (!applyCors(req, res)) {
-      return sendJson(res, 403, { error: "Origin not allowed." });
-    }
+  if (req.method === "GET" && (pathname === "/" || pathname === "/health")) {
+    return sendJson(res, 200, { ok: true, service: "editnex-ai-backend" });
+  }
+
+  if (req.method === "POST" && pathname === "/api/chat") {
     return handleChat(req, res);
   }
 
-  return sendJson(res, 404, { error: "Not found." });
+  return sendJson(res, 404, { error: "Not found.", path: pathname });
 });
 
 server.listen(PORT, "0.0.0.0", () => {
