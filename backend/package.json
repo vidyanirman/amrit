@@ -1,0 +1,12 @@
+{
+  "name": "editnex-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private server-side API for EDITNEX AI",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
