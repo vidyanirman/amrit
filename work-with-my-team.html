@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050907">
+<title>Work With My Team | AS Digital Graphics</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050907;color:#e8f5eb;font-family:Inter,system-ui,sans-serif}
+.page-bg{min-height:100vh;background:radial-gradient(ellipse at 12% 8%,rgba(34,197,94,.16),transparent 35%),radial-gradient(ellipse at 90% 70%,rgba(16,185,129,.12),transparent 35%),linear-gradient(145deg,#030705,#08150d 55%,#030705)}
+.glass{background:linear-gradient(145deg,rgba(13,31,19,.96),rgba(5,13,8,.97));border:1px solid rgba(74,222,128,.22);box-shadow:0 22px 65px rgba(0,0,0,.32)}
+.method{border:1px solid rgba(134,239,172,.18);background:rgba(8,22,13,.8);transition:.2s}
+.method.active{border-color:#4ade80;background:linear-gradient(135deg,rgba(22,101,52,.42),rgba(5,20,10,.92));box-shadow:0 0 0 1px rgba(74,222,128,.18),0 12px 30px rgba(34,197,94,.1)}
+.field{width:100%;margin-top:7px;padding:13px 14px;border-radius:12px;background:#07110b;border:1px solid rgba(134,239,172,.2);color:#f0fdf4;outline:none}
+.field:focus{border-color:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.1)}
+.field::placeholder{color:#728779}
+label{display:block;color:#b8d0bf;font-size:12px;font-weight:700}
+.submit{background:linear-gradient(110deg,#166534,#22c55e);color:#041108;font-weight:900;transition:.2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,197,94,.2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page-bg">
+<header class="max-w-6xl mx-auto px-5 py-6 flex items-center justify-between">
+<a href="./index.html" class="flex items-center gap-3 text-white no-underline"><img src="./logo.png" alt="AS logo" class="w-10 h-10 object-contain"><span class="font-black tracking-wide text-sm">AS DIGITAL GRAPHICS</span></a>
+<a href="./index.html#creative-hub" class="text-xs font-bold text-green-300 hover:text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Back to portals</a>
+</header>
+<main class="max-w-5xl mx-auto px-5 pt-8 pb-20">
+<section class="text-center mb-10">
+<span class="inline-flex items-center gap-2 rounded-full border border-green-400/20 bg-green-400/5 px-4 py-2 text-[10px] font-black tracking-[.22em] text-green-300"><i class="fa-solid fa-people-group"></i> DEVELOPERS • CREATORS • COLLABORATORS</span>
+<h1 class="mt-5 text-4xl sm:text-6xl font-black tracking-tight">Work With <span class="text-green-400">My Team</span></h1>
+<p class="mt-4 text-sm sm:text-base leading-7 text-slate-400 max-w-2xl mx-auto">Developers work with me. Have an idea, a useful skill or a passion for building digital experiences? Introduce yourself and tell us how you can contribute.</p>
+</section>
+<section class="glass rounded-3xl p-5 sm:p-9">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+<div><p class="text-[10px] font-black tracking-[.2em] text-green-400">COLLABORATION FORUM</p><h2 class="mt-2 text-2xl font-extrabold">Tell us about yourself</h2></div>
+<span class="rounded-full border border-green-400/20 px-3 py-2 text-[10px] font-bold text-green-200"><i class="fa-solid fa-circle-check mr-1"></i> Direct application</span>
+</div>
+<form id="teamForm">
+<div class="grid sm:grid-cols-2 gap-4">
+<label>Full name *<input class="field" name="name" placeholder="Your name" required maxlength="80"></label>
+<label>Email address *<input class="field" name="email" type="email" placeholder="you@example.com" required maxlength="120"></label>
+<label>WhatsApp / phone<input class="field" name="phone" type="tel" placeholder="Your contact number" maxlength="25"></label>
+<label>What do you want to join as? *<select class="field" name="role" required><option value="">Choose your role</option><option>Web Developer</option><option>Frontend Developer</option><option>Backend Developer</option><option>UI / UX Designer</option><option>Graphic Designer</option><option>Video Editor</option><option>Content Creator</option><option>Social Media Manager</option><option>Student / Beginner</option><option>Other</option></select></label>
+<label class="sm:col-span-2">Your skills and abilities *<textarea class="field" name="skills" rows="3" placeholder="Tell us what you can build, create or contribute..." required maxlength="1200"></textarea></label>
+<label class="sm:col-span-2">Portfolio / GitHub / work link (optional)<input class="field" name="portfolio" type="url" placeholder="https://..." maxlength="300"></label>
+<label class="sm:col-span-2">Why do you want to work with my team? *<textarea class="field" name="message" rows="3" placeholder="Share your ideas, experience and what you would like to work on..." required maxlength="1500"></textarea></label>
+</div>
+<div class="mt-8">
+<p class="text-xs font-extrabold text-slate-200 mb-3">Choose how you want to send your application</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<button type="button" class="method active rounded-2xl p-4 text-left" data-method="whatsapp"><span class="text-2xl text-green-400"><i class="fa-brands fa-whatsapp"></i></span><strong class="block mt-2 text-sm">WhatsApp</strong><small class="text-slate-400 text-[10px]">Send your application directly</small></button>
+<button type="button" class="method rounded-2xl p-4 text-left" data-method="email"><span class="text-2xl text-sky-300"><i class="fa-regular fa-envelope"></i></span><strong class="block mt-2 text-sm">Email</strong><small class="text-slate-400 text-[10px]">Open a pre-filled email</small></button>
+<button type="button" class="method rounded-2xl p-4 text-left" data-method="instagram"><span class="text-2xl text-pink-300"><i class="fa-brands fa-instagram"></i></span><strong class="block mt-2 text-sm">Instagram DM</strong><small class="text-slate-400 text-[10px]">Copy details and open Instagram</small></button>
+</div>
+</div>
+<button class="submit w-full mt-6 rounded-xl py-4 text-sm" id="sendButton" type="submit"><i class="fa-brands fa-whatsapp mr-2"></i>Send application on WhatsApp</button>
+<p id="formStatus" class="mt-3 text-center text-xs text-green-200/80" aria-live="polite">Your details will be placed into a message for your selected contact method.</p>
+</form>
+</section>
+<p class="text-center text-[11px] text-slate-500 mt-7">Applications are reviewed by the AS Digital Graphics team. Please share only information you are comfortable sending.</p>
+</main>
+</div>
+<script>
+(() => {
+const form=document.getElementById('teamForm');
+const buttons=[...document.querySelectorAll('[data-method]')];
+const send=document.getElementById('sendButton');
+const status=document.getElementById('formStatus');
+let method='whatsapp';
+const labels={whatsapp:'Send application on WhatsApp',email:'Continue with Email',instagram:'Copy details & open Instagram'};
+const icons={whatsapp:'fa-brands fa-whatsapp',email:'fa-regular fa-envelope',instagram:'fa-brands fa-instagram'};
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ method=btn.dataset.method;
+ buttons.forEach(item=>item.classList.toggle('active',item===btn));
+ send.innerHTML='<i class="'+icons[method]+' mr-2"></i>'+labels[method];
+ status.textContent=method==='instagram'?'Your application details will be copied before Instagram opens.':'Your details will be placed into a message for your selected contact method.';
+}));
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ const data=new FormData(form);
+ const lines=['WORK WITH MY TEAM — APPLICATION','Name: '+data.get('name'),'Email: '+data.get('email'),'Phone: '+(data.get('phone')||'Not provided'),'Role: '+data.get('role'),'Skills & abilities: '+data.get('skills'),'Portfolio: '+(data.get('portfolio')||'Not provided'),'Message: '+data.get('message')];
+ const body=lines.join('\n');
+ if(method==='whatsapp'){
+  window.open('https://wa.me/919277138739?text='+encodeURIComponent(body),'_blank','noopener');
+  status.textContent='WhatsApp opened with your application. Review it and press Send.';
+ }else if(method==='email'){
+  window.location.href='mailto:asdigitalgraphics6@gmail.com?subject='+encodeURIComponent('Work With My Team — '+data.get('name'))+'&body='+encodeURIComponent(body);
+  status.textContent='Your email app should open with the application ready to send.';
+ }else{
+  try{await navigator.clipboard.writeText(body);status.textContent='Application copied. Paste it into your Instagram DM.';}
+  catch(error){status.textContent='Clipboard access unavailable. You can still open Instagram and send a message.';}
+  window.open('https://www.instagram.com/amrit._.singh1529/','_blank','noopener');
+ }
+});
+})();
+</script>
+</body>
+</html>
