@@ -5,10 +5,13 @@ const http = require("node:http");
 const PORT = Number(process.env.PORT || 3000);
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
-const ALLOWED_ORIGINS = (process.env.FRONTEND_ORIGIN || "https://editnex.site")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// Always allow the production GitHub Pages origin. Add configured custom origins too.
+const ALLOWED_ORIGINS = new Set([
+  "https://vidyanirman.github.io",
+  "https://editnex.site",
+  "https://www.editnex.site",
+  ...(process.env.FRONTEND_ORIGIN || "").split(",").map((origin) => origin.trim())
+].filter(Boolean));
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
@@ -27,7 +30,7 @@ function applyCors(req, res) {
   const origin = req.headers.origin;
   if (!origin) return true;
 
-  if (!ALLOWED_ORIGINS.includes(origin)) return false;
+  if (!ALLOWED_ORIGINS.has(origin)) return false;
 
   res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
