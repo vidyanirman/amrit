@@ -173,31 +173,8 @@ function speakResponse(text,button,status){
  utterance.onend=utterance.onerror=()=>{if(activeUtterance===utterance){button.textContent="▶ Read aloud";status.textContent="Listen to response";activeUtterance=null;activeReadButton=null}};
  window.speechSynthesis.speak(utterance);
 }
-function cleanAssistantText(value){
- return String(value||"")
-  .replace(/\\r/g,"")
-  .replace(/\\u0060{3}[^\\n]*\\n?/g,"")
-  .replace(/\\u0060{3}/g,"")
-  .replace(/^\\s{0,3}#{1,6}\\s*/gm,"")
-  .replace(/^\\s*[-*_]{3,}\\s*$/gm,"")
-  .replace(/^\\s*[-*+]\\s+/gm,"• ")
-  .replace(/^\\s*(\\d+)[.)]\\s+/gm,"$1. ")
-  .replace(/\\*{3}([^*]+)\\*{3}/g,"$1")
-  .replace(/\\*{2}([^*]+)\\*{2}/g,"$1")
-  .replace(/\\*([^*\\n]+)\\*/g,"$1")
-  .replace(/_{2}([^_]+)_{2}/g,"$1")
-  .replace(/_([^_\\n]+)_/g,"$1")
-  .replace(/~~([^~]+)~~/g,"$1")
-  .replace(/\\u0060([^\\u0060]+)\\u0060/g,"$1")
-  .replace(/!?\\[([^\\]]+)\\]\\([^)]*\\)/g,"$1")
-  .replace(/\\\\\\[|\\\\\\]|\\\\\\(|\\\\\\)/g,"")
-  .replace(/^\\s*>\\s?/gm,"")
-  .replace(/[ \\t]+\\n/g,"\\n")
-  .replace(/\\n{3,}/g,"\\n\\n")
-  .trim();
-}
-function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else avatar.textContent="YOU";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=who==="assistant"&&text!=="Thinking…"?cleanAssistantText(text):text;row.append(avatar,bubble);messages.append(row);if(who==="assistant"&&text!=="Thinking…")addAssistantControls(row,bubble,cleanAssistantText(text));messages.scrollTop=messages.scrollHeight;return bubble}
-async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");const displayReply=cleanAssistantText(data.reply);pending.textContent=displayReply;addAssistantControls(pending.parentElement,pending,displayReply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
+function addMessage(text,who){const row=document.createElement("div");row.className="message "+who;const avatar=document.createElement("div");avatar.className="avatar";if(who==="assistant"){const img=document.createElement("img");img.src="logo.png";img.alt="AS";avatar.append(img)}else avatar.textContent="YOU";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(avatar,bubble);messages.append(row);if(who==="assistant"&&text!=="Thinking…")addAssistantControls(row,bubble,text);messages.scrollTop=messages.scrollHeight;return bubble}
+async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;addAssistantControls(pending.parentElement,pending,data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
 form.addEventListener("submit",e=>{e.preventDefault();submitMessage()});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitMessage()}});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,112)+"px"});
 document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{input.value=btn.querySelector("small").textContent;input.focus()}));
 document.getElementById("newChat").addEventListener("click",newConversation);document.getElementById("menuToggle").addEventListener("click",()=>document.body.classList.toggle("sidebar-open"));document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);
