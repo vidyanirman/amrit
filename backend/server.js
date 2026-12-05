@@ -1,0 +1,178 @@
+"use strict";
+
+const http = require("node:http");
+
+const PORT = Number(process.env.PORT || 3000);
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const ALLOWED_ORIGINS = (process.env.FRONTEND_ORIGIN || "https://editnex.site")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS_PER_WINDOW = 20;
+const requestCounts = new Map();
+
+function sendJson(res, status, payload) {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+  });
+  res.end(JSON.stringify(payload));
+}
+
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+
+  return !origin || ALLOWED_ORIGINS.includes(origin);
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const current = requestCounts.get(ip);
+
+  if (!current || now - current.startedAt >= WINDOW_MS) {
+    requestCounts.set(ip, { startedAt: now, count: 1 });
+    return false;
+  }
+
+  current.count += 1;
+  return current.count > MAX_REQUESTS_PER_WINDOW;
+}
+
+function readJson(req) {
+  return new Promise((resolve, reject) => {
+    let body = "";
+    req.on("data", (chunk) => {
+      body += chunk;
+      if (body.length > 20_000) {
+        reject(new Error("Request too large"));
+        req.destroy();
+      }
+    });
+    req.on("end", () => {
+      try {
+        resolve(JSON.parse(body || "{}"));
+      } catch {
+        reject(new Error("Invalid JSON"));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+async function handleChat(req, res) {
+  if (!GROQ_API_KEY) {
+    return sendJson(res, 503, { error: "AI service is not configured yet." });
+  }
+
+  const ip = req.socket.remoteAddress || "unknown";
+  if (isRateLimited(ip)) {
+    return sendJson(res, 429, { error: "Too many requests. Please wait a minute." });
+  }
+
+  let body;
+  try {
+    body = await readJson(req);
+  } catch (error) {
+    return sendJson(res, error.message === "Request too large" ? 413 : 400, {
+      error: error.message
+    });
+  }
+
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (!message || message.length > 4000) {
+    return sendJson(res, 400, { error: "Message must be between 1 and 4000 characters." });
+  }
+
+  const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
+  const safeHistory = history
+    .filter((item) =>
+      item &&
+      ["user", "assistant"].includes(item.role) &&
+      typeof item.content === "string"
+    )
+    .map((item) => ({
+      role: item.role,
+      content: item.content.slice(0, 4000)
+    }));
+
+  const messages = [
+    {
+      role: "system",
+      content: "You are EDITNEX AI, a helpful text-only assistant. Be clear, safe, and concise."
+    },
+    ...safeHistory,
+    { role: "user", content: message }
+  ];
+
+  try {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${GROQ_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages,
+        temperature: 0.7,
+        max_tokens: 800
+      }),
+      signal: AbortSignal.timeout(30_000)
+    });
+
+    if (!response.ok) {
+      // Do not expose provider response details or secrets to the browser.
+      return sendJson(res, 502, { error: "The AI provider could not complete the request. Please try again." });
+    }
+
+    const data = await response.json();
+    const reply = data && data.choices && data.choices[0] &&
+      data.choices[0].message && data.choices[0].message.content;
+
+    if (typeof reply !== "string" || !reply.trim()) {
+      return sendJson(res, 502, { error: "The AI returned an empty response. Please try again." });
+    }
+
+    return sendJson(res, 200, { reply: reply.trim() });
+  } catch {
+    return sendJson(res, 502, { error: "Could not reach the AI service. Please try again." });
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  if (req.url === "/health" && req.method === "GET") {
+    return sendJson(res, 200, { ok: true, service: "editnex-ai-backend" });
+  }
+
+  if (req.url === "/api/chat" && req.method === "OPTIONS") {
+    if (!applyCors(req, res)) {
+      return sendJson(res, 403, { error: "Origin not allowed." });
+    }
+    res.writeHead(204);
+    return res.end();
+  }
+
+  if (req.url === "/api/chat" && req.method === "POST") {
+    if (!applyCors(req, res)) {
+      return sendJson(res, 403, { error: "Origin not allowed." });
+    }
+    return handleChat(req, res);
+  }
+
+  return sendJson(res, 404, { error: "Not found." });
+});
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`EDITNEX AI backend listening on port ${PORT}`);
+});
