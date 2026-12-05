@@ -1122,37 +1122,16 @@
     <section id="vidyanirman-portal" class="py-20 relative overflow-hidden">
       <div class="portal-orb portal-orb-one"></div><div class="portal-orb portal-orb-two"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <p class="text-xs font-extrabold tracking-[.24em] uppercase mb-3 portal-kicker">A second digital destination</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold">Explore Our <span class="portal-gradient-text">Education Portal</span></h2>
-          <p class="mt-4 portal-muted">Beyond creative design, discover a dedicated interactive learning platform built to make studying more engaging.</p>
-        </div>
-        <div class="portal-feature-card">
-          <div class="portal-card-art" aria-hidden="true">
-            <div class="portal-art-glow"></div>
-            <div class="portal-logo-tile"><span>V</span><small>विद्या निर्माण</small></div>
-            <div class="portal-floating-chip chip-one"><i class="fas fa-atom"></i> Science</div>
-            <div class="portal-floating-chip chip-two"><i class="fas fa-trophy"></i> Quest Arena</div>
-            <div class="portal-floating-chip chip-three"><i class="fas fa-code"></i> Coding</div>
-          </div>
-          <div class="portal-card-copy">
-            <div class="flex flex-wrap items-center gap-2 mb-4"><span class="portal-pill"><i class="fas fa-graduation-cap mr-2"></i>Learning ecosystem</span><span class="portal-live"><span></span> Online portal</span></div>
-            <h3 class="text-3xl sm:text-4xl font-black tracking-tight">VIDYA NIRMAN</h3>
-            <p class="portal-hindi">सा विद्या या विमुक्तये</p>
-            <p class="portal-muted mt-4 leading-relaxed">An interactive Class 9 learning destination featuring subject-wise learning portals, science resources, coding lessons, practice quests and the Grand-Quest championship.</p>
-            <div class="portal-feature-list">
-              <span><i class="fas fa-dna"></i> Biology, Physics & Chemistry</span>
-              <span><i class="fas fa-brain"></i> Interactive Quest Arenas</span>
-              <span><i class="fas fa-laptop-code"></i> Beginner Coding Academy</span>
-              <span><i class="fas fa-book-open"></i> Notes & Study Resources</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 mt-8">
-              <a class="portal-launch" href="https://vidyanirman.online" target="_blank" rel="noopener noreferrer">Visit Vidya Nirman <i class="fas fa-arrow-up-right-from-square ml-2"></i></a>
-              <a class="portal-youtube-link" href="https://www.youtube.com/@vidyanirman" target="_blank" rel="noopener noreferrer" aria-label="Open Vidya Nirman YouTube channel"><i class="fab fa-youtube"></i><span>Watch on YouTube</span><i class="fas fa-arrow-up-right-from-square"></i></a>
-              <span class="portal-url">vidyanirman.online</span>
-            </div>
-          </div>
-        </div>
+        <a class="vn-brand-feature-card study-hub-visit-card vidya-nirman-visit-card" href="https://vidyanirman.online" target="_blank" rel="noopener noreferrer" aria-label="Visit Vidya Nirman">
+          <span class="study-hub-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="study-hub-copy">
+            <span class="vn-brand-eyebrow">LEARN • EXPLORE • GROW</span>
+            <strong>Visit Vidya Nirman</strong>
+            <small class="study-hub-quote">“सा विद्या या विमुक्तये — Let knowledge set you free.”</small>
+            <small class="study-hub-description">Discover learning resources, subject portals and new ideas.</small>
+          </span>
+          <span class="study-hub-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+        </a>
         <a class="vn-brand-feature-card study-hub-visit-card" href="https://tinyurl.com/Yatharthlearns" target="_blank" rel="noopener noreferrer" aria-label="Visit Study Hub">
           <span class="study-hub-icon"><i class="fas fa-book-open"></i></span>
           <span class="study-hub-copy">
@@ -1165,6 +1144,9 @@
         </a>
         <style id="study-hub-portal-card-style">
           .study-hub-visit-card{width:min(100%,1020px)!important;min-height:218px!important;margin:24px auto 0!important;padding:36px 42px!important;justify-content:flex-start!important;gap:28px!important;border-radius:30px!important;text-decoration:none!important;cursor:pointer;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;background:radial-gradient(ellipse at 18% 50%,rgba(34,197,94,.2),transparent 42%),linear-gradient(115deg,#07130b 0%,#12301d 52%,#050b07 100%)!important;border-color:rgba(134,239,172,.42)!important;box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(220,252,231,.08)!important}
+          .study-hub-visit-card,.vidya-nirman-visit-card{position:relative;isolation:isolate;overflow:hidden}
+          .study-hub-visit-card:before,.vidya-nirman-visit-card:before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:radial-gradient(ellipse at 50% 50%,rgba(34,197,94,.15),transparent 68%);opacity:.8;pointer-events:none;z-index:0}
+          .study-hub-visit-card:hover,.vidya-nirman-visit-card:hover{box-shadow:0 28px 68px rgba(0,0,0,.45),0 0 42px rgba(34,197,94,.28),inset 0 0 24px rgba(34,197,94,.06)!important}
           .study-hub-visit-card:hover{transform:translateY(-6px);border-color:rgba(134,239,172,.85)!important;box-shadow:0 28px 68px rgba(0,0,0,.45),0 0 34px rgba(34,197,94,.2)!important}
           .study-hub-icon{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#166534,#052e16);border:1px solid rgba(134,239,172,.52);color:#bbf7d0;font-size:32px;box-shadow:0 0 30px rgba(34,197,94,.2)}
           .study-hub-copy{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;position:relative;z-index:2}
