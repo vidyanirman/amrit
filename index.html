@@ -806,10 +806,22 @@
 </style>
 
 <style id="asdg-intro-large-emblem-final">
-  /* Keep one prominent logo, centered inside the large two-ring identity circle. */
-  .asdg-blueprint-intro .asdg-build-label{display:none!important}
-  .asdg-blueprint-intro .asdg-logo-build-stage{height:clamp(330px,62vw,440px)!important;max-width:520px!important}
+  /* Center the logo precisely in the two concentric identity rings. */
+  .asdg-blueprint-intro .asdg-build-content{width:100%!important}
+  .asdg-blueprint-intro .asdg-logo-build-stage{
+    position:relative!important;
+    width:min(100%,520px)!important;
+    height:clamp(350px,66vw,470px)!important;
+    max-width:520px!important;
+    margin-inline:auto!important;
+    display:block!important;
+  }
   .asdg-blueprint-intro .asdg-logo-disc{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    margin:0!important;
     width:clamp(250px,58vw,340px)!important;
     border-radius:50%!important;
     box-shadow:inset 0 0 38px rgba(89,165,255,.3),0 0 58px rgba(42,139,255,.4),0 22px 65px rgba(0,0,0,.55)!important;
@@ -822,7 +834,7 @@
   .asdg-blueprint-intro .dim-top{display:none!important}
   .asdg-blueprint-intro .dim-bottom{left:50%!important;bottom:-1%!important;transform:translateX(-50%)!important;white-space:nowrap!important;letter-spacing:.28em!important}
   @media(max-width:480px){
-    .asdg-blueprint-intro .asdg-logo-build-stage{height:clamp(300px,48dvh,360px)!important}
+    .asdg-blueprint-intro .asdg-logo-build-stage{height:clamp(310px,48dvh,370px)!important}
     .asdg-blueprint-intro .asdg-logo-disc{width:clamp(230px,66vw,280px)!important}
     .asdg-blueprint-intro .asdg-logo-disc:after{inset:-27px!important}
   }
