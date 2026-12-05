@@ -4,7 +4,7 @@ const http = require("node:http");
 
 const PORT = Number(process.env.PORT || 3000);
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
-const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+// llama-3.3-70b-versatile was retired on 2026-08-16; use its supported successor.\nconst GROQ_MODEL = "openai/gpt-oss-120b";
 // Always allow the production GitHub Pages origin. Add configured custom origins too.
 const ALLOWED_ORIGINS = new Set([
   "https://vidyanirman.github.io",
@@ -130,7 +130,7 @@ async function handleChat(req, res) {
         model: GROQ_MODEL,
         messages,
         temperature: 0.7,
-        max_tokens: 800
+        max_completion_tokens: 800
       }),
       signal: AbortSignal.timeout(30_000)
     });
@@ -142,8 +142,18 @@ async function handleChat(req, res) {
         providerMessage = providerError?.error?.message || providerError?.message || providerMessage;
       } catch {}
       console.error("Groq request failed:", response.status, providerMessage.slice(0, 500));
-      // Keep provider details and secrets out of the browser response.
-      return sendJson(res, 502, { error: "The AI provider could not complete the request. Please try again." });
+      // Return safe diagnostic status only; never expose credentials or request headers.
+      const publicReason = response.status === 401 || response.status === 403
+        ? "The AI provider rejected the API key or account permissions."
+        : response.status === 429
+          ? "The AI provider rate limit or usage quota was reached."
+          : response.status === 400
+            ? "The AI provider rejected the request. Check model compatibility."
+            : "The AI provider is temporarily unavailable.";
+      return sendJson(res, 502, {
+        error: publicReason,
+        providerStatus: response.status
+      });
     }
 
     const data = await response.json();
