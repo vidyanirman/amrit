@@ -133,7 +133,13 @@ async function handleChat(req, res) {
     });
 
     if (!response.ok) {
-      // Do not expose provider response details or secrets to the browser.
+      let providerMessage = "No provider error details";
+      try {
+        const providerError = await response.json();
+        providerMessage = providerError?.error?.message || providerError?.message || providerMessage;
+      } catch {}
+      console.error("Groq request failed:", response.status, providerMessage.slice(0, 500));
+      // Keep provider details and secrets out of the browser response.
       return sendJson(res, 502, { error: "The AI provider could not complete the request. Please try again." });
     }
 
@@ -146,7 +152,8 @@ async function handleChat(req, res) {
     }
 
     return sendJson(res, 200, { reply: reply.trim() });
-  } catch {
+  } catch (error) {
+    console.error("Groq connection error:", error?.name || "Error", error?.message || "Unknown error");
     return sendJson(res, 502, { error: "Could not reach the AI service. Please try again." });
   }
 }
