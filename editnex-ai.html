@@ -26,10 +26,10 @@
     <div class="brand"><div class="logo">E</div><div><strong>EDITNEX AI</strong><small>VERSION 2.0</small></div></div>
     <button class="newchat" id="newChat">＋ &nbsp; New chat</button>
     <div><div class="side-label">WORKSPACE</div><div class="history active">✦ &nbsp; AI Assistant</div><div class="history">⌁ &nbsp; Recent chats</div></div>
-    <div class="side-bottom">A clean workspace for ideas.<br>AI connection is not configured yet.</div>
+    <div class="side-bottom">A clean workspace for ideas.<br>Connected to EDITNEX AI backend.</div>
   </aside>
   <main class="main">
-    <header class="topbar"><div><div class="top-title">EDITNEX AI <span class="gradient">2.0</span></div><div class="top-sub">Your creative AI workspace</div></div><div class="status">● Demo interface</div></header>
+    <header class="topbar"><div><div class="top-title">EDITNEX AI <span class="gradient">2.0</span></div><div class="top-sub">Your creative AI workspace</div></div><div class="status">● AI ready</div></header>
     <section class="content">
       <div class="welcome" id="welcome">
         <div class="orb">E</div>
@@ -44,7 +44,7 @@
       </div>
       <div class="messages" id="messages" aria-live="polite"></div>
     </section>
-    <div class="notice">Preview mode: this interface is ready, but it does not generate real AI answers until a permitted AI backend is connected.</div>
+    <div class="notice">EDITNEX AI can make mistakes. Avoid sharing passwords or private information.</div>
     <footer class="composer-wrap">
       <form class="composer" id="chatForm">
         <textarea id="prompt" rows="1" placeholder="Message EDITNEX AI..." aria-label="Message EDITNEX AI"></textarea>
@@ -55,28 +55,83 @@
   </main>
 </div>
 <script>
+const API_URL="https://editnex-ai.onrender.com/api/chat";
 const form=document.getElementById('chatForm');
 const promptBox=document.getElementById('prompt');
 const messages=document.getElementById('messages');
 const welcome=document.getElementById('welcome');
+const sendButton=document.getElementById('send');
+const history=[];
+let busy=false;
+
 function addMessage(text,who){
-  const row=document.createElement('div'); row.className='message '+who;
-  const avatar=document.createElement('div'); avatar.className='avatar'; avatar.textContent=who==='user'?'You':'E';
-  const bubble=document.createElement('div'); bubble.className='bubble'; bubble.textContent=text;
-  row.append(avatar,bubble); messages.append(row); row.scrollIntoView({behavior:'smooth',block:'end'});
+  const row=document.createElement('div');
+  row.className='message '+who;
+  const avatar=document.createElement('div');
+  avatar.className='avatar';
+  avatar.textContent=who==='user'?'You':'E';
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  bubble.textContent=text;
+  row.append(avatar,bubble);
+  messages.append(row);
+  row.scrollIntoView({behavior:'smooth',block:'end'});
+  return bubble;
 }
-function submitMessage(){
-  const text=promptBox.value.trim(); if(!text)return;
+
+async function submitMessage(){
+  const text=promptBox.value.trim();
+  if(!text || busy)return;
   welcome.style.display='none';
   addMessage(text,'user');
-  addMessage('Thanks for your message! The EDITNEX AI interface is working, but a real AI backend has not been connected yet. Once an approved backend is configured, I will be able to generate answers here.','assistant');
-  promptBox.value=''; promptBox.style.height='auto';
+  promptBox.value='';
+  promptBox.style.height='auto';
+  const pending=addMessage('Thinking…','assistant');
+  busy=true;
+  sendButton.disabled=true;
+  promptBox.disabled=true;
+  try{
+    const response=await fetch(API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:text,history})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'The AI service is temporarily unavailable. Please try again.');
+    if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('The AI returned an empty response. Please try again.');
+    pending.textContent=data.reply;
+    history.push({role:'user',content:text},{role:'assistant',content:data.reply});
+    if(history.length>20)history.splice(0,history.length-20);
+  }catch(error){
+    pending.textContent=error.message||'Could not connect to EDITNEX AI. Please try again.';
+  }finally{
+    busy=false;
+    sendButton.disabled=false;
+    promptBox.disabled=false;
+    promptBox.focus();
+  }
 }
+
 form.addEventListener('submit',e=>{e.preventDefault();submitMessage()});
-promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitMessage()}});
-promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px'});
-document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{promptBox.value=btn.textContent.replace(/^[^\\w]+/,'').trim();promptBox.focus()}));
-document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='';welcome.style.display='block';promptBox.value='';promptBox.focus()});
+promptBox.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitMessage()}
+});
+promptBox.addEventListener('input',()=>{
+  promptBox.style.height='auto';
+  promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px';
+});
+document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{
+  promptBox.value=btn.textContent.replace(/^[^\\w]+/,'').trim();
+  promptBox.focus();
+}));
+document.getElementById('newChat').addEventListener('click',()=>{
+  if(busy)return;
+  messages.innerHTML='';
+  history.length=0;
+  welcome.style.display='block';
+  promptBox.value='';
+  promptBox.focus();
+});
 </script>
 </body>
 </html>
