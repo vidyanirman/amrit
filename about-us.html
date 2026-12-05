@@ -98,6 +98,34 @@
 @media(max-width:700px){.team-grid{grid-template-columns:1fr;gap:20px}.person{min-height:0;padding:24px!important}.photo{width:108px!important;height:108px!important;flex-basis:108px!important}.person h3{font-size:22px!important}}
 @media(prefers-reduced-motion:reduce){.person{animation:none!important;transition:none!important}.photo:after{animation:none!important}.person:after{display:none}}
 </style>
+
+<style id="founders-neon-3d-redesign">
+/* Premium sapphire–violet founder cards: replaces the old green treatment. */
+.team-grid{max-width:1120px!important;gap:26px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;perspective:1400px!important}
+.person{isolation:isolate!important;position:relative!important;overflow:hidden!important;min-height:340px!important;padding:28px!important;border-radius:26px!important;text-align:left!important;background:radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.32),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(14,165,233,.20),transparent 48%),linear-gradient(145deg,#171638 0%,#0b1025 58%,#070b18 100%)!important;border:1px solid rgba(129,140,248,.52)!important;box-shadow:0 24px 65px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.13),0 0 34px rgba(99,102,241,.16)!important;transform-style:preserve-3d!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s!important}
+.person:nth-child(even){background:radial-gradient(ellipse at 8% 0%,rgba(14,165,233,.30),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(168,85,247,.20),transparent 48%),linear-gradient(145deg,#10213b 0%,#0b1025 58%,#070b18 100%)!important;border-color:rgba(56,189,248,.48)!important}
+.person:before{content:""!important;position:absolute!important;inset:0 0 auto!important;height:4px!important;z-index:3!important;border-radius:26px 26px 0 0!important;background:linear-gradient(90deg,#8b5cf6,#c4b5fd,#38bdf8,transparent 92%)!important;opacity:1!important}
+.person:after{content:""!important;position:absolute!important;z-index:1!important;top:-80%!important;left:-85%!important;width:62%!important;height:260%!important;transform:rotate(27deg)!important;background:linear-gradient(90deg,transparent,rgba(224,231,255,.17),transparent)!important;pointer-events:none!important;transition:left .9s cubic-bezier(.2,.8,.2,1)!important}
+.person:hover{transform:translateY(-12px) rotateX(3deg) scale(1.015)!important;border-color:rgba(196,181,253,.95)!important;box-shadow:0 34px 82px rgba(0,0,0,.58),0 0 0 1px rgba(167,139,250,.24),0 0 52px rgba(124,58,237,.30),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.person:nth-child(even):hover{border-color:rgba(125,211,252,.95)!important;box-shadow:0 34px 82px rgba(0,0,0,.58),0 0 52px rgba(14,165,233,.26)!important}
+.person:hover:after{left:130%!important}
+.photo{width:124px!important;height:124px!important;flex:0 0 124px!important;margin:4px 0 0!important;border:2px solid #c4b5fd!important;border-radius:50%!important;background:linear-gradient(145deg,#6d28d9,#0c1a36)!important;box-shadow:0 0 0 7px rgba(139,92,246,.13),0 0 0 14px rgba(56,189,248,.06),0 0 42px rgba(139,92,246,.42),0 18px 46px rgba(0,0,0,.5)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .4s!important}
+.person:nth-child(even) .photo{border-color:#7dd3fc!important;box-shadow:0 0 0 7px rgba(14,165,233,.13),0 0 0 14px rgba(168,85,247,.06),0 0 42px rgba(14,165,233,.35),0 18px 46px rgba(0,0,0,.5)!important}
+.person:hover .photo{transform:scale(1.075) translateZ(24px)!important;border-color:#e0e7ff!important;box-shadow:0 0 0 10px rgba(139,92,246,.17),0 0 52px rgba(167,139,250,.55),0 22px 52px rgba(0,0,0,.5)!important}
+.person-info{padding:20px 0 0!important;text-align:left!important;transform:translateZ(20px)!important;background:transparent!important}
+.role{display:inline-flex!important;padding:6px 12px!important;border:1px solid rgba(196,181,253,.42)!important;border-radius:99px!important;background:linear-gradient(100deg,rgba(124,58,237,.22),rgba(14,165,233,.13))!important;color:#ddd6fe!important;font-size:9px!important;font-weight:900!important;letter-spacing:.14em!important}
+.person:nth-child(even) .role{border-color:rgba(125,211,252,.42)!important;color:#bae6fd!important}
+.person h3{font-size:23px!important;line-height:1.2!important;margin:13px 0 0!important;color:#f5f3ff!important;text-shadow:0 3px 22px rgba(139,92,246,.25)!important}
+.person p{display:block!important;color:#b8c4df!important;font-size:13px!important;line-height:1.8!important;margin:12px 0 0!important}
+.team-note{border-color:rgba(129,140,248,.3)!important;background:rgba(14,18,42,.72)!important;color:#aab8d5!important}
+@keyframes founderCardRise{from{opacity:0;transform:translateY(34px) rotateX(7deg) scale(.97);filter:blur(4px)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+.person{animation:founderCardRise .85s cubic-bezier(.16,1,.3,1) both!important}
+.person:nth-child(2){animation-delay:.07s!important}.person:nth-child(3){animation-delay:.14s!important}.person:nth-child(4){animation-delay:.21s!important}.person:nth-child(5){animation-delay:.28s!important}.person:nth-child(6){animation-delay:.35s!important}.person:nth-child(7){animation-delay:.42s!important}.person:nth-child(8){animation-delay:.49s!important}.person:nth-child(9){animation-delay:.56s!important}
+@media(max-width:700px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}.person{min-height:270px!important;padding:16px!important;border-radius:19px!important}.photo{width:clamp(82px,23vw,110px)!important;height:clamp(82px,23vw,110px)!important;flex-basis:clamp(82px,23vw,110px)!important}.person-info{padding-top:14px!important}.person h3{font-size:clamp(.88rem,3.8vw,1.08rem)!important}.person p{font-size:.72rem!important;line-height:1.6!important}.role{font-size:.55rem!important;letter-spacing:.08em!important;padding:5px 8px!important}}
+@media(max-width:370px){.person{padding:12px!important;min-height:245px!important}.photo{width:82px!important;height:82px!important;flex-basis:82px!important}.person h3{font-size:.85rem!important}}
+@media(prefers-reduced-motion:reduce){.person{animation:none!important;transition:none!important}.person:after{transition:none!important}}
+</style>
+
 </head>
 <body>
   <header class="wrap topbar">
