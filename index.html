@@ -2756,3 +2756,10 @@
     box-shadow:none!important;
   }
 </style>
+
+<style id="asdg-intro-flow-synced-to-loader">
+<!-- ASDG INTRO FLOW TIMING: sync the sweep with the full loader cycle -->
+/* Let each highlight travel slowly once during the complete 0–100% loading cycle. */
+#asdgIntro .asdg-track:after{animation:asdg-loader-flow 5.6s linear 1 both!important}
+#asdgIntro .asdg-progress:after{animation:asdg-progress-glint 5.6s linear 1 both!important}
+</style>
