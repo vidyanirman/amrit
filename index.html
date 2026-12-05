@@ -871,36 +871,65 @@
 </style>
 </style>
 
+<style id="asdg-intro-redesign-2026">
+#asdgIntro.asdg-intro{--intro-green:#39e982;position:fixed!important;inset:0!important;z-index:99999!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:24px!important;background:radial-gradient(ellipse at 50% 43%,rgba(25,145,72,.23),transparent 42%),linear-gradient(145deg,#020805 0%,#06170d 52%,#020805 100%)!important;color:#f3fff6!important;font-family:Inter,Poppins,system-ui,sans-serif!important;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#asdgIntro.asdg-intro:before,#asdgIntro.asdg-intro:after{content:none!important;display:none!important}
+#asdgIntro .asdg-new-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(100,255,160,.025) 50%,transparent 100%)}
+#asdgIntro .asdg-new-ambient:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(111,255,164,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,255,164,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:.45}
+#asdgIntro .asdg-new-ambient span{position:absolute;width:5px;height:5px;border-radius:50%;background:#7dffae;box-shadow:0 0 18px 5px rgba(57,233,130,.35);animation:asdg-new-drift 8s ease-in-out infinite}
+#asdgIntro .asdg-new-ambient span:nth-child(1){left:13%;top:24%}
+#asdgIntro .asdg-new-ambient span:nth-child(2){right:15%;top:33%;animation-delay:-3s}
+#asdgIntro .asdg-new-ambient span:nth-child(3){left:23%;bottom:19%;animation-delay:-5s}
+#asdgIntro .asdg-new-content{position:relative;z-index:2;width:min(92vw,680px);text-align:center;padding:clamp(10px,3vh,28px) 8px;display:flex;flex-direction:column;align-items:center}
+#asdgIntro .asdg-new-kicker{display:flex;align-items:center;justify-content:center;gap:11px;color:#a9cbb5;font-size:10px;font-weight:800;letter-spacing:.23em;text-transform:uppercase;animation:asdg-new-rise .8s both}
+#asdgIntro .asdg-new-dot{width:7px;height:7px;border-radius:50%;background:#4df08e;box-shadow:0 0 14px #39e982}
+#asdgIntro .asdg-kicker-line{width:34px;height:1px;background:linear-gradient(90deg,transparent,#3bdb7d)}
+#asdgIntro .asdg-new-logo-wrap{position:relative;width:min(72vw,330px);height:min(38vh,310px);min-height:190px;display:grid;place-items:center;margin:clamp(12px,3vh,28px) auto 0;perspective:900px}
+#asdgIntro .asdg-new-logo-glow{position:absolute;width:78%;height:72%;border-radius:50%;background:rgba(24,180,82,.19);filter:blur(48px);animation:asdg-new-glow 4s ease-in-out infinite}
+#asdgIntro .asdg-build-logo{position:relative;z-index:2;display:block;width:100%;height:100%;max-width:330px;max-height:310px;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 20px 38px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(49,232,125,.18));animation:asdg-new-logo-in 1.1s cubic-bezier(.16,.8,.2,1) both,asdg-new-logo-float 5s ease-in-out 1.1s infinite}
+#asdgIntro .asdg-new-title{margin:4px 0 0;color:#f4fff7;font-size:clamp(25px,5.2vw,43px);font-weight:950;letter-spacing:.075em;line-height:1.1}
+#asdgIntro .asdg-new-title span{color:#56e88d}
+#asdgIntro .asdg-new-subtitle{margin:11px 0 0;color:#8da997;font-size:9px;font-weight:700;letter-spacing:.25em}
+#asdgIntro .asdg-new-loader{width:min(100%,420px);margin:clamp(26px,5vh,42px) auto 0;text-align:left}
+#asdgIntro .asdg-new-loader-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:#a7c4b0;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+#asdgIntro .asdg-new-loader-meta strong{color:#c5ffda;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#asdgIntro .asdg-track{position:relative!important;display:block!important;width:100%!important;height:7px!important;overflow:hidden!important;border:1px solid rgba(125,255,174,.24)!important;border-radius:2px!important;background:#10271a!important;box-shadow:inset 0 1px 4px rgba(0,0,0,.5)!important}
+#asdgIntro .asdg-progress{display:block!important;position:relative!important;inset:auto!important;width:0;height:100%!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,#0d9b4b,#4df08e,#c0ffd5)!important;box-shadow:0 0 18px rgba(57,233,130,.7)!important;transition:width .08s linear!important}
+#asdgIntro .asdg-new-loader-foot{display:flex;justify-content:space-between;margin-top:9px;color:#567563;font-size:8px;font-weight:800;letter-spacing:.17em}
+#asdgIntro .asdg-enter-early{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:24px!important;min-width:220px!important;margin-top:clamp(23px,4vh,34px)!important;padding:15px 22px!important;border:1px solid rgba(118,255,167,.62)!important;border-radius:8px!important;background:linear-gradient(110deg,#0e6b36,#15994c 58%,#0d713b)!important;color:#f2fff6!important;font-size:11px!important;font-weight:900!important;letter-spacing:.19em!important;box-shadow:0 12px 35px rgba(0,0,0,.35),0 0 25px rgba(38,213,107,.16)!important;cursor:pointer!important;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important}
+#asdgIntro .asdg-enter-early:hover{transform:translateY(-3px)!important;box-shadow:0 16px 42px rgba(0,0,0,.4),0 0 32px rgba(38,213,107,.28)!important;filter:brightness(1.12)}
+#asdgIntro .asdg-enter-early i{font-size:13px}
+#asdgIntro .asdg-new-footnote{display:flex;align-items:center;gap:10px;margin-top:25px;color:#607b69;font-size:8px;font-weight:800;letter-spacing:.18em}
+#asdgIntro .asdg-foot-sep{color:#36d978}
+#asdgIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@keyframes asdg-new-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes asdg-new-logo-in{from{opacity:0;transform:translateY(20px) rotateX(16deg) scale(.82)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes asdg-new-logo-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes asdg-new-glow{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes asdg-new-drift{0%,100%{transform:translate3d(0,0,0);opacity:.35}50%{transform:translate3d(12px,-20px,0);opacity:1}}
+@media(max-width:480px){#asdgIntro .asdg-new-content{width:94vw;padding:8px 4px}#asdgIntro .asdg-new-kicker{font-size:8px;letter-spacing:.16em;gap:8px}#asdgIntro .asdg-new-logo-wrap{width:min(78vw,270px);height:min(32vh,245px);min-height:165px;margin-top:14px}#asdgIntro .asdg-new-title{font-size:clamp(23px,7vw,32px)}#asdgIntro .asdg-new-subtitle{font-size:7px;letter-spacing:.17em}#asdgIntro .asdg-new-loader{margin-top:25px}#asdgIntro .asdg-enter-early{width:min(82vw,290px);min-width:0;padding:14px 18px}}
+@media(max-height:650px){#asdgIntro .asdg-new-content{padding:4px}#asdgIntro .asdg-new-logo-wrap{height:28vh;min-height:130px;margin-top:8px}#asdgIntro .asdg-new-loader{margin-top:15px}#asdgIntro .asdg-enter-early{margin-top:14px!important;padding:11px 20px!important}#asdgIntro .asdg-new-footnote{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){#asdgIntro *,#asdgIntro *:before,#asdgIntro *:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="overflow-x-hidden antialiased">
-<section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics logo construction intro">
-  <div class="asdg-blueprint-grid" aria-hidden="true"></div>
-  <div class="asdg-blueprint-vignette" aria-hidden="true"></div>
-  <div class="asdg-scanline" aria-hidden="true"></div>
-  <div class="asdg-blueprint-corner corner-tl" aria-hidden="true"></div><div class="asdg-blueprint-corner corner-tr" aria-hidden="true"></div>
-  <div class="asdg-blueprint-corner corner-bl" aria-hidden="true"></div><div class="asdg-blueprint-corner corner-br" aria-hidden="true"></div>
-  <div class="asdg-content asdg-build-content">
-    <div class="asdg-build-label"><span class="asdg-live-dot"></span> BRAND SYSTEM / INITIALIZING</div>
-    <div class="asdg-emblem-stage asdg-logo-build-stage">
-      <div class="asdg-build-grid-disc" aria-hidden="true"></div>
-      <div class="asdg-build-orbit orbit-a" aria-hidden="true"></div><div class="asdg-build-orbit orbit-b" aria-hidden="true"></div>
-      <div class="asdg-build-depth" aria-hidden="true"></div>
-      <div class="asdg-logo-disc" aria-label="AS Digital Graphics logo in animated circular frame">
-        <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=8" alt="AS Digital Graphics official AS logo" decoding="async" fetchpriority="high">
-      </div>
-      <div class="asdg-build-crosshair crosshair-one" aria-hidden="true"></div><div class="asdg-build-crosshair crosshair-two" aria-hidden="true"></div>
-      <div class="asdg-build-dim dim-top" aria-hidden="true">AS / 001</div><div class="asdg-build-dim dim-bottom" aria-hidden="true">VECTOR IDENTITY</div>
+<section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics intro">
+  <div class="asdg-new-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="asdg-new-content">
+    <div class="asdg-new-kicker"><span class="asdg-new-dot"></span> AS DIGITAL GRAPHICS <span class="asdg-kicker-line"></span> STUDIO EXPERIENCE</div>
+    <div class="asdg-new-logo-wrap">
+      <div class="asdg-new-logo-glow" aria-hidden="true"></div>
+      <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=9" alt="AS Digital Graphics official logo" decoding="async" fetchpriority="high">
     </div>
-    <div class="asdg-loader asdg-build-loader">
-      <div class="asdg-loader-meta"><span class="asdg-loading-label" id="asdgStatus">Constructing brand geometry</span><span class="asdg-percent" id="asdgPercent">0%</span></div>
+    <h1 class="asdg-new-title">AS DIGITAL <span>GRAPHICS</span></h1>
+    <p class="asdg-new-subtitle">CREATIVE STUDIO · DESIGN · DIGITAL EXPERIENCE</p>
+    <div class="asdg-new-loader">
+      <div class="asdg-new-loader-meta"><span id="asdgStatus">Preparing your experience</span><strong id="asdgPercent">0%</strong></div>
       <div class="asdg-track"><div class="asdg-progress" id="asdgProgress"></div></div>
+      <div class="asdg-new-loader-foot"><span>SYSTEM INITIALIZATION</span><span>100% READY</span></div>
     </div>
-    <div class="asdg-bottom-note">A creative identity, built with precision</div>
-    <button class="asdg-enter-early" id="asdgEnterEarly" type="button">
-      <i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i>
-      <span>Enter Editnex Now</span>
-    </button>
-    <div class="asdg-enter-hint">Skip the intro animation · Enter before 100%</div>
+    <button class="asdg-enter-early" id="asdgEnterEarly" type="button"><span>ENTER EDITNEX</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    <div class="asdg-new-footnote"><span>DESIGNED TO CREATE</span><span class="asdg-foot-sep">/</span><span>BUILT BY AMRIT SINGH</span></div>
   </div>
 </section>
 
