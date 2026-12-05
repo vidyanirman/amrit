@@ -4,7 +4,8 @@ const http = require("node:http");
 
 const PORT = Number(process.env.PORT || 3000);
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
-// llama-3.3-70b-versatile was retired on 2026-08-16; use its supported successor.\nconst GROQ_MODEL = "openai/gpt-oss-120b";
+// llama-3.3-70b-versatile was retired on 2026-08-16; use its supported successor.
+const GROQ_MODEL = "openai/gpt-oss-120b";
 // Always allow the production GitHub Pages origin. Add configured custom origins too.
 const ALLOWED_ORIGINS = new Set([
   "https://vidyanirman.github.io",
