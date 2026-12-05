@@ -917,6 +917,35 @@
 #asdgIntro .asdg-progress{position:absolute!important;left:0!important;top:0!important;height:100%!important;min-width:0!important;z-index:1;background:linear-gradient(90deg,#087d3b 0%,#20c968 58%,#9bffc0 100%)!important;box-shadow:0 0 18px rgba(57,233,130,.62)!important}
 #asdgIntro .asdg-percent-inside{position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#effff4!important;font:800 12px/1 ui-monospace,monospace!important;letter-spacing:.05em!important;text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.45)!important;pointer-events:none!important;font-variant-numeric:tabular-nums!important}
 
+
+/* More breathing room below the logo + animated side tech graphics */
+#asdgIntro .asdg-new-logo-wrap{margin-bottom:clamp(22px,4vh,38px)!important}
+#asdgIntro .asdg-new-title{margin-top:0!important}
+#asdgIntro .asdg-side-visual{position:absolute;z-index:1;top:50%;width:76px;height:150px;transform:translateY(-50%);pointer-events:none;opacity:.9}
+#asdgIntro .asdg-side-visual.side-left{left:-76px}
+#asdgIntro .asdg-side-visual.side-right{right:-76px;transform:translateY(-50%) scaleX(-1)}
+#asdgIntro .asdg-side-visual:before{content:"";position:absolute;left:23px;top:19px;width:48px;height:112px;border:1px solid rgba(76,239,139,.38);border-left:0;border-radius:0 60% 60% 0;transform:skewY(-13deg);filter:drop-shadow(0 0 7px rgba(50,231,120,.25));animation:asdg-side-arc 4.5s ease-in-out infinite}
+#asdgIntro .asdg-side-visual:after{content:"";position:absolute;left:8px;top:50%;width:9px;height:9px;border:1px solid #9cffbd;border-radius:50%;box-shadow:0 0 12px #3ce77c,0 0 28px rgba(60,231,124,.65);animation:asdg-side-node 2.4s ease-in-out infinite}
+#asdgIntro .asdg-side-visual i{position:absolute;left:4px;top:27px;width:26px;height:1px;background:linear-gradient(90deg,transparent,#8dffb2);box-shadow:0 0 9px #43e984;transform:rotate(-24deg);animation:asdg-side-line 2.8s ease-in-out infinite}
+#asdgIntro .asdg-side-visual b{position:absolute;left:20px;bottom:28px;width:34px;height:1px;background:linear-gradient(90deg,#8dffb2,transparent);box-shadow:0 0 8px #43e984;transform:rotate(22deg);animation:asdg-side-line 3.4s ease-in-out infinite reverse}
+#asdgIntro .asdg-side-visual span{position:absolute;left:42px;top:12px;width:5px;height:5px;border-radius:50%;background:#baffd0;box-shadow:0 0 12px 3px rgba(64,239,133,.7);animation:asdg-side-particle 3.2s ease-in-out infinite}
+#asdgIntro .asdg-side-visual em{position:absolute;left:13px;bottom:12px;width:4px;height:4px;border-radius:50%;background:#4df08e;box-shadow:0 0 10px 2px #4df08e;animation:asdg-side-particle 2.7s ease-in-out -1s infinite}
+@keyframes asdg-side-arc{0%,100%{opacity:.35;transform:skewY(-13deg) scaleY(.9)}50%{opacity:1;transform:skewY(8deg) scaleY(1.08)}}
+@keyframes asdg-side-node{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.35);opacity:1}}
+@keyframes asdg-side-line{0%,100%{opacity:.3;transform:translateX(-4px) rotate(-24deg)}50%{opacity:1;transform:translateX(5px) rotate(-14deg)}}
+@keyframes asdg-side-particle{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(9px,-16px);opacity:1}}
+@media(max-width:600px){
+ #asdgIntro .asdg-new-logo-wrap{margin-bottom:clamp(20px,3.5vh,28px)!important}
+ #asdgIntro .asdg-side-visual{width:38px;height:112px;opacity:.72}
+ #asdgIntro .asdg-side-visual.side-left{left:-31px}
+ #asdgIntro .asdg-side-visual.side-right{right:-31px}
+ #asdgIntro .asdg-side-visual:before{left:13px;width:23px;height:84px;top:14px}
+ #asdgIntro .asdg-side-visual i{left:1px;width:16px}
+ #asdgIntro .asdg-side-visual b{left:9px;width:21px}
+ #asdgIntro .asdg-side-visual span{left:23px}
+}
+@media(prefers-reduced-motion:reduce){#asdgIntro .asdg-side-visual:before,#asdgIntro .asdg-side-visual:after,#asdgIntro .asdg-side-visual i,#asdgIntro .asdg-side-visual b,#asdgIntro .asdg-side-visual span,#asdgIntro .asdg-side-visual em{animation:none!important}}
+
 </style>
 </head>
 <body class="overflow-x-hidden antialiased">
@@ -926,6 +955,8 @@
     <div class="asdg-new-kicker"><span class="asdg-new-dot"></span> AS DIGITAL GRAPHICS <span class="asdg-kicker-line"></span> STUDIO EXPERIENCE</div>
     <div class="asdg-new-logo-wrap">
       <div class="asdg-new-logo-glow" aria-hidden="true"></div>
+      <div class="asdg-side-visual side-left" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
+      <div class="asdg-side-visual side-right" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
       <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=9" alt="AS Digital Graphics official logo" decoding="async" fetchpriority="high">
     </div>
     <h1 class="asdg-new-title">AS DIGITAL <span>GRAPHICS</span></h1>
