@@ -56,7 +56,25 @@
     @media(max-width:540px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.person{min-width:0;min-height:225px;padding:15px 8px 17px}.photo{width:clamp(92px,29vw,132px);height:clamp(92px,29vw,132px);margin-top:3px}.person-info{padding:12px 3px 0}.person h3{font-size:clamp(.82rem,3.5vw,1rem);overflow-wrap:anywhere}.role{font-size:.57rem;letter-spacing:.07em;padding:4px 7px}}
     @media(max-width:370px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person{padding-left:5px;padding-right:5px}.photo{width:90px;height:90px}.person h3{font-size:.82rem}}
 
-  </style>
+  
+    /* Match the homepage index.html founder-profile cards across all nine team members. */
+    .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1050px;margin:0 auto;perspective:none}
+    .person{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:0;padding:27px;border-radius:24px;background:linear-gradient(145deg,#0e1d14,#070d09 75%);border:1px solid rgba(74,222,128,.22);box-shadow:0 18px 50px rgba(0,0,0,.32);transition:transform .35s,border-color .35s,box-shadow .35s;transform:none;animation:teamReveal .85s cubic-bezier(.16,1,.3,1) both}
+    .person:before{content:"";position:absolute;inset:0 0 auto;height:4px;z-index:2;border-radius:24px 24px 0 0;background:linear-gradient(90deg,#22c55e,#bbf7d0,transparent);opacity:1}
+    .person:after{content:"";position:absolute;top:-80%;left:-55%;width:55%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);pointer-events:none;transition:left .8s ease}
+    .person:hover{transform:translateY(-8px);border-color:rgba(74,222,128,.58);background:linear-gradient(145deg,#102719,#070d09 75%);box-shadow:0 25px 65px rgba(0,0,0,.46),0 0 28px rgba(34,197,94,.1)}
+    .person:hover:after{left:120%}
+    .photo{width:112px;height:112px;flex:0 0 112px;margin:4px 0 0;border:3px solid rgba(74,222,128,.78);border-radius:50%;box-shadow:0 0 0 7px rgba(34,197,94,.08),0 0 28px rgba(45,212,191,.18),0 18px 44px rgba(0,0,0,.42);transition:box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s ease}
+    .person:hover .photo{transform:scale(1.06);border-color:#bbf7d0;box-shadow:0 0 0 10px rgba(34,197,94,.12),0 0 42px rgba(45,212,191,.30),0 22px 52px rgba(0,0,0,.48)}
+    .photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+    .person-info{padding:19px 0 0;text-align:left;transform:none;background:transparent;border:0;box-shadow:none}
+    .role{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid rgba(74,222,128,.25);border-radius:99px;background:rgba(34,197,94,.09);color:#86efac;font-size:9px;font-weight:900;letter-spacing:.12em}
+    .person h3{font-size:22px;line-height:1.2;margin:12px 0 0;color:#f0fdf4;letter-spacing:-.02em}
+    .person p{display:block;color:#b6c8bb;font-size:13px;line-height:1.8;margin:12px 0 0}
+    .team-note{max-width:1050px;margin:22px auto 0;border-color:rgba(74,222,128,.25);background:rgba(12,25,16,.7);color:#a8b8ac}
+    @media(max-width:700px){.team-grid{grid-template-columns:1fr;gap:18px}.person{padding:23px}.photo{width:94px;height:94px;flex-basis:94px}.person-info{padding-top:16px}.person h3{font-size:21px}}
+    @media(prefers-reduced-motion:reduce){.person{animation:none!important}.person:after{transition:none!important}}
+</style>
 </head>
 <body>
   <header class="wrap topbar">
