@@ -2763,3 +2763,11 @@
 #asdgIntro .asdg-track:after{animation:asdg-loader-flow 5.6s linear 1 both!important}
 #asdgIntro .asdg-progress:after{animation:asdg-progress-glint 5.6s linear 1 both!important}
 </style>
+
+<style id="asdg-intro-connected-progress-only">
+/* The loader itself is the only moving line: it grows continuously from 0% to 100%. */
+#asdgIntro .asdg-track{position:relative!important;overflow:hidden!important;background:#1b3023!important}
+#asdgIntro .asdg-track:after,
+#asdgIntro .asdg-progress:after{content:none!important;display:none!important;animation:none!important}
+#asdgIntro .asdg-progress{position:relative!important;display:block!important;height:100%!important;min-width:0!important;border-radius:inherit!important;background:linear-gradient(90deg,#0c9d4a 0%,#22d66b 68%,#72ffab 100%)!important;box-shadow:0 0 13px rgba(25,214,107,.72),0 0 3px rgba(160,255,195,.75)!important;transition:width .08s linear!important}
+</style>
