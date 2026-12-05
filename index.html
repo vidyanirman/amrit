@@ -838,6 +838,37 @@
     .asdg-blueprint-intro .asdg-logo-disc{width:clamp(230px,66vw,280px)!important}
     .asdg-blueprint-intro .asdg-logo-disc:after{inset:-27px!important}
   }
+
+<style id="asdg-intro-remove-loader-rings-final">
+  /* Remove the two circular outlines behind the percentage indicator.
+     Keep the percentage text and place the main AS emblem above the loader layer. */
+  .asdg-blueprint-intro .asdg-build-loader .asdg-track{
+    width:min(330px,78vw)!important;
+    height:4px!important;
+    border:0!important;
+    border-radius:999px!important;
+    padding:0!important;
+    background:rgba(82,155,235,.16)!important;
+    box-shadow:none!important;
+    overflow:hidden!important;
+  }
+  .asdg-blueprint-intro .asdg-build-loader .asdg-track:before,
+  .asdg-blueprint-intro .asdg-build-loader .asdg-track:after{
+    content:none!important;
+    display:none!important;
+  }
+  .asdg-blueprint-intro .asdg-build-loader .asdg-progress{
+    position:relative!important;
+    inset:auto!important;
+    height:100%!important;
+    border-radius:999px!important;
+    background:linear-gradient(90deg,#2679d8,#70bdff)!important;
+  }
+  .asdg-blueprint-intro .asdg-logo-build-stage{z-index:5!important}
+  .asdg-blueprint-intro .asdg-logo-disc{z-index:30!important}
+  .asdg-blueprint-intro .asdg-logo-disc .asdg-build-logo{position:relative!important;z-index:31!important}
+  .asdg-blueprint-intro .asdg-build-loader{position:relative!important;z-index:1!important}
+</style>
 </style>
 
 </head>
