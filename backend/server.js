@@ -152,7 +152,7 @@ async function handleChat(req, res) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\\/+$/, "") || "/";
+  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\/+$/, "") || "/";
 
   if (!applyCors(req, res)) {
     return sendJson(res, 403, { error: "Origin not allowed." });
