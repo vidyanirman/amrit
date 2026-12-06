@@ -1477,6 +1477,18 @@
             .creative-portal-card.editnex-ai-portal p{color:#d4e8da!important}
             .creative-portal-card.editnex-ai-portal .portal-card-watermark{color:rgba(134,239,172,.16)!important}
             .creative-portal-card.editnex-ai-portal:hover{border-color:#86efac!important;box-shadow:0 22px 52px rgba(0,0,0,.4),0 0 38px rgba(34,197,94,.24)!important}
+            /* Keep every decorative layer behind the actual portal content. */
+            .creative-portal-card.editnex-ai-portal:before{z-index:0!important;pointer-events:none!important}
+            .creative-portal-card.editnex-ai-portal:after{z-index:0!important;pointer-events:none!important}
+            .creative-portal-card.editnex-ai-portal>.editnex-ai-art,
+            .creative-portal-card.editnex-ai-portal>.portal-card-tag,
+            .creative-portal-card.editnex-ai-portal>h3,
+            .creative-portal-card.editnex-ai-portal>p,
+            .creative-portal-card.editnex-ai-portal>.portal-card-action{position:relative!important;z-index:4!important}
+            .creative-portal-card.editnex-ai-portal>.portal-card-watermark{display:none!important}
+            .creative-portal-card.editnex-ai-portal>.editnex-ai-art{isolation:isolate;overflow:visible}
+            .creative-portal-card.editnex-ai-portal>h3{background:linear-gradient(100deg,#123b23 0%,#0b2415 100%)!important;border-color:rgba(134,239,172,.55)!important;box-shadow:0 0 0 4px rgba(34,197,94,.07),0 10px 26px rgba(0,0,0,.28),0 0 20px rgba(34,197,94,.12)!important;text-shadow:0 2px 12px rgba(74,222,128,.32)!important}
+
             @keyframes editnex-robot-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
             @media(max-width:520px){.editnex-ai-art{height:150px}.creative-portal-card.editnex-ai-portal h3{padding:8px 13px;font-size:1.25rem}}
             @media(prefers-reduced-motion:reduce){.editnex-ai-robot{animation:none!important}}
