@@ -966,6 +966,40 @@
 @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-track:after,#asdgIntro .asdg-progress:after{animation:none!important}}
 
 </style>
+
+<style id="asdg-desktop-intro-logo-layout-fix">
+  /* Keep the intro logo in its own clear layer and prevent vertical overlap on laptops. */
+  #asdgIntro{display:grid!important;place-items:center!important;overflow:hidden!important}
+  #asdgIntro .asdg-new-content{position:relative!important;z-index:5!important;width:min(92vw,680px)!important;max-height:100dvh!important;min-height:0!important;justify-content:center!important;overflow:visible!important;padding:clamp(8px,1.8vh,18px) 10px!important}
+  #asdgIntro .asdg-new-logo-wrap{position:relative!important;z-index:4!important;flex:0 1 auto!important;width:min(58vw,290px)!important;height:clamp(150px,27vh,230px)!important;min-height:0!important;max-height:230px!important;margin:clamp(8px,1.5vh,14px) auto clamp(12px,2vh,20px)!important}
+  #asdgIntro .asdg-build-logo{position:relative!important;z-index:3!important;width:100%!important;height:100%!important;max-width:290px!important;max-height:230px!important;object-fit:contain!important}
+  #asdgIntro .asdg-new-logo-glow{z-index:0!important;pointer-events:none!important}
+  #asdgIntro .asdg-side-visual{z-index:1!important}
+  #asdgIntro .asdg-new-title,#asdgIntro .asdg-new-subtitle,#asdgIntro .asdg-new-loader,#asdgIntro .asdg-enter-early,#asdgIntro .asdg-new-footnote{position:relative!important;z-index:5!important;flex-shrink:0!important}
+  #asdgIntro .asdg-new-loader{margin-top:clamp(14px,2.5vh,24px)!important}
+  #asdgIntro .asdg-enter-early{margin-top:clamp(14px,2.2vh,22px)!important}
+  #asdgIntro .asdg-new-footnote{margin-top:clamp(10px,1.8vh,18px)!important}
+  @media(min-width:700px) and (max-height:850px){
+    #asdgIntro .asdg-new-content{padding:6px 10px!important}
+    #asdgIntro .asdg-new-logo-wrap{height:clamp(132px,22vh,190px)!important;width:min(48vw,250px)!important;margin-top:6px!important;margin-bottom:10px!important}
+    #asdgIntro .asdg-build-logo{max-width:250px!important;max-height:190px!important}
+    #asdgIntro .asdg-new-loader{margin-top:12px!important}
+    #asdgIntro .asdg-enter-early{margin-top:12px!important;padding:11px 22px!important}
+    #asdgIntro .asdg-new-footnote{margin-top:9px!important}
+  }
+  @media(max-height:620px){
+    #asdgIntro .asdg-new-content{padding:4px 8px!important}
+    #asdgIntro .asdg-new-kicker{font-size:8px!important}
+    #asdgIntro .asdg-new-logo-wrap{height:118px!important;width:160px!important;margin:4px auto 6px!important}
+    #asdgIntro .asdg-build-logo{max-width:160px!important;max-height:118px!important}
+    #asdgIntro .asdg-new-title{font-size:24px!important}
+    #asdgIntro .asdg-new-subtitle{margin-top:5px!important;font-size:7px!important}
+    #asdgIntro .asdg-new-loader{margin-top:8px!important}
+    #asdgIntro .asdg-enter-early{margin-top:8px!important;padding:8px 16px!important;min-height:36px!important}
+    #asdgIntro .asdg-new-footnote{margin-top:6px!important;font-size:7px!important}
+  }
+  @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-build-logo{animation:none!important}}
+</style>
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics intro">
