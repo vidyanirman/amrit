@@ -1215,6 +1215,31 @@
 #as-founder-showcase .as-founder-eyebrow{color:#86efac;font-size:.72rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
 #as-founder-showcase h2{margin:.55rem 0 .7rem;font-size:clamp(1.8rem,6vw,3rem);line-height:1.08;font-weight:900;letter-spacing:-.045em;background:linear-gradient(100deg,#f0fdf4,#4ade80,#bbf7d0);background-clip:text;-webkit-background-clip:text;color:transparent}
 #as-founder-showcase .as-founder-line{max-width:620px;margin:0 auto;color:#b8cabe;font-size:clamp(.86rem,2.5vw,1rem);line-height:1.8}
+/* Desktop-only expanded brand composition; the existing mobile logo layout stays untouched. */
+@media(min-width:1024px){
+ #as-founder-showcase{padding:5.8rem 3rem;text-align:left;background:radial-gradient(ellipse at 18% 48%,rgba(22,163,74,.17),transparent 38%),radial-gradient(ellipse at 88% 20%,rgba(16,185,129,.08),transparent 34%),linear-gradient(135deg,#040906,#09150d 58%,#030705)}
+ #as-founder-showcase:before{left:23%;top:50%;width:470px;opacity:.55}
+ #as-founder-showcase .as-founder-inner{width:min(100%,1240px);display:grid;grid-template-columns:minmax(360px,.9fr) minmax(440px,1.1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(3rem,7vw,7rem);align-items:center}
+ #as-founder-showcase .as-logo-frame{grid-column:1;grid-row:1/5;width:min(100%,470px);margin:0 auto;justify-self:center}
+ #as-founder-showcase .as-founder-eyebrow{grid-column:2;grid-row:1;align-self:end;letter-spacing:.34em}
+ #as-founder-showcase h2{grid-column:2;grid-row:2;font-size:clamp(2.6rem,4vw,4.15rem);max-width:680px;margin:.8rem 0 1rem}
+ #as-founder-showcase .as-founder-line{grid-column:2;grid-row:3;max-width:650px;margin:0;color:#b8cabe;font-size:1.02rem}
+ #as-founder-showcase .as-desktop-quote-panel{grid-column:2;grid-row:4;display:grid;gap:12px;width:100%;margin-top:28px}
+ #as-founder-showcase .as-quote-heading{display:flex;align-items:center;gap:10px;margin-bottom:2px;color:#86efac;font-size:.64rem;font-weight:900;letter-spacing:.2em}
+ #as-founder-showcase .as-quote-heading>span:last-child{margin-left:auto;color:#668b72;font-variant-numeric:tabular-nums}
+ #as-founder-showcase .as-quote-pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #4ade80;animation:as-quote-pulse 2s ease-in-out infinite}
+ #as-founder-showcase .as-quote-card{position:relative;display:grid;grid-template-columns:34px 1fr 28px;align-items:center;gap:14px;padding:17px 19px;border:1px solid rgba(134,239,172,.16);border-radius:17px;background:linear-gradient(110deg,rgba(14,39,23,.84),rgba(5,15,9,.78));box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);backdrop-filter:blur(12px);animation:as-quote-rise .8s both;transition:transform .3s,border-color .3s,box-shadow .3s}
+ #as-founder-showcase .as-quote-card:hover{transform:translateX(7px);border-color:rgba(134,239,172,.48);box-shadow:0 16px 38px rgba(0,0,0,.3),0 0 25px rgba(34,197,94,.08)}
+ #as-founder-showcase .as-quote-card-two{animation-delay:.14s}#as-founder-showcase .as-quote-card-three{animation-delay:.28s}
+ #as-founder-showcase .as-quote-index{color:#4ade80;font-size:.7rem;font-weight:950;letter-spacing:.08em}
+ #as-founder-showcase .as-quote-card strong{display:block;color:#eaffef;font-size:.91rem;font-weight:850;letter-spacing:-.015em}
+ #as-founder-showcase .as-quote-card p{margin-top:4px;color:#91aa98;font-size:.72rem;line-height:1.55}
+ #as-founder-showcase .as-quote-card>i{color:#6ee7a0;font-size:1.05rem;text-align:right}
+}
+@keyframes as-quote-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes as-quote-pulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+@media(max-width:1023px){#as-founder-showcase .as-desktop-quote-panel{display:none!important}}
+@media(prefers-reduced-motion:reduce){#as-founder-showcase .as-quote-card,#as-founder-showcase .as-quote-pulse{animation:none!important}}
 @keyframes as-logo-3d{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(-3deg) scale(1);box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 42px rgba(34,197,94,.2)}25%{transform:translateY(-12px) rotateX(5deg) rotateY(3deg) scale(1.025);box-shadow:0 38px 95px rgba(0,0,0,.52),0 0 70px rgba(34,197,94,.32)}50%{transform:translateY(-5px) rotateX(0deg) rotateY(5deg) scale(1.035);box-shadow:0 34px 90px rgba(0,0,0,.5),0 0 78px rgba(34,197,94,.3)}75%{transform:translateY(-14px) rotateX(-4deg) rotateY(-2deg) scale(1.02);box-shadow:0 40px 100px rgba(0,0,0,.54),0 0 66px rgba(34,197,94,.28)}}@keyframes as-logo-aura{to{transform:rotate(360deg)}}
 @keyframes as-ring-breathe{0%,100%{opacity:.45;scale:.96}50%{opacity:1;scale:1.04}}
 @media(max-width:480px){#as-founder-showcase{padding:3.2rem 1rem 3.6rem}#as-founder-showcase .as-logo-frame{width:min(88vw,360px);border-radius:25px}#as-founder-showcase .as-logo-frame:after{border-radius:19px}}
@@ -1225,6 +1250,12 @@
 <p class="as-founder-eyebrow">AS Digital Graphics</p>
 <h2>Built with Vision. Driven by Creativity.</h2>
 <p class="as-founder-line">Founded by Amrit Singh, building creative digital experiences with passion, purpose and innovation.</p>
+<div class="as-desktop-quote-panel" aria-label="Studio vision and creative principles">
+  <div class="as-quote-heading"><span class="as-quote-pulse"></span> THE EDITNEX MINDSET <span>01 — 03</span></div>
+  <article class="as-quote-card as-quote-card-one"><span class="as-quote-index">01</span><div><strong>Ideas deserve a powerful visual identity.</strong><p>We turn imagination into designs that speak before words do.</p></div><i class="fas fa-wand-magic-sparkles"></i></article>
+  <article class="as-quote-card as-quote-card-two"><span class="as-quote-index">02</span><div><strong>Every detail builds the bigger picture.</strong><p>Purposeful creativity. Thoughtful design. A polished finish.</p></div><i class="fas fa-gem"></i></article>
+  <article class="as-quote-card as-quote-card-three"><span class="as-quote-index">03</span><div><strong>Create boldly. Make it memorable.</strong><p>Digital experiences made to leave a lasting impression.</p></div><i class="fas fa-bolt"></i></article>
+</div>
 </div>
 </section>
 
