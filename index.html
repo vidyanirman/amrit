@@ -1000,6 +1000,73 @@
   }
   @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-build-logo{animation:none!important}}
 </style>
+
+<style id="editnex-professional-finish">
+  /* Cohesive studio-wide finish: calmer surfaces, clearer hierarchy, consistent spacing. */
+  :root{
+    --studio-bg:#050a07;--studio-surface:#0b1710;--studio-surface-2:#102117;
+    --studio-line:rgba(134,239,172,.18);--studio-green:#4ade80;
+    --studio-text:#eff8f1;--studio-muted:#a6b8aa;
+  }
+  html{scroll-padding-top:92px}
+  body{font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  section[id]{scroll-margin-top:92px}
+  header{min-height:68px;border-bottom:1px solid var(--studio-line)!important}
+  header nav{gap:clamp(10px,1.5vw,22px)!important}
+  header nav a{font-size:12px;font-weight:650;letter-spacing:.01em;transition:color .2s ease,opacity .2s ease}
+  header nav a:hover{color:#86efac!important}
+  header a,header button{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+  header .gradient-blue{border:1px solid rgba(134,239,172,.24)!important}
+  h1,h2,h3,h4{ text-wrap:balance }
+  p{ text-wrap:pretty }
+  .portal-shortcuts-section,.portal-shortcuts-heading,.creative-portal-grid{isolation:isolate}
+  .portal-shortcuts-heading h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:900;letter-spacing:-.045em;color:#f0fdf4}
+  .portal-shortcuts-heading p{max-width:560px;margin:10px auto 0;color:var(--studio-muted);font-size:.88rem;line-height:1.75}
+  .portal-shortcut{
+    min-height:88px!important;padding:17px 18px!important;border:1px solid rgba(134,239,172,.16)!important;
+    border-radius:17px!important;background:linear-gradient(145deg,rgba(16,36,23,.94),rgba(7,15,10,.98))!important;
+    box-shadow:0 10px 28px rgba(0,0,0,.18)!important;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important
+  }
+  .portal-shortcut:hover{transform:translateY(-4px)!important;border-color:rgba(134,239,172,.48)!important;box-shadow:0 17px 38px rgba(0,0,0,.3),0 0 22px rgba(34,197,94,.08)!important}
+  .portal-shortcut>span b{font-size:13px!important;font-weight:850!important;color:#effcf2}
+  .portal-shortcut>span small{font-size:10px!important;color:#9fb5a5!important;line-height:1.5}
+  .creative-portal-card,.about-portal-card,.service-card,.gallery-item,.team-card,.leadership-card{
+    border-radius:20px!important;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important
+  }
+  .creative-portal-card p,.about-portal-card p{line-height:1.7}
+  .creative-portal-card:hover,.about-portal-card:hover,.service-card:hover,.team-card:hover,.leadership-card:hover{
+    transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.32),0 0 22px rgba(34,197,94,.07)!important
+  }
+  .gallery-item{overflow:hidden}
+  .gallery-item img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .gallery-item:hover img{transform:scale(1.035)}
+  button,.btn-primary,.portal-launch,.video-lab-primary-cta{font-weight:800;letter-spacing:.01em}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid #86efac!important;outline-offset:3px
+  }
+  input,select,textarea{border-radius:12px!important}
+  footer{border-top:1px solid var(--studio-line)!important}
+  footer a{transition:color .2s ease}
+  footer a:hover{color:#86efac!important}
+  #as-founder-showcase .as-quote-card{border-color:rgba(134,239,172,.2);background:linear-gradient(115deg,rgba(15,39,24,.9),rgba(7,17,11,.92))}
+  #as-founder-showcase .as-quote-card strong{line-height:1.45}
+  #as-founder-showcase .as-founder-line{max-width:650px}
+  #editnex-auth-panel{border-color:rgba(134,239,172,.28);box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 36px rgba(34,197,94,.07)}
+  #editnex-auth-submit{min-height:48px;letter-spacing:.02em}
+  @media(max-width:767px){
+    header{min-height:60px}
+    .portal-shortcuts-section{padding-top:2.7rem!important;padding-bottom:2.7rem!important}
+    .portal-shortcut{min-height:78px!important;padding:14px!important}
+    .creative-portal-card,.about-portal-card{min-width:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .portal-shortcut,.creative-portal-card,.about-portal-card,.service-card,.gallery-item img,
+    .team-card,.leadership-card,header a,header button{transition:none!important}
+    .portal-shortcut:hover,.creative-portal-card:hover,.about-portal-card:hover{transform:none!important}
+  }
+</style>
+
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics intro">
