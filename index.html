@@ -1163,6 +1163,18 @@
 @media(prefers-reduced-motion:reduce){#asdgIntro .edx-intro-atmosphere span,#asdgIntro .edx-arc{animation:none!important}}
 </style>
 
+
+<style id="editnex-intro-micro-polish">
+  /* Subtle depth and a cleaner launch glow; preserves the current EDITNEX layout. */
+  #asdgIntro .edx-orbit-mark{filter:drop-shadow(0 0 28px rgba(0,220,160,.12));}
+  #asdgIntro .edx-orbit-mark:before{content:"";position:absolute;width:68%;height:68%;border:1px solid rgba(22,201,237,.075);border-radius:50%;box-shadow:0 0 32px rgba(16,217,154,.06);animation:edx-intro-breathe 3.8s ease-in-out infinite;pointer-events:none}
+  #asdgIntro .edx-orbit-center strong{text-shadow:0 0 26px rgba(80,255,190,.22),0 2px 18px rgba(22,201,237,.10)}
+  #asdgIntro .edx-progress-track{height:7px;box-shadow:0 0 0 1px rgba(100,255,190,.09),0 0 18px rgba(18,210,170,.07)}
+  #asdgIntro .edx-ready-line{text-shadow:0 0 16px rgba(22,217,154,.12)}
+  @keyframes edx-intro-breathe{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:.9;transform:scale(1.06)}}
+  @media(prefers-reduced-motion:reduce){#asdgIntro .edx-orbit-mark:before{animation:none!important}}
+</style>
+
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
@@ -2701,7 +2713,7 @@
   };
   const frame=now=>{
     if(exited||!intro.isConnected)return;
-    const value=Math.min(100,Math.round(((now-startTime)/5600)*100));
+    const value=Math.min(100,Math.round(((now-startTime)/4000)*100));
     percent.textContent=value+'%';
     track?.style.setProperty('--load-angle',(value*3.6)+'deg');
     const current=[...messages].reverse().find(([threshold])=>value>=threshold);
@@ -3218,8 +3230,8 @@
 <style id="asdg-intro-flow-synced-to-loader">
 <!-- ASDG INTRO FLOW TIMING: sync the sweep with the full loader cycle -->
 /* Let each highlight travel slowly once during the complete 0–100% loading cycle. */
-#asdgIntro .asdg-track:after{animation:asdg-loader-flow 5.6s linear 1 both!important}
-#asdgIntro .asdg-progress:after{animation:asdg-progress-glint 5.6s linear 1 both!important}
+#asdgIntro .asdg-track:after{animation:asdg-loader-flow 4s linear 1 both!important}
+#asdgIntro .asdg-progress:after{animation:asdg-progress-glint 4s linear 1 both!important}
 </style>
 
 
