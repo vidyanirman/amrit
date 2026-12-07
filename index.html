@@ -1265,7 +1265,7 @@
     <div class="edx-welcome-eyebrow"><span></span> CREATIVE DIGITAL STUDIO <span></span></div>
     <h1>Build Your <span class="edx-welcome-accent">Digital Future</span></h1>
     <div class="edx-welcome-rotator" aria-label="Creative design and digital experiences">
-      <span>Creative Experiences</span><i></i>
+      <span id="editnexCreativeType" aria-label="Creative Experience"></span><i aria-hidden="true"></i>
     </div>
     <p>We design, create and build standout digital experiences — from graphics and branding to modern websites and creative tools.</p>
     <div class="edx-welcome-pills">
@@ -2789,12 +2789,16 @@
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
     intro.classList.add('hide');
     document.body.classList.remove('asdg-intro-lock');
-    document.body.style.overflow='hidden';
+    // Activate welcome beneath the fading intro in this same frame.
+    // No timeout gap: the homepage cannot flash between the two screens.
     clearTimeout(welcomeTimer);
-    welcomeTimer=setTimeout(()=>{
-      if(welcome){welcome.classList.add('is-active');document.body.classList.add('editnex-welcome-lock');}
-      else document.body.style.overflow='';
-    },400);
+    if(welcome){
+      welcome.classList.add('is-active');
+      document.body.classList.add('editnex-welcome-lock');
+      document.body.style.overflow='hidden';
+    }else{
+      document.body.style.overflow='';
+    }
   };
   const frame=now=>{
     if(exited||!intro.isConnected)return;
@@ -2851,7 +2855,26 @@
   const start=document.getElementById('editnexWelcomeStart');
   const menuButton=document.getElementById('editnexWelcomeMenuButton');
   const menu=document.getElementById('editnexWelcomeMenu');
+  const typeTarget=document.getElementById('editnexCreativeType');
   if(!welcome||!start)return;
+  // Small, one-pass typewriter animation; only runs when the welcome screen appears.
+  let typingStarted=false;
+  const typeCreativeExperience=()=>{
+    if(!typeTarget||typingStarted)return;
+    typingStarted=true;
+    const phrase='Creative Experience';
+    const started=performance.now();
+    const tick=now=>{
+      const count=Math.min(phrase.length,Math.floor((now-started)/72));
+      typeTarget.textContent=phrase.slice(0,count);
+      if(count<phrase.length)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const welcomeObserver=new MutationObserver(()=>{
+    if(welcome.classList.contains('is-active'))typeCreativeExperience();
+  });
+  welcomeObserver.observe(welcome,{attributes:true,attributeFilter:['class']});
   const openHome=()=>{
     welcome.classList.remove('is-active');
     document.body.classList.remove('editnex-welcome-lock');
