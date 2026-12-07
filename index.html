@@ -1128,27 +1128,63 @@
   }
 </style>
 
+
+<style id="editnex-cyber-intro-2026">
+#asdgIntro.asdg-intro{position:fixed!important;inset:0!important;z-index:99999!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:24px!important;background:#030506!important;color:#f4fff9!important;font-family:Inter,Poppins,system-ui,sans-serif!important;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#asdgIntro .edx-intro-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,120,83,.10),transparent 36%),linear-gradient(135deg,#020405,#050708 52%,#020405)}
+#asdgIntro .edx-intro-atmosphere:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(40,220,160,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(40,220,160,.018) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+#asdgIntro .edx-intro-atmosphere span{position:absolute;width:3px;height:3px;border-radius:50%;background:#baffdf;box-shadow:0 0 13px 3px rgba(20,230,160,.35);animation:edx-drift 7s ease-in-out infinite}
+#asdgIntro .edx-intro-atmosphere span:nth-child(1){left:19%;top:33%}#asdgIntro .edx-intro-atmosphere span:nth-child(2){right:17%;top:42%;animation-delay:-2s}#asdgIntro .edx-intro-atmosphere span:nth-child(3){left:28%;bottom:24%;animation-delay:-4s}
+#asdgIntro .edx-intro-atmosphere i{position:absolute;width:min(70vw,520px);aspect-ratio:1;border:1px solid rgba(27,205,150,.035);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 45px rgba(20,180,130,.012),0 0 0 90px rgba(20,180,130,.009)}
+#asdgIntro .edx-intro-content{position:relative;z-index:2;width:min(92vw,540px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 8px}
+#asdgIntro .edx-orbit-mark{position:relative;width:min(76vw,310px);height:205px;display:grid;place-items:center;margin:0 auto 26px;filter:drop-shadow(0 0 24px rgba(0,220,160,.08))}
+#asdgIntro .edx-orbit-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#asdgIntro .edx-arc{fill:none;stroke-width:2.8;stroke-linecap:round}
+#asdgIntro .edx-arc-green{stroke:#10d99a;filter:drop-shadow(0 0 8px rgba(16,217,154,.5));stroke-dasharray:310;stroke-dashoffset:0;animation:edx-arc-glow 3s ease-in-out infinite alternate}
+#asdgIntro .edx-arc-cyan{stroke:#16c9ed;filter:drop-shadow(0 0 8px rgba(22,201,237,.45));stroke-dasharray:290;stroke-dashoffset:0;animation:edx-arc-glow 3.4s ease-in-out infinite alternate-reverse}
+#asdgIntro .edx-arc-dim{stroke:rgba(16,217,154,.38);stroke-width:2}
+#asdgIntro .edx-orbit-dot{fill:#effff8;filter:drop-shadow(0 0 8px currentColor)}
+#asdgIntro .edx-dot-green{fill:#f1fff8}.edx-dot-cyan{fill:#16c9ed}
+#asdgIntro .edx-orbit-center{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:25px}
+#asdgIntro .edx-orbit-center strong{font:800 clamp(39px,8vw,51px)/1 'SFMono-Regular',Consolas,monospace;letter-spacing:-.055em;color:#f5fff9;text-shadow:0 0 24px rgba(80,255,190,.15);font-variant-numeric:tabular-nums}
+#asdgIntro .edx-orbit-center span{margin-top:11px;color:#18bd89;font:700 11px/1 Poppins,sans-serif;letter-spacing:.31em}
+#asdgIntro .edx-loader-caption{margin:2px 0 30px;color:#77827e;font:600 13px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.19em}
+#asdgIntro .edx-progress-track{width:min(100%,370px);height:6px;border-radius:99px;overflow:hidden;background:#14201d;box-shadow:0 0 0 1px rgba(100,255,190,.07)}
+#asdgIntro .edx-progress-track .asdg-progress{width:0;height:100%;border:0;border-radius:99px;background:linear-gradient(90deg,#50c89e,#10d99a,#12c9ee);box-shadow:0 0 16px rgba(18,210,170,.55);transition:width .08s linear}
+#asdgIntro .edx-ready-line{margin-top:28px;color:#16a979;font:700 15px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.08em}
+#asdgIntro .edx-ready-line span{color:#25dca2;margin-right:7px}#asdgIntro .edx-ready-line b{color:#20d49a;margin-left:5px;font-size:18px}
+#asdgIntro .edx-enter-early{margin-top:25px;padding:10px 20px;border:1px solid rgba(32,212,154,.28);border-radius:8px;background:rgba(8,35,27,.65);color:#b7f9dc;font:700 10px Poppins,sans-serif;letter-spacing:.16em;cursor:pointer;opacity:.82;transition:all .25s ease}
+#asdgIntro .edx-enter-early:hover{opacity:1;border-color:#20d49a;box-shadow:0 0 22px rgba(32,212,154,.13);transform:translateY(-2px)}
+#asdgIntro .edx-enter-early span{margin-left:12px;color:#20d49a}
+#asdgIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@keyframes edx-arc-glow{from{opacity:.68}to{opacity:1}}
+@keyframes edx-drift{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(12px,-17px);opacity:1}}
+@media(max-width:480px){#asdgIntro .edx-intro-content{width:96vw}#asdgIntro .edx-orbit-mark{height:190px;margin-bottom:23px}#asdgIntro .edx-loader-caption{font-size:11px;letter-spacing:.14em}#asdgIntro .edx-ready-line{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#asdgIntro .edx-intro-atmosphere span,#asdgIntro .edx-arc{animation:none!important}}
+</style>
+
 </head>
 <body class="overflow-x-hidden antialiased">
-<section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics intro">
-  <div class="asdg-new-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="asdg-new-content">
-    <div class="asdg-new-kicker"><span class="asdg-new-dot"></span> AS DIGITAL GRAPHICS <span class="asdg-kicker-line"></span> STUDIO EXPERIENCE</div>
-    <div class="asdg-new-logo-wrap">
-      <div class="asdg-new-logo-glow" aria-hidden="true"></div>
-      <div class="asdg-side-visual side-left" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
-      <div class="asdg-side-visual side-right" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
-      <img class="asdg-build-logo" id="asdgBuildLogo" src="./logo.png?v=9" alt="AS Digital Graphics official logo" decoding="async" fetchpriority="high">
+<section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
+  <div class="edx-intro-atmosphere" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+  <div class="edx-intro-content">
+    <div class="edx-orbit-mark" aria-hidden="true">
+      <svg viewBox="0 0 300 190" role="presentation">
+        <path class="edx-arc edx-arc-green" d="M35 150 A112 112 0 0 1 112 22"/>
+        <path class="edx-arc edx-arc-cyan" d="M188 35 A112 112 0 0 1 265 153"/>
+        <path class="edx-arc edx-arc-dim" d="M172 88 A55 55 0 0 1 195 139"/>
+        <circle class="edx-orbit-dot edx-dot-green" cx="67" cy="83" r="5"/>
+        <circle class="edx-orbit-dot edx-dot-cyan" cx="218" cy="126" r="5"/>
+      </svg>
+      <div class="edx-orbit-center">
+        <strong id="asdgPercent">0%</strong>
+        <span>EDITNEX</span>
+      </div>
     </div>
-    <h1 class="asdg-new-title">AS DIGITAL <span>GRAPHICS</span></h1>
-    <p class="asdg-new-subtitle">CREATIVE STUDIO · DESIGN · DIGITAL EXPERIENCE</p>
-    <div class="asdg-new-loader">
-      <div class="asdg-new-loader-meta"><span id="asdgStatus">Preparing your experience</span></div>
-      <div class="asdg-track"><div class="asdg-progress" id="asdgProgress"></div><strong id="asdgPercent" class="asdg-percent-inside">0%</strong></div>
-      <div class="asdg-new-loader-foot"><span>SYSTEM INITIALIZATION</span><span>100% READY</span></div>
-    </div>
-    <button class="asdg-enter-early" id="asdgEnterEarly" type="button"><span>ENTER EDITNEX</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-    <div class="asdg-new-footnote"><span>DESIGNED TO CREATE</span><span class="asdg-foot-sep">/</span><span>BUILT BY AMRIT SINGH</span></div>
+    <div class="edx-loader-caption" id="asdgStatus">INITIALIZING_SYSTEM</div>
+    <div class="edx-progress-track"><div class="asdg-progress" id="asdgProgress"></div></div>
+    <div class="edx-ready-line"><span aria-hidden="true">&gt;</span> READY TO LAUNCH <b aria-hidden="true">✓</b></div>
+    <button class="edx-enter-early" id="asdgEnterEarly" type="button" aria-label="Enter Editnex">ENTER EDITNEX <span aria-hidden="true">↗</span></button>
   </div>
 </section>
 
@@ -2652,7 +2688,7 @@
   const percent=document.getElementById('asdgPercent');
   const status=document.getElementById('asdgStatus');
   const enterEarly=document.getElementById('asdgEnterEarly');
-  const messages=[[0,'Mapping circular grid'],[18,'Scanning logo geometry'],[42,'Building identity matrix'],[68,'Aligning orbital rings'],[90,'Finalizing logo system'],[100,'AS LOGO / READY']];
+  const messages=[[0,'INITIALIZING_SYSTEM'],[18,'CONNECTING_MODULES'],[42,'SECURING_SESSION'],[68,'LOADING_WORKSPACE'],[90,'FINALIZING_LAUNCH'],[100,'READY_TO_LAUNCH']];
   let exited=false,removeTimer=null,frameId=null,startTime=0;
   const exitIntro=()=>{
     if(exited)return;
