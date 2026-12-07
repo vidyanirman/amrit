@@ -1392,7 +1392,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="portal-shortcuts-heading">
       <span><i class="fas fa-layer-group"></i> QUICK PORTAL ACCESS</span>
-      <h2>Explore <em>8 Portals</em></h2>
+      <h2>Explore <em>12 Portals</em></h2>
       <p>Choose a destination and jump directly into the experience.</p>
     </div>
     <div class="portal-shortcuts-grid">
@@ -1404,7 +1404,12 @@
       <a href="contact-support.html" class="portal-shortcut"><i class="fas fa-headset"></i><span><b>Contact & Support</b><small>Talk to the studio</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="video-editing.html" class="portal-shortcut"><i class="fas fa-film"></i><span><b>Video Editing Studio</b><small>Enter the Video Lab</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="founders-gallery.html" class="portal-shortcut"><i class="fas fa-users"></i><span><b>Founders Gallery</b><small>Meet the leadership</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
-      <a href="design-services.html" class="portal-shortcut"><i class="fas fa-wand-magic-sparkles"></i><span><b>Design Services</b><small>Create & customise</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>    </div>
+      <a href="design-services.html" class="portal-shortcut"><i class="fas fa-wand-magic-sparkles"></i><span><b>Design Services</b><small>Create & customise</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="vidya-nirman.html" class="portal-shortcut"><i class="fas fa-graduation-cap"></i><span><b>Vidya Nirman</b><small>Learning & knowledge hub</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="creative-brief.html" class="portal-shortcut"><i class="fas fa-lightbulb"></i><span><b>Creative Brief</b><small>Plan your next big idea</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="editnex-ai-workspace.html" class="portal-shortcut"><i class="fas fa-wand-magic-sparkles"></i><span><b>EDITNEX AI Workspace</b><small>Your AI creative workspace</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="brand-palette-lab.html" class="portal-shortcut"><i class="fas fa-palette"></i><span><b>Brand Palette Lab</b><small>Explore colour identities</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+    </div>
   </div>
 </section>
 <style id="eight-portal-shortcuts-style">
@@ -3074,3 +3079,80 @@
 #asdgIntro .asdg-track:after{animation:asdg-loader-flow 5.6s linear 1 both!important}
 #asdgIntro .asdg-progress:after{animation:asdg-progress-glint 5.6s linear 1 both!important}
 </style>
+
+
+<!-- EDITNEX 12-PORTAL VISUAL POLISH -->
+<style id="editnex-12-portal-motion-polish">
+  .portal-shortcuts-section{isolation:isolate}
+  .portal-shortcuts-section:before,.portal-shortcuts-section:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+  .portal-shortcuts-section:before{width:360px;height:360px;left:-190px;top:8%;background:radial-gradient(circle,rgba(34,197,94,.16),transparent 68%);animation:edPortalFloatA 13s ease-in-out infinite alternate}
+  .portal-shortcuts-section:after{width:420px;height:420px;right:-230px;bottom:-8%;background:radial-gradient(circle,rgba(16,185,129,.13),transparent 70%);animation:edPortalFloatB 16s ease-in-out infinite alternate}
+  .portal-shortcuts-heading>span{padding:8px 13px;border:1px solid rgba(134,239,172,.2);border-radius:999px;background:rgba(12,32,19,.72);box-shadow:0 8px 25px rgba(0,0,0,.18)}
+  .portal-shortcuts-heading h2{margin-top:14px;text-shadow:0 8px 35px rgba(34,197,94,.12)}
+  .portal-shortcuts-heading h2 em{filter:drop-shadow(0 4px 18px rgba(74,222,128,.18))}
+  .portal-shortcuts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .portal-shortcut{position:relative;isolation:isolate;overflow:hidden;min-height:94px!important;border-radius:19px!important;transform:translateZ(0);will-change:transform}
+  .portal-shortcut:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at var(--ed-pointer-x,50%) var(--ed-pointer-y,50%),color-mix(in srgb,var(--portal-accent) 22%,transparent),transparent 58%);transition:opacity .35s ease}
+  .portal-shortcut:after{content:"";position:absolute;top:-120%;left:-45%;width:38%;height:340%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transition:left .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .portal-shortcut:hover:before{opacity:1}
+  .portal-shortcut:hover:after{left:125%}
+  .portal-shortcut>i:first-child{width:46px;height:46px;border-radius:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+  .portal-shortcut:hover>i:first-child{transform:rotate(-7deg) scale(1.08);box-shadow:0 0 24px color-mix(in srgb,var(--portal-accent) 25%,transparent)}
+  .portal-shortcut .shortcut-arrow{margin-left:auto;opacity:.55;transition:transform .25s ease,opacity .25s ease}
+  .portal-shortcut:hover .shortcut-arrow{opacity:1;transform:translate(3px,-3px)}
+  .portal-shortcut.ed-portal-reveal{opacity:0;transform:translateY(18px) scale(.985)}
+  .portal-shortcut.ed-portal-reveal.ed-portal-visible{opacity:1;transform:translateY(0) scale(1);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .22s ease,box-shadow .22s ease}
+  .portal-shortcut:nth-child(3n+2).ed-portal-reveal{transition-delay:.07s}
+  .portal-shortcut:nth-child(3n).ed-portal-reveal{transition-delay:.14s}
+  .portal-shortcut[href="vidya-nirman.html"]{--portal-accent:#34d399;--portal-tint:rgba(6,95,70,.3)}
+  .portal-shortcut[href="creative-brief.html"]{--portal-accent:#f0abfc;--portal-tint:rgba(112,26,117,.3)}
+  .portal-shortcut[href="editnex-ai-workspace.html"]{--portal-accent:#86efac;--portal-tint:rgba(21,128,61,.3)}
+  .portal-shortcut[href="brand-palette-lab.html"]{--portal-accent:#facc15;--portal-tint:rgba(113,63,18,.3)}
+  @keyframes edPortalFloatA{to{transform:translate3d(28px,20px,0) scale(1.12)}}
+  @keyframes edPortalFloatB{to{transform:translate3d(-24px,-18px,0) scale(1.1)}}
+  @media(max-width:1024px){.portal-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){
+    .portal-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .portal-shortcut{min-height:90px!important;padding:12px 10px!important;gap:9px!important;border-radius:15px!important}
+    .portal-shortcut>i:first-child{width:36px;height:36px;font-size:14px}
+    .portal-shortcut>span b{font-size:11px!important;line-height:1.35}
+    .portal-shortcut>span small{font-size:9px!important;line-height:1.35}
+    .portal-shortcut .shortcut-arrow{display:none}
+    .portal-shortcuts-heading{padding:0 5px;margin-bottom:22px}
+    .portal-shortcuts-heading p{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .portal-shortcuts-section:before,.portal-shortcuts-section:after{animation:none!important}
+    .portal-shortcut,.portal-shortcut:before,.portal-shortcut:after,.portal-shortcut>i:first-child{transition:none!important}
+    .portal-shortcut.ed-portal-reveal{opacity:1;transform:none}
+  }
+</style>
+<script id="editnex-12-portal-motion-script">
+(() => {
+  const init = () => {
+    const cards = document.querySelectorAll('#portal-shortcuts .portal-shortcut');
+    if (!cards.length) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ed-portal-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.12,rootMargin:'0px 0px -24px 0px'});
+      cards.forEach(card => { card.classList.add('ed-portal-reveal'); observer.observe(card); });
+    }
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion) {
+      cards.forEach(card => card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--ed-pointer-x', ((event.clientX-rect.left)/rect.width*100)+'%');
+        card.style.setProperty('--ed-pointer-y', ((event.clientY-rect.top)/rect.height*100)+'%');
+      }, {passive:true}));
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
