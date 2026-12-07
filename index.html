@@ -965,6 +965,10 @@
 @keyframes asdg-progress-glint{0%{left:-45%;opacity:0}20%{opacity:1}85%{opacity:.8}100%{left:110%;opacity:0}}
 @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-track:after,#asdgIntro .asdg-progress:after{animation:none!important}}
 
+
+/* Prevent the legacy 100% completion state and green flash. */
+#asdgIntro.build-complete{background:radial-gradient(ellipse at 50% 43%,rgba(25,145,72,.18),transparent 42%),linear-gradient(145deg,#020805 0%,#06170d 52%,#020805 100%)!important}
+#asdgIntro.asdg-intro{transition:opacity .28s ease,visibility .28s ease!important}
 </style>
 
 <style id="asdg-desktop-intro-logo-layout-fix">
@@ -2876,7 +2880,7 @@
   const frame=now=>{
     if(exited||!intro.isConnected)return;
     const elapsed=now-startTime;
-    const value=Math.min(100,Math.round((elapsed/1600)*100));
+    const value=Math.min(99,Math.round((elapsed/1450)*99));
     // Update visible loader text and styles at ~16fps instead of touching layout every frame.
     if(now-lastPaint>=60||value===100){
       lastPaint=now;
@@ -2887,9 +2891,9 @@
       for(let i=1;i<messages.length;i++){if(value>=messages[i][0])statusIndex=i;}
       if(statusIndex!==lastStatus&&status){status.textContent=messages[statusIndex][1];lastStatus=statusIndex;}
     }
-    if(value<100){frameId=requestAnimationFrame(frame);return;}
-    intro.classList.add('build-complete');
-    removeTimer=setTimeout(exitIntro,0);
+    if(elapsed<1450){frameId=requestAnimationFrame(frame);return;}
+    // Never enter the old 100% completion state: it triggered a full-screen green completion layer.
+    exitIntro();
   };
   const startIntro=()=>{
     clearTimeout(removeTimer);clearTimeout(welcomeTimer);
@@ -2960,17 +2964,13 @@
     openingHome=true;
     start.classList.add('is-pressed');
     start.setAttribute('aria-busy','true');
-    // The welcome layer is fixed and does not move document flow; the page is already at its top.
-    // Hide it and reveal the homepage directly instead of starting another long smooth-scroll animation.
-    window.setTimeout(()=>{
-      welcome.classList.remove('is-active');
-      document.body.classList.remove('editnex-welcome-lock');
-      document.body.style.overflow='';
-      window.scrollTo(0,0);
-      start.classList.remove('is-pressed');
-      start.removeAttribute('aria-busy');
-      openingHome=false;
-    },150);
+    // Reveal the already-rendered homepage immediately; do not wait on a timer or smooth scroll.
+    welcome.classList.remove('is-active');
+    document.body.classList.remove('editnex-welcome-lock');
+    document.body.style.overflow='';
+    start.classList.remove('is-pressed');
+    start.removeAttribute('aria-busy');
+    openingHome=false;
   };
   start.addEventListener('click',openHome);
   menuButton?.addEventListener('click',()=>{
