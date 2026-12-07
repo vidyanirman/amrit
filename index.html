@@ -965,10 +965,6 @@
 @keyframes asdg-progress-glint{0%{left:-45%;opacity:0}20%{opacity:1}85%{opacity:.8}100%{left:110%;opacity:0}}
 @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-track:after,#asdgIntro .asdg-progress:after{animation:none!important}}
 
-
-/* Prevent the legacy 100% completion state and green flash. */
-#asdgIntro.build-complete{background:radial-gradient(ellipse at 50% 43%,rgba(25,145,72,.18),transparent 42%),linear-gradient(145deg,#020805 0%,#06170d 52%,#020805 100%)!important}
-#asdgIntro.asdg-intro{transition:opacity .28s ease,visibility .28s ease!important}
 </style>
 
 <style id="asdg-desktop-intro-logo-layout-fix">
@@ -1179,153 +1175,6 @@
   @media(prefers-reduced-motion:reduce){#asdgIntro .edx-orbit-mark:before{animation:none!important}}
 </style>
 
-
-<style id="editnex-welcome-screen">
-  #asdgIntro.asdg-intro{transition:opacity .4s ease,visibility .4s ease!important}
-  #editnexWelcome{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;padding:22px clamp(20px,5vw,64px) 26px;background:radial-gradient(ellipse at 50% 42%,rgba(0,105,75,.20),transparent 46%),linear-gradient(145deg,#020a08 0%,#03130f 48%,#020706 100%);color:#eafff6;font-family:Inter,Poppins,system-ui,sans-serif;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility .65s ease}
-  #editnexWelcome.is-active{opacity:1;visibility:visible;pointer-events:auto}
-  .edx-welcome-grid{position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:linear-gradient(rgba(70,220,170,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(70,220,170,.045) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-  .edx-welcome-glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(65px);pointer-events:none;opacity:.22}
-  .edx-welcome-glow-a{left:-230px;top:20%;background:#008d68}.edx-welcome-glow-b{right:-250px;bottom:5%;background:#087c78}
-  .edx-welcome-header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;width:min(100%,1200px);margin:0 auto}
-  .edx-welcome-brand{display:flex;align-items:center;gap:10px;color:#dffcf0;text-decoration:none;font-size:clamp(21px,3vw,32px);font-weight:850;letter-spacing:-.045em}
-  .edx-welcome-brand img{width:clamp(38px,5vw,52px);height:clamp(38px,5vw,52px);object-fit:contain;filter:drop-shadow(0 0 16px rgba(30,220,160,.22))}
-  .edx-welcome-brand span{background:linear-gradient(100deg,#e5fff4,#42d6b1 78%);background-clip:text;-webkit-background-clip:text;color:transparent}
-  .edx-welcome-menu-button{width:58px;height:58px;border:1px solid rgba(160,230,205,.17);border-radius:15px;background:rgba(12,29,24,.76);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(14px);cursor:pointer}
-  .edx-welcome-menu-button span{display:block;width:24px;height:2px;border-radius:3px;background:#d8f5e9;transition:transform .25s,opacity .25s}
-  .edx-welcome-menu-button[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
-  .edx-welcome-menu-button[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .edx-welcome-menu-button[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
-  .edx-welcome-menu{position:absolute;right:0;top:70px;display:grid;gap:3px;min-width:190px;padding:10px;border:1px solid rgba(74,222,180,.22);border-radius:16px;background:rgba(3,17,13,.96);box-shadow:0 18px 55px rgba(0,0,0,.45);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s ease}
-  .edx-welcome-menu.is-open{opacity:1;visibility:visible;transform:translateY(0)}
-  .edx-welcome-menu a{padding:11px 13px;border-radius:10px;color:#c9e8dc;text-decoration:none;font-size:13px;font-weight:600}
-  .edx-welcome-menu a:hover{background:rgba(16,185,129,.13);color:#71f0c4}
-  .edx-welcome-main{position:relative;z-index:2;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;width:min(100%,850px);margin:-14px auto 0;text-align:center}
-  .edx-welcome-eyebrow{display:flex;align-items:center;gap:11px;color:#8ab9a7;font-size:10px;font-weight:800;letter-spacing:.24em}
-  .edx-welcome-eyebrow span,.edx-welcome-footnote span{width:7px;height:7px;border-radius:50%;background:#24d6a0;box-shadow:0 0 15px #24d6a0}
-  .edx-welcome-main h1{margin:25px 0 12px;color:#e8fff5;font-size:clamp(42px,8.5vw,82px);font-weight:850;line-height:1.03;letter-spacing:-.065em;text-wrap:balance}
-  .edx-welcome-accent{display:block;margin-top:8px;background:linear-gradient(100deg,#10b981,#4be2bd 58%,#70d7ef);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 38px rgba(16,185,129,.10)}
-  .edx-welcome-rotator{display:flex;align-items:center;gap:5px;margin:10px 0 0;color:#1dc99a;font-size:clamp(19px,3.3vw,28px);font-weight:800;letter-spacing:-.035em}
-  .edx-welcome-rotator i{display:block;width:2px;height:26px;background:#32d7ac;animation:edx-caret .8s steps(1) infinite}
-  .edx-welcome-main p{max-width:680px;margin:30px auto 0;color:#b6c9c1;font-size:clamp(15px,2.5vw,22px);font-weight:400;line-height:1.8}
-  .edx-welcome-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
-  .edx-welcome-pills span{display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid rgba(159,221,195,.12);border-radius:999px;background:rgba(12,27,22,.72);color:#b9d0c5;font-size:14px;font-weight:600;letter-spacing:.015em;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
-  .edx-welcome-pills i{width:7px;height:7px;border-radius:50%;background:#13bd88;box-shadow:0 0 12px #13bd88}
-  .edx-welcome-cta{display:flex;align-items:center;justify-content:center;gap:13px;min-width:min(465px,90vw);margin-top:58px;padding:23px 34px;border:1px solid rgba(90,202,185,.42);border-radius:999px;background:linear-gradient(110deg,rgba(4,17,22,.98),rgba(7,20,25,.94));color:#e5fff5;font-size:clamp(17px,2.6vw,23px);font-weight:750;box-shadow:0 0 0 1px rgba(255,255,255,.025),0 18px 48px rgba(0,0,0,.28),inset 0 0 28px rgba(21,185,145,.055);cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-  .edx-welcome-cta:hover{transform:translateY(-3px);border-color:rgba(76,238,190,.8);box-shadow:0 18px 55px rgba(0,0,0,.34),0 0 32px rgba(16,185,129,.16)}
-  .edx-welcome-cta span{font-size:27px;line-height:1;color:#62e5bd;transition:transform .25s}.edx-welcome-cta:hover span{transform:translateX(5px)}
-  .edx-welcome-footnote{display:flex;align-items:center;gap:9px;margin-top:48px;color:#607f72;font-size:9px;font-weight:750;letter-spacing:.22em}
-  .edx-welcome-footnote span{width:5px;height:5px}
-  .edx-welcome-bottom-line{position:absolute;left:2%;right:2%;bottom:4.2%;height:1px;background:linear-gradient(90deg,transparent,rgba(31,211,168,.48),transparent);box-shadow:0 0 12px rgba(31,211,168,.22)}
-  @keyframes edx-caret{50%{opacity:0}}
-  @media(max-width:600px){#editnexWelcome{padding:17px 17px 24px}.edx-welcome-menu-button{width:52px;height:52px}.edx-welcome-main{margin-top:-5px}.edx-welcome-main h1{font-size:clamp(40px,11vw,58px);margin-top:22px}.edx-welcome-main p{margin-top:23px;line-height:1.7}.edx-welcome-pills{gap:9px;margin-top:32px}.edx-welcome-pills span{padding:11px 13px;font-size:11px}.edx-welcome-cta{min-width:100%;margin-top:40px;padding:19px 20px}.edx-welcome-footnote{margin-top:34px;font-size:8px;letter-spacing:.16em}}
-  @media(max-height:700px){#editnexWelcome{padding-top:12px;padding-bottom:14px}.edx-welcome-main h1{font-size:clamp(36px,7vw,62px);margin-top:14px}.edx-welcome-main p{margin-top:15px}.edx-welcome-pills{margin-top:22px}.edx-welcome-cta{margin-top:28px;padding:17px 24px}.edx-welcome-footnote{margin-top:22px}}
-  @media(prefers-reduced-motion:reduce){#editnexWelcome *,#asdgIntro{animation:none!important;transition:none!important}}
-
-  /* Desktop, laptop and television layout */
-  @media (min-width: 900px){
-    #editnexWelcome{padding:clamp(28px,3.2vh,52px) clamp(42px,6.2vw,112px) clamp(28px,3vh,48px)}
-    .edx-welcome-header{width:min(100%,1600px)}
-    .edx-welcome-brand{font-size:clamp(28px,2.1vw,38px);gap:14px}
-    .edx-welcome-brand img{width:clamp(48px,3.8vw,66px);height:clamp(48px,3.8vw,66px)}
-    .edx-welcome-menu-button{width:64px;height:64px}
-    .edx-welcome-main{width:min(100%,1600px);align-items:flex-start;text-align:left;margin:0 auto;padding:0 0 0 clamp(0px,4.2vw,76px)}
-    .edx-welcome-main::before{content:"";position:absolute;z-index:-1;right:clamp(5px,5vw,95px);top:50%;width:clamp(330px,34vw,590px);aspect-ratio:1;transform:translateY(-48%);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(17,190,139,.22) 0 5%,rgba(8,78,62,.12) 24%,transparent 57%),repeating-radial-gradient(circle at center,rgba(67,224,184,.17) 0 1px,transparent 1px 42px),conic-gradient(from 20deg,transparent 0 12%,rgba(39,207,164,.16) 13%,transparent 22% 48%,rgba(40,184,165,.14) 56%,transparent 66% 100%);filter:drop-shadow(0 0 50px rgba(0,188,139,.12));pointer-events:none}
-    .edx-welcome-main::after{content:"EDITNEX  /  DIGITAL STUDIO";position:absolute;right:clamp(55px,9vw,165px);top:50%;transform:translateY(155px);padding:12px 18px;border:1px solid rgba(95,220,183,.22);border-radius:999px;background:rgba(4,24,19,.72);color:#83cdb3;font-size:clamp(9px,.75vw,12px);font-weight:750;letter-spacing:.2em;box-shadow:0 12px 40px rgba(0,0,0,.2);pointer-events:none}
-    .edx-welcome-eyebrow{font-size:clamp(11px,.85vw,14px);letter-spacing:.28em}
-    .edx-welcome-main h1{max-width:850px;margin:26px 0 12px;font-size:clamp(66px,6.5vw,112px);line-height:.99;letter-spacing:-.07em}
-    .edx-welcome-accent{margin-top:12px}
-    .edx-welcome-rotator{font-size:clamp(24px,2.2vw,36px);margin-top:16px}
-    .edx-welcome-rotator i{height:34px}
-    .edx-welcome-main p{max-width:650px;margin:25px 0 0;font-size:clamp(17px,1.35vw,23px);line-height:1.75}
-    .edx-welcome-pills{justify-content:flex-start;gap:13px;margin-top:32px}
-    .edx-welcome-pills span{padding:14px 20px;font-size:clamp(12px,.95vw,15px)}
-    .edx-welcome-cta{min-width:350px;width:auto;margin-top:38px;padding:21px 34px;font-size:clamp(18px,1.35vw,23px)}
-    .edx-welcome-footnote{margin-top:30px;font-size:10px}
-    .edx-welcome-bottom-line{left:5%;right:5%;bottom:3.5%}
-  }
-  @media (min-width: 1400px){
-    #editnexWelcome{padding-left:clamp(80px,7vw,150px);padding-right:clamp(80px,7vw,150px)}
-    .edx-welcome-main{padding-left:clamp(40px,5vw,95px)}
-    .edx-welcome-main h1{font-size:clamp(88px,6.2vw,126px)}
-    .edx-welcome-main p{max-width:740px}
-    .edx-welcome-main::before{width:min(39vw,700px);right:7%}
-    .edx-welcome-main::after{right:13%;transform:translateY(190px);font-size:12px}
-    .edx-welcome-cta{min-width:410px;padding:24px 42px}
-  }
-  /* Large living-room TVs and ultra-wide displays */
-  @media (min-width: 1900px){
-    #editnexWelcome{padding-top:54px;padding-bottom:54px}
-    .edx-welcome-header,.edx-welcome-main{max-width:1780px}
-    .edx-welcome-brand{font-size:42px}
-    .edx-welcome-brand img{width:72px;height:72px}
-    .edx-welcome-menu-button{width:72px;height:72px}
-    .edx-welcome-main h1{font-size:clamp(120px,6vw,150px)}
-    .edx-welcome-main p{font-size:26px;max-width:820px}
-    .edx-welcome-pills span{font-size:17px;padding:17px 24px}
-    .edx-welcome-cta{font-size:26px;min-width:470px;padding:27px 46px}
-    .edx-welcome-main::before{width:720px}
-  }
-  @media (min-width: 900px) and (max-height: 760px){
-    #editnexWelcome{padding-top:18px;padding-bottom:18px}
-    .edx-welcome-main h1{font-size:clamp(56px,5.5vw,88px);margin-top:14px}
-    .edx-welcome-main p{margin-top:14px;line-height:1.55}
-    .edx-welcome-pills{margin-top:20px}
-    .edx-welcome-cta{margin-top:22px;padding:16px 30px}
-    .edx-welcome-footnote{margin-top:16px}
-    .edx-welcome-main::before{width:min(31vw,430px)}
-  }
-
-  /* Lightweight effects and Google-colour tap feedback */
-  #asdgIntro.asdg-intro{transition:opacity .32s ease,visibility .32s ease!important}
-  #asdgIntro .edx-intro-atmosphere span,#asdgIntro .edx-arc,#asdgIntro .edx-orbit-mark:before{animation:none!important}
-  #asdgIntro .edx-orbit-mark,#asdgIntro .edx-orbit-center strong{filter:none!important}
-  #asdgIntro .edx-progress-track{box-shadow:none!important}
-  #asdgIntro .edx-progress-track .asdg-progress{transition:width .06s linear!important;box-shadow:none!important}
-  #editnexWelcome{transition:opacity .3s ease,visibility .3s ease!important;contain:layout paint;}
-  #editnexWelcome .edx-welcome-glow{filter:none!important;opacity:.12!important}
-  #editnexWelcome .edx-welcome-grid{opacity:.24;background-size:72px 72px}
-  #editnexWelcome .edx-welcome-brand img{filter:none!important}
-  #editnexWelcome .edx-welcome-menu{backdrop-filter:none!important;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-  .edx-welcome-cta{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 0 18px rgba(21,185,145,.045)!important;transition:transform .16s ease,border-color .16s ease!important}
-  .edx-welcome-cta:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,#4285F4 0%,#EA4335 32%,#FBBC05 65%,#34A853 100%);opacity:0;transition:opacity .16s ease}
-  .edx-welcome-cta.is-pressed{transform:scale(.985);border-color:rgba(255,255,255,.72)!important}
-  .edx-welcome-cta.is-pressed:before{opacity:.34}
-  .edx-welcome-cta.is-pressed span{transform:translateX(4px)}
-  @media(hover:hover){.edx-welcome-cta:hover{box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 0 18px rgba(21,185,145,.045)!important}}
-  @media(prefers-reduced-motion:reduce){#editnexWelcome,#asdgIntro,#editnexWelcome *{transition:none!important;animation:none!important}}
-</style>
-
-<style id="editnex-intro-panel-removal-final">
-  /* The green rectangle was coming from legacy intro layers inside the content card. */
-  #asdgIntro.asdg-intro{
-    background:#03070d!important;
-    background-image:radial-gradient(ellipse at 50% 48%,rgba(25,105,155,.10),transparent 48%),linear-gradient(145deg,#02050a,#07111d 52%,#02050a)!important;
-  }
-  #asdgIntro .edx-intro-atmosphere,
-  #asdgIntro .edx-intro-atmosphere:before,
-  #asdgIntro .edx-intro-atmosphere:after,
-  #asdgIntro .edx-intro-content,
-  #asdgIntro .edx-orbit-mark,
-  #asdgIntro .edx-orbit-mark:before,
-  #asdgIntro .edx-orbit-mark:after,
-  #asdgIntro .edx-orbit-center,
-  #asdgIntro .edx-loader-caption,
-  #asdgIntro .edx-progress-track,
-  #asdgIntro .edx-ready-line{
-    background-color:transparent!important;
-    background-image:none!important;
-    box-shadow:none!important;
-  }
-  #asdgIntro .edx-intro-atmosphere{opacity:.18!important}
-  #asdgIntro .edx-orbit-mark:before{border-color:rgba(75,165,220,.10)!important}
-  #asdgIntro .edx-enter-early{
-    display:inline-flex!important;visibility:visible!important;opacity:1!important;
-    background:linear-gradient(110deg,#123c63,#17659a 58%,#174b75)!important;
-    border:1px solid rgba(111,190,255,.7)!important;color:#f4faff!important;
-  }
-  #asdgIntro .edx-intro-content{width:min(92vw,540px)!important;padding:20px 8px!important}
-</style>
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
@@ -1349,41 +1198,6 @@
     <div class="edx-ready-line"><span aria-hidden="true">&gt;</span> READY TO LAUNCH <b aria-hidden="true">✓</b></div>
     <button class="edx-enter-early" id="asdgEnterEarly" type="button" aria-label="Enter Editnex">ENTER EDITNEX <span aria-hidden="true">↗</span></button>
   </div>
-</section>
-
-
-<section id="editnexWelcome" class="editnex-welcome" aria-label="Welcome to Editnex">
-  <div class="edx-welcome-grid" aria-hidden="true"></div>
-  <div class="edx-welcome-glow edx-welcome-glow-a" aria-hidden="true"></div>
-  <div class="edx-welcome-glow edx-welcome-glow-b" aria-hidden="true"></div>
-  <header class="edx-welcome-header">
-    <a class="edx-welcome-brand" href="#home" aria-label="Editnex home">
-      <img src="./logo.png" alt="" width="48" height="48">
-      <span>EDITNEX</span>
-    </a>
-    <button id="editnexWelcomeMenuButton" class="edx-welcome-menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="editnexWelcomeMenu" class="edx-welcome-menu" aria-label="Quick navigation">
-      <a href="#home">Home</a><a href="#services">Services</a><a href="#portal-shortcuts">Explore portals</a><a href="#contact">Contact</a>
-    </nav>
-  </header>
-  <main class="edx-welcome-main">
-    <div class="edx-welcome-eyebrow"><span></span> CREATIVE DIGITAL STUDIO <span></span></div>
-    <h1>Build Your <span class="edx-welcome-accent">Digital Future</span></h1>
-    <div class="edx-welcome-rotator" aria-label="Creative design and digital experiences">
-      <span id="editnexCreativeType" aria-label="Creative Experience"></span><i aria-hidden="true"></i>
-    </div>
-    <p>We design, create and build standout digital experiences — from graphics and branding to modern websites and creative tools.</p>
-    <div class="edx-welcome-pills">
-      <span><i></i> Creative Design</span>
-      <span><i></i> Modern Web</span>
-      <span><i></i> 12+ Portals</span>
-    </div>
-    <button id="editnexWelcomeStart" class="edx-welcome-cta" type="button">Get Started Now <span aria-hidden="true">→</span></button>
-    <div class="edx-welcome-footnote"><span></span> YOUR IDEAS. OUR DIGITAL CANVAS.</div>
-  </main>
-  <div class="edx-welcome-bottom-line" aria-hidden="true"></div>
 </section>
 
     <!-- Toast Notification Container -->
@@ -2880,7 +2694,6 @@
 <script id="asdg-intro-loader">
 (() => {
   const intro=document.getElementById('asdgIntro');
-  const welcome=document.getElementById('editnexWelcome');
   if(!intro)return;
   const bar=document.getElementById('asdgProgress');
   const track=intro.querySelector('.asdg-track');
@@ -2888,7 +2701,7 @@
   const status=document.getElementById('asdgStatus');
   const enterEarly=document.getElementById('asdgEnterEarly');
   const messages=[[0,'INITIALIZING_SYSTEM'],[18,'CONNECTING_MODULES'],[42,'SECURING_SESSION'],[68,'LOADING_WORKSPACE'],[90,'FINALIZING_LAUNCH'],[100,'READY_TO_LAUNCH']];
-  let exited=false,removeTimer=null,frameId=null,startTime=0,welcomeTimer=null,lastPaint=0,lastStatus=-1;
+  let exited=false,removeTimer=null,frameId=null,startTime=0;
   const exitIntro=()=>{
     if(exited)return;
     exited=true;
@@ -2896,131 +2709,56 @@
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
     intro.classList.add('hide');
     document.body.classList.remove('asdg-intro-lock');
-    // Activate welcome beneath the fading intro in this same frame.
-    // No timeout gap: the homepage cannot flash between the two screens.
-    clearTimeout(welcomeTimer);
-    if(welcome){
-      welcome.classList.add('is-active');
-      document.body.classList.add('editnex-welcome-lock');
-      document.body.style.overflow='hidden';
-    }else{
-      document.body.style.overflow='';
-    }
+    document.body.style.overflow='';
   };
   const frame=now=>{
     if(exited||!intro.isConnected)return;
-    const elapsed=now-startTime;
-    const value=Math.min(99,Math.round((elapsed/1450)*99));
-    // Update visible loader text and styles at ~16fps instead of touching layout every frame.
-    if(now-lastPaint>=60||value===100){
-      lastPaint=now;
-      if(percent)percent.textContent=value+'%';
-      if(bar)bar.style.width=value+'%';
-      track?.style.setProperty('--load-angle',(value*3.6)+'deg');
-      let statusIndex=0;
-      for(let i=1;i<messages.length;i++){if(value>=messages[i][0])statusIndex=i;}
-      if(statusIndex!==lastStatus&&status){status.textContent=messages[statusIndex][1];lastStatus=statusIndex;}
-    }
-    if(elapsed<1450){frameId=requestAnimationFrame(frame);return;}
-    // Never enter the old 100% completion state: it triggered a full-screen green completion layer.
-    exitIntro();
+    const value=Math.min(100,Math.round(((now-startTime)/4000)*100));
+    percent.textContent=value+'%';
+    track?.style.setProperty('--load-angle',(value*3.6)+'deg');
+    const current=[...messages].reverse().find(([threshold])=>value>=threshold);
+    if(current)status.textContent=current[1];
+    if(value<100){frameId=requestAnimationFrame(frame);return;}
+    intro.classList.add('build-complete');
+    removeTimer=setTimeout(exitIntro,950);
   };
   const startIntro=()=>{
-    clearTimeout(removeTimer);clearTimeout(welcomeTimer);
+    clearTimeout(removeTimer);
     if(frameId)cancelAnimationFrame(frameId);
     exited=false;
     intro.classList.remove('hide','build-complete');
-    welcome?.classList.remove('is-active');
     document.body.classList.add('asdg-intro-lock');
-    document.body.classList.remove('editnex-welcome-lock');
     document.body.style.overflow='hidden';
-    lastPaint=0;lastStatus=-1;
-    if(percent)percent.textContent='0%';
+    percent.textContent='0%';
     if(track)track.style.setProperty('--load-angle','0deg');
-    if(bar){bar.style.transition='none';bar.style.width='0%';}
-    if(status)status.textContent=messages[0][1];
+    if(bar){bar.style.width='0%';bar.style.transition='none';}
+    void intro.offsetWidth;
+    if(bar)requestAnimationFrame(()=>{bar.style.transition='width .08s linear';});
+    status.textContent=messages[0][1];
     startTime=performance.now();
     frameId=requestAnimationFrame(frame);
   };
   enterEarly?.addEventListener('click',exitIntro);
+
+  // Keep the intro for a fresh website load only. When the browser restores
+  // this page from BFCache (for example, Back from a portal), skip the intro.
   window.addEventListener('pagehide',()=>{
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
-    clearTimeout(removeTimer);clearTimeout(welcomeTimer);
+    clearTimeout(removeTimer);
   });
   window.addEventListener('pageshow',event=>{
     if(!event.persisted)return;
     exited=true;
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
-    clearTimeout(removeTimer);clearTimeout(welcomeTimer);
+    clearTimeout(removeTimer);
     intro.classList.add('hide');
-    welcome?.classList.remove('is-active');
-    document.body.classList.remove('asdg-intro-lock','editnex-welcome-lock');
+    document.body.classList.remove('asdg-intro-lock');
     document.body.style.overflow='';
   });
+
   startIntro();
 })();
 </script>
-
-
-<script id="editnex-welcome-interactions">
-(() => {
-  const welcome=document.getElementById('editnexWelcome');
-  const start=document.getElementById('editnexWelcomeStart');
-  const menuButton=document.getElementById('editnexWelcomeMenuButton');
-  const menu=document.getElementById('editnexWelcomeMenu');
-  const typeTarget=document.getElementById('editnexCreativeType');
-  if(!welcome||!start)return;
-  // Small, one-pass typewriter animation; only runs when the welcome screen appears.
-  let typingStarted=false;
-  const typeCreativeExperience=()=>{
-    if(!typeTarget||typingStarted)return;
-    typingStarted=true;
-    const phrase='Creative Experience';
-    const started=performance.now();
-    const tick=now=>{
-      const count=Math.min(phrase.length,Math.floor((now-started)/72));
-      typeTarget.textContent=phrase.slice(0,count);
-      if(count<phrase.length)requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const welcomeObserver=new MutationObserver(()=>{
-    if(welcome.classList.contains('is-active'))typeCreativeExperience();
-  });
-  welcomeObserver.observe(welcome,{attributes:true,attributeFilter:['class']});
-  let openingHome=false;
-  const openHome=()=>{
-    if(openingHome)return;
-    openingHome=true;
-    start.classList.add('is-pressed');
-    start.setAttribute('aria-busy','true');
-    // Reveal the already-rendered homepage immediately; do not wait on a timer or smooth scroll.
-    welcome.classList.remove('is-active');
-    document.body.classList.remove('editnex-welcome-lock');
-    document.body.style.overflow='';
-    start.classList.remove('is-pressed');
-    start.removeAttribute('aria-busy');
-    openingHome=false;
-  };
-  start.addEventListener('click',openHome);
-  menuButton?.addEventListener('click',()=>{
-    const open=menuButton.getAttribute('aria-expanded')!=='true';
-    menuButton.setAttribute('aria-expanded',String(open));
-    menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-    menu?.classList.toggle('is-open',open);
-  });
-  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    menu.classList.remove('is-open');
-    menuButton?.setAttribute('aria-expanded','false');
-    welcome.classList.remove('is-active');
-    document.body.classList.remove('editnex-welcome-lock');
-    document.body.style.overflow='';
-    const target=document.querySelector(link.getAttribute('href'));
-    target?.scrollIntoView({behavior:'smooth',block:'start'});
-  }));
-})();
-</script>
-
 <!-- EDITNEX AI opens as a dedicated standalone workspace -->
 <a id="editnex-ai-launcher" href="./editnex-ai-workspace.html" aria-label="Open EDITNEX AI workspace" title="EDITNEX AI">
   <img class="editnex-launch-logo" src="./logo.png" alt="AS Digital Graphics logo">
@@ -3408,26 +3146,7 @@
 </script>
 
 <!-- EDITNEX INTRO GREEN CURTAIN + ENTER BUTTON FIX -->
-<style id="editnex-intro-green-curtain-fix">
-  #asdgIntro.asdg-intro,#asdgIntro.asdg-intro.build-complete{
-    background:radial-gradient(ellipse at 50% 42%,rgba(36,105,150,.13),transparent 48%),linear-gradient(145deg,#05080d 0%,#09111b 52%,#05080d 100%)!important;
-    isolation:isolate!important;
-  }
-  #asdgIntro.build-complete:before,#asdgIntro.build-complete:after,
-  #asdgIntro .asdg-completion-curtain,#asdgIntro .asdg-green-curtain,#asdgIntro .build-complete-overlay{
-    display:none!important;content:none!important;opacity:0!important;visibility:hidden!important;
-  }
-  /* Correct the mismatch: the real button class is edx-enter-early. */
-  #asdgIntro .edx-enter-early{
-    display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important;pointer-events:auto!important;
-    align-items:center!important;justify-content:center!important;gap:18px!important;min-width:220px!important;min-height:48px!important;
-    margin:18px auto 0!important;padding:13px 22px!important;border:1px solid rgba(111,190,255,.7)!important;border-radius:10px!important;
-    background:linear-gradient(110deg,#123c63,#17659a 58%,#174b75)!important;color:#f4faff!important;font-size:11px!important;font-weight:900!important;
-    letter-spacing:.17em!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 22px rgba(55,155,235,.17)!important;cursor:pointer!important;
-  }
-  #asdgIntro .edx-enter-early:hover{filter:brightness(1.13)!important;transform:translateY(-2px)!important}
-  @media(max-width:480px){#asdgIntro .edx-enter-early{width:min(82vw,290px)!important;min-width:0!important}}
-</style>
+
 </body>
 </html>
 
