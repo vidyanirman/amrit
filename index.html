@@ -1074,6 +1074,60 @@
   }
 </style>
 
+
+<style id="editnex-desktop-layout-repair">
+  /* Desktop/laptop layout repair: keep every section inside the viewport. */
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body{min-width:320px}
+  img,video,iframe,svg{max-width:100%}
+  section,header,footer,main{min-width:0}
+  section .grid>*{min-width:0}
+  section .flex>*{min-width:0}
+  section p,section h1,section h2,section h3{max-width:100%;overflow-wrap:break-word}
+  #home .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  #home .grid>*{min-width:0}
+  #home h1{font-size:clamp(2.5rem,4.1vw,4.25rem);overflow-wrap:normal}
+  #home .hero-studio-label{max-width:100%;flex-wrap:wrap}
+  #home .pt-4.flex{row-gap:12px}
+  #home .pt-4.flex a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #home .pt-4.flex a span{overflow-wrap:anywhere}
+  .creative-portal-grid,.about-portal-grid,.portal-shortcuts-grid,
+  .suite-grid,.founder-showcase-grid,.founder-photo-grid{min-width:0}
+  .creative-portal-card,.about-portal-card,.portal-shortcut,
+  .suite-panel,.founder-profile,.founder-photo-card{min-width:0}
+  .creative-portal-card p,.about-portal-card p{overflow-wrap:anywhere}
+  #as-founder-showcase .as-founder-inner{min-width:0}
+  #as-founder-showcase .as-quote-card{min-width:0;grid-template-columns:30px minmax(0,1fr) 24px}
+  #as-founder-showcase .as-quote-card strong,
+  #as-founder-showcase .as-quote-card p{overflow-wrap:anywhere}
+  /* The full desktop navigation is wider than common laptop screens.
+     Use the existing accessible dropdown on laptop widths; retain full nav on wide monitors. */
+  @media (min-width:768px) and (max-width:1599px){
+    header nav{display:none!important}
+    header #mobile-menu-btn{display:inline-flex!important;align-items:center;justify-content:center}
+    header #mobile-menu{display:none}
+    header #mobile-menu:not(.hidden){display:block!important}
+    header>div>.flex{gap:12px}
+  }
+  @media (min-width:1024px) and (max-width:1279px){
+    #as-founder-showcase .as-founder-inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(22px,3vw,40px)}
+    #as-founder-showcase .as-logo-frame{width:min(100%,390px)}
+    #as-founder-showcase h2{font-size:clamp(2.2rem,3.5vw,3.2rem)}
+    .creative-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .about-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (min-width:1600px){
+    header nav{gap:clamp(12px,1.2vw,22px)}
+  }
+  @media (max-width:1023px){
+    #home .grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #as-founder-showcase .as-logo-frame{transform:none!important}
+  }
+</style>
+
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="AS Digital Graphics intro">
