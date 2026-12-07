@@ -1162,7 +1162,7 @@
   </header>
   <main class="edx-welcome-main">
     <div class="edx-welcome-eyebrow"><span></span> CREATIVE DIGITAL STUDIO <span></span></div>
-    <h1>Build Your <span class="edx-welcome-accent">Digital Future</span></h1>
+    <h1 class="edx-welcome-title"><span id="editnexTitleLead"></span> <span class="edx-welcome-accent" id="editnexTitleAccent"></span><i class="edx-title-caret" aria-hidden="true"></i></h1>
     <div class="edx-welcome-rotator" aria-label="Creative design and digital experiences">
       <span id="editnexCreativeType" aria-label="Creative Experience"></span><i aria-hidden="true"></i>
     </div>
@@ -3392,3 +3392,43 @@
     #editnexWelcome .edx-welcome-cta{transition:none!important}
   }
 </style>
+
+
+<style id="editnex-welcome-moving-glow-and-live-title">
+  #editnexWelcome .edx-welcome-cta{isolation:isolate;overflow:visible!important;border:1px solid transparent!important;z-index:0}
+  #editnexWelcome .edx-welcome-cta:before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--edx-glow-angle,0deg),transparent 0deg 235deg,#4285f4 258deg,#ea4335 278deg,#fbbc05 300deg,#34a853 322deg,#4285f4 344deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edx-border-orbit 4s linear infinite;pointer-events:none}
+  #editnexWelcome .edx-welcome-cta:after{content:"";position:absolute;z-index:-1;inset:-13px -18px;border-radius:inherit;background:linear-gradient(105deg,transparent 8%,rgba(66,133,244,.05) 25%,rgba(234,67,53,.22) 43%,rgba(251,188,5,.24) 52%,rgba(52,168,83,.24) 63%,transparent 82%);filter:blur(13px);opacity:.8;transform:translateX(-45%);animation:edx-glow-travel 3.8s ease-in-out infinite;pointer-events:none}
+  #editnexWelcome .edx-welcome-cta:hover:after{opacity:1}
+  #editnexWelcome .edx-welcome-title{min-height:2.06em}
+  #editnexWelcome .edx-title-caret{display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.04em;background:#70eac5;box-shadow:0 0 14px rgba(112,234,197,.85);animation:edx-caret .8s steps(1) infinite}
+  @keyframes edx-border-orbit{to{--edx-glow-angle:360deg}}
+  @property --edx-glow-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes edx-glow-travel{0%{transform:translateX(-48%);opacity:.35}50%{transform:translateX(0);opacity:.95}100%{transform:translateX(48%);opacity:.35}}
+  @media(prefers-reduced-motion:reduce){#editnexWelcome .edx-welcome-cta:before,#editnexWelcome .edx-welcome-cta:after{animation:none!important}#editnexWelcome .edx-title-caret{animation:none!important}}
+</style>
+<script id="editnex-welcome-live-title">
+(() => {
+  const run = () => {
+    const lead = document.getElementById('editnexTitleLead');
+    const accent = document.getElementById('editnexTitleAccent');
+    if (!lead || !accent || lead.dataset.typed) return;
+    lead.dataset.typed = '1';
+    const first = 'Build Your';
+    const second = 'Digital Future';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { lead.textContent = first; accent.textContent = second; return; }
+    const type = (target, phrase, done) => {
+      let i = 0;
+      const tick = () => {
+        target.textContent = phrase.slice(0, ++i);
+        if (i < phrase.length) setTimeout(tick, 78);
+        else if (done) setTimeout(done, 180);
+      };
+      tick();
+    };
+    type(lead, first, () => type(accent, second));
+  };
+  window.addEventListener('editnex:intro-finished', run, {once:true});
+  if (document.getElementById('editnexWelcome')?.classList.contains('is-active')) run();
+})();
+</script>
