@@ -1217,6 +1217,60 @@
   @media(max-width:600px){#editnexWelcome{padding:17px 17px 24px}.edx-welcome-menu-button{width:52px;height:52px}.edx-welcome-main{margin-top:-5px}.edx-welcome-main h1{font-size:clamp(40px,11vw,58px);margin-top:22px}.edx-welcome-main p{margin-top:23px;line-height:1.7}.edx-welcome-pills{gap:9px;margin-top:32px}.edx-welcome-pills span{padding:11px 13px;font-size:11px}.edx-welcome-cta{min-width:100%;margin-top:40px;padding:19px 20px}.edx-welcome-footnote{margin-top:34px;font-size:8px;letter-spacing:.16em}}
   @media(max-height:700px){#editnexWelcome{padding-top:12px;padding-bottom:14px}.edx-welcome-main h1{font-size:clamp(36px,7vw,62px);margin-top:14px}.edx-welcome-main p{margin-top:15px}.edx-welcome-pills{margin-top:22px}.edx-welcome-cta{margin-top:28px;padding:17px 24px}.edx-welcome-footnote{margin-top:22px}}
   @media(prefers-reduced-motion:reduce){#editnexWelcome *,#asdgIntro{animation:none!important;transition:none!important}}
+
+  /* Desktop, laptop and television layout */
+  @media (min-width: 900px){
+    #editnexWelcome{padding:clamp(28px,3.2vh,52px) clamp(42px,6.2vw,112px) clamp(28px,3vh,48px)}
+    .edx-welcome-header{width:min(100%,1600px)}
+    .edx-welcome-brand{font-size:clamp(28px,2.1vw,38px);gap:14px}
+    .edx-welcome-brand img{width:clamp(48px,3.8vw,66px);height:clamp(48px,3.8vw,66px)}
+    .edx-welcome-menu-button{width:64px;height:64px}
+    .edx-welcome-main{width:min(100%,1600px);align-items:flex-start;text-align:left;margin:0 auto;padding:0 0 0 clamp(0px,4.2vw,76px)}
+    .edx-welcome-main::before{content:"";position:absolute;z-index:-1;right:clamp(5px,5vw,95px);top:50%;width:clamp(330px,34vw,590px);aspect-ratio:1;transform:translateY(-48%);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(17,190,139,.22) 0 5%,rgba(8,78,62,.12) 24%,transparent 57%),repeating-radial-gradient(circle at center,rgba(67,224,184,.17) 0 1px,transparent 1px 42px),conic-gradient(from 20deg,transparent 0 12%,rgba(39,207,164,.16) 13%,transparent 22% 48%,rgba(40,184,165,.14) 56%,transparent 66% 100%);filter:drop-shadow(0 0 50px rgba(0,188,139,.12));pointer-events:none}
+    .edx-welcome-main::after{content:"EDITNEX  /  DIGITAL STUDIO";position:absolute;right:clamp(55px,9vw,165px);top:50%;transform:translateY(155px);padding:12px 18px;border:1px solid rgba(95,220,183,.22);border-radius:999px;background:rgba(4,24,19,.72);color:#83cdb3;font-size:clamp(9px,.75vw,12px);font-weight:750;letter-spacing:.2em;box-shadow:0 12px 40px rgba(0,0,0,.2);pointer-events:none}
+    .edx-welcome-eyebrow{font-size:clamp(11px,.85vw,14px);letter-spacing:.28em}
+    .edx-welcome-main h1{max-width:850px;margin:26px 0 12px;font-size:clamp(66px,6.5vw,112px);line-height:.99;letter-spacing:-.07em}
+    .edx-welcome-accent{margin-top:12px}
+    .edx-welcome-rotator{font-size:clamp(24px,2.2vw,36px);margin-top:16px}
+    .edx-welcome-rotator i{height:34px}
+    .edx-welcome-main p{max-width:650px;margin:25px 0 0;font-size:clamp(17px,1.35vw,23px);line-height:1.75}
+    .edx-welcome-pills{justify-content:flex-start;gap:13px;margin-top:32px}
+    .edx-welcome-pills span{padding:14px 20px;font-size:clamp(12px,.95vw,15px)}
+    .edx-welcome-cta{min-width:350px;width:auto;margin-top:38px;padding:21px 34px;font-size:clamp(18px,1.35vw,23px)}
+    .edx-welcome-footnote{margin-top:30px;font-size:10px}
+    .edx-welcome-bottom-line{left:5%;right:5%;bottom:3.5%}
+  }
+  @media (min-width: 1400px){
+    #editnexWelcome{padding-left:clamp(80px,7vw,150px);padding-right:clamp(80px,7vw,150px)}
+    .edx-welcome-main{padding-left:clamp(40px,5vw,95px)}
+    .edx-welcome-main h1{font-size:clamp(88px,6.2vw,126px)}
+    .edx-welcome-main p{max-width:740px}
+    .edx-welcome-main::before{width:min(39vw,700px);right:7%}
+    .edx-welcome-main::after{right:13%;transform:translateY(190px);font-size:12px}
+    .edx-welcome-cta{min-width:410px;padding:24px 42px}
+  }
+  /* Large living-room TVs and ultra-wide displays */
+  @media (min-width: 1900px){
+    #editnexWelcome{padding-top:54px;padding-bottom:54px}
+    .edx-welcome-header,.edx-welcome-main{max-width:1780px}
+    .edx-welcome-brand{font-size:42px}
+    .edx-welcome-brand img{width:72px;height:72px}
+    .edx-welcome-menu-button{width:72px;height:72px}
+    .edx-welcome-main h1{font-size:clamp(120px,6vw,150px)}
+    .edx-welcome-main p{font-size:26px;max-width:820px}
+    .edx-welcome-pills span{font-size:17px;padding:17px 24px}
+    .edx-welcome-cta{font-size:26px;min-width:470px;padding:27px 46px}
+    .edx-welcome-main::before{width:720px}
+  }
+  @media (min-width: 900px) and (max-height: 760px){
+    #editnexWelcome{padding-top:18px;padding-bottom:18px}
+    .edx-welcome-main h1{font-size:clamp(56px,5.5vw,88px);margin-top:14px}
+    .edx-welcome-main p{margin-top:14px;line-height:1.55}
+    .edx-welcome-pills{margin-top:20px}
+    .edx-welcome-cta{margin-top:22px;padding:16px 30px}
+    .edx-welcome-footnote{margin-top:16px}
+    .edx-welcome-main::before{width:min(31vw,430px)}
+  }
 </style>
 
 </head>
