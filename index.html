@@ -3493,3 +3493,58 @@
     #editnexWelcome .edx-welcome-rotator{margin-top:4px!important;}
   }
 </style>
+
+
+<!-- AS DIGITAL ECOSYSTEM: 12 PORTAL SCROLL-IN MOTION -->
+<style id="as-digital-ecosystem-12-portal-reveal">
+  #creative-hub .creative-portal-grid > a{
+    opacity:0;
+    transform:translate3d(0,38px,0) scale(.965);
+    filter:blur(5px);
+    transition:
+      opacity .72s ease,
+      transform .82s cubic-bezier(.2,.75,.2,1),
+      filter .72s ease;
+    transition-delay:var(--ecosystem-reveal-delay,0ms);
+    will-change:opacity,transform,filter;
+  }
+  #creative-hub .creative-portal-grid > a.ecosystem-portal-visible{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    filter:blur(0);
+  }
+  @media(prefers-reduced-motion:reduce){
+    #creative-hub .creative-portal-grid > a{
+      opacity:1!important;transform:none!important;filter:none!important;
+      transition:none!important;will-change:auto;
+    }
+  }
+</style>
+<script id="as-digital-ecosystem-12-portal-reveal-script">
+(() => {
+  const init = () => {
+    const cards = Array.from(document.querySelectorAll('#creative-hub .creative-portal-grid > a'));
+    if (!cards.length || cards[0].dataset.ecosystemRevealReady) return;
+    cards.forEach((card,index) => {
+      card.dataset.ecosystemRevealReady = '1';
+      card.style.setProperty('--ecosystem-reveal-delay', (index % 4) * 95 + 'ms');
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)) {
+      cards.forEach(card => card.classList.add('ecosystem-portal-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ecosystem-portal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12,rootMargin:'0px 0px -28px 0px'});
+    cards.forEach(card => observer.observe(card));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
