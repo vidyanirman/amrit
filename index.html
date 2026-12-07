@@ -2890,6 +2890,103 @@
 
 
 
+
+<!-- EDITNEX SMART DISCOVERY + PERFORMANCE UPGRADE -->
+<style id="editnex-smart-discovery-upgrade">
+  #editnex-discovery{margin:1.5rem 0 2rem;padding:18px;border:1px solid rgba(74,222,128,.2);border-radius:22px;background:linear-gradient(145deg,rgba(10,28,18,.96),rgba(5,12,9,.96));box-shadow:0 18px 48px rgba(0,0,0,.2)}
+  #editnex-discovery .ed-search-wrap{display:flex;align-items:center;gap:12px;padding:0 15px;min-height:54px;border:1px solid rgba(134,239,172,.24);border-radius:14px;background:#07110b}
+  #editnex-discovery .ed-search-wrap i{color:#4ade80}
+  #editnex-portal-search{width:100%;min-width:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#f0fdf4!important;font:500 14px Poppins,sans-serif}
+  #editnex-portal-search::placeholder{color:#82978a}
+  #editnex-discovery .ed-filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  #editnex-discovery .ed-filter{padding:8px 13px;border:1px solid rgba(134,239,172,.2);border-radius:999px;background:#0c1b11;color:#b9d5c1;font:700 11px Poppins,sans-serif;cursor:pointer;transition:.2s}
+  #editnex-discovery .ed-filter[aria-pressed="true"]{background:#166534;border-color:#4ade80;color:#fff;box-shadow:0 5px 18px rgba(34,197,94,.15)}
+  #editnex-discovery .ed-results{margin:11px 2px 0;color:#91a99a;font-size:11px}
+  .ed-filter-hidden{display:none!important}
+  #editnex-discovery .ed-empty{display:none;margin-top:14px;padding:16px;border:1px dashed rgba(134,239,172,.25);border-radius:13px;color:#a7f3d0;text-align:center;font-size:13px}
+  #editnex-scroll-progress{position:fixed;z-index:100200;left:0;top:0;width:0;height:3px;background:linear-gradient(90deg,#16a34a,#86efac);box-shadow:0 0 12px rgba(74,222,128,.55);pointer-events:none}
+  #editnex-back-top{position:fixed;z-index:100150;right:22px;bottom:88px;width:42px;height:42px;border:1px solid rgba(134,239,172,.42);border-radius:14px;background:rgba(7,20,12,.92);color:#bbf7d0;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;cursor:pointer}
+  #editnex-back-top.ed-visible{opacity:1;visibility:visible;transform:translateY(0)}
+  @media(max-width:640px){#editnex-discovery{padding:13px;margin:1.1rem 0 1.5rem;border-radius:17px}#editnex-back-top{right:13px;bottom:76px;width:39px;height:39px}}
+  @media(prefers-reduced-motion:reduce){#editnex-discovery *,#editnex-back-top{transition:none!important}}
+</style>
+<div id="editnex-scroll-progress" aria-hidden="true"></div>
+<button id="editnex-back-top" type="button" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script id="editnex-smart-discovery-script">
+(() => {
+  const init = () => {
+    const shortcutSection = document.getElementById('portal-shortcuts');
+    if (!shortcutSection || document.getElementById('editnex-discovery')) return;
+    const heading = shortcutSection.querySelector('.portal-shortcuts-heading');
+    if (!heading) return;
+    const panel = document.createElement('div');
+    panel.id = 'editnex-discovery';
+    panel.innerHTML = '<label class="sr-only" for="editnex-portal-search">Search portals</label><div class="ed-search-wrap"><i class="fas fa-search" aria-hidden="true"></i><input id="editnex-portal-search" type="search" placeholder="Search portals, services and tools..." autocomplete="off"></div><div class="ed-filter-row" role="group" aria-label="Filter portals"><button class="ed-filter" type="button" data-filter="all" aria-pressed="true">All portals</button><button class="ed-filter" type="button" data-filter="creative" aria-pressed="false">Creative</button><button class="ed-filter" type="button" data-filter="company" aria-pressed="false">Company</button><button class="ed-filter" type="button" data-filter="tools" aria-pressed="false">Tools</button></div><p class="ed-results" aria-live="polite">Explore all available destinations.</p><div class="ed-empty">No matching portals found. Try another search.</div>';
+    heading.insertAdjacentElement('afterend', panel);
+
+    const search = panel.querySelector('#editnex-portal-search');
+    const filterButtons = [...panel.querySelectorAll('.ed-filter')];
+    const resultText = panel.querySelector('.ed-results');
+    const empty = panel.querySelector('.ed-empty');
+    const selectors = '.portal-shortcut, .creative-portal-card, .about-portal-card';
+    const cards = [...document.querySelectorAll(selectors)];
+    let activeFilter = 'all';
+    const categoryOf = card => {
+      const text = ((card.innerText || '') + ' ' + (card.getAttribute('href') || '')).toLowerCase();
+      if (/about|team|founder|contact|support|leadership/.test(text)) return 'company';
+      if (/portfolio|gallery|design|video|instagram|creative|art|sketch/.test(text)) return 'creative';
+      return 'tools';
+    };
+    const update = () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const haystack = ((card.innerText || '') + ' ' + (card.getAttribute('href') || '')).toLowerCase();
+        const matches = (!query || haystack.includes(query)) && (activeFilter === 'all' || categoryOf(card) === activeFilter);
+        card.classList.toggle('ed-filter-hidden', !matches);
+        if (matches) visible++;
+      });
+      resultText.textContent = query || activeFilter !== 'all' ? visible + ' matching portal item' + (visible === 1 ? '' : 's') : 'Explore all available destinations.';
+      empty.style.display = visible ? 'none' : 'block';
+    };
+    search.addEventListener('input', update);
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      update();
+    }));
+    update();
+
+    const progress = document.getElementById('editnex-scroll-progress');
+    const backTop = document.getElementById('editnex-back-top');
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const root = document.documentElement;
+        const max = root.scrollHeight - root.clientHeight;
+        const percent = max > 0 ? (root.scrollTop / max) * 100 : 0;
+        if (progress) progress.style.width = percent + '%';
+        if (backTop) backTop.classList.toggle('ed-visible', root.scrollTop > 420);
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+    backTop?.addEventListener('click', () => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
+    // Defer off-screen image decoding to keep the first screen responsive.
+    document.querySelectorAll('img:not([loading])').forEach(img => {
+      if (!img.closest('#home')) img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
+</script>
+
 </body>
 </html>
 
