@@ -1271,6 +1271,25 @@
     .edx-welcome-footnote{margin-top:16px}
     .edx-welcome-main::before{width:min(31vw,430px)}
   }
+
+  /* Lightweight effects and Google-colour tap feedback */
+  #asdgIntro.asdg-intro{transition:opacity .32s ease,visibility .32s ease!important}
+  #asdgIntro .edx-intro-atmosphere span,#asdgIntro .edx-arc,#asdgIntro .edx-orbit-mark:before{animation:none!important}
+  #asdgIntro .edx-orbit-mark,#asdgIntro .edx-orbit-center strong{filter:none!important}
+  #asdgIntro .edx-progress-track{box-shadow:none!important}
+  #asdgIntro .edx-progress-track .asdg-progress{transition:width .06s linear!important;box-shadow:none!important}
+  #editnexWelcome{transition:opacity .3s ease,visibility .3s ease!important;contain:layout paint;}
+  #editnexWelcome .edx-welcome-glow{filter:none!important;opacity:.12!important}
+  #editnexWelcome .edx-welcome-grid{opacity:.24;background-size:72px 72px}
+  #editnexWelcome .edx-welcome-brand img{filter:none!important}
+  #editnexWelcome .edx-welcome-menu{backdrop-filter:none!important;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+  .edx-welcome-cta{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 0 18px rgba(21,185,145,.045)!important;transition:transform .16s ease,border-color .16s ease!important}
+  .edx-welcome-cta:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,#4285F4 0%,#EA4335 32%,#FBBC05 65%,#34A853 100%);opacity:0;transition:opacity .16s ease}
+  .edx-welcome-cta.is-pressed{transform:scale(.985);border-color:rgba(255,255,255,.72)!important}
+  .edx-welcome-cta.is-pressed:before{opacity:.34}
+  .edx-welcome-cta.is-pressed span{transform:translateX(4px)}
+  @media(hover:hover){.edx-welcome-cta:hover{box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 0 18px rgba(21,185,145,.045)!important}}
+  @media(prefers-reduced-motion:reduce){#editnexWelcome,#asdgIntro,#editnexWelcome *{transition:none!important;animation:none!important}}
 </style>
 
 </head>
@@ -2835,7 +2854,7 @@
   const status=document.getElementById('asdgStatus');
   const enterEarly=document.getElementById('asdgEnterEarly');
   const messages=[[0,'INITIALIZING_SYSTEM'],[18,'CONNECTING_MODULES'],[42,'SECURING_SESSION'],[68,'LOADING_WORKSPACE'],[90,'FINALIZING_LAUNCH'],[100,'READY_TO_LAUNCH']];
-  let exited=false,removeTimer=null,frameId=null,startTime=0,welcomeTimer=null;
+  let exited=false,removeTimer=null,frameId=null,startTime=0,welcomeTimer=null,lastPaint=0,lastStatus=-1;
   const exitIntro=()=>{
     if(exited)return;
     exited=true;
@@ -2856,11 +2875,18 @@
   };
   const frame=now=>{
     if(exited||!intro.isConnected)return;
-    const value=Math.min(100,Math.round(((now-startTime)/1600)*100));
-    if(percent)percent.textContent=value+'%';
-    track?.style.setProperty('--load-angle',(value*3.6)+'deg');
-    const current=[...messages].reverse().find(([threshold])=>value>=threshold);
-    if(current&&status)status.textContent=current[1];
+    const elapsed=now-startTime;
+    const value=Math.min(100,Math.round((elapsed/1600)*100));
+    // Update visible loader text and styles at ~16fps instead of touching layout every frame.
+    if(now-lastPaint>=60||value===100){
+      lastPaint=now;
+      if(percent)percent.textContent=value+'%';
+      if(bar)bar.style.width=value+'%';
+      track?.style.setProperty('--load-angle',(value*3.6)+'deg');
+      let statusIndex=0;
+      for(let i=1;i<messages.length;i++){if(value>=messages[i][0])statusIndex=i;}
+      if(statusIndex!==lastStatus&&status){status.textContent=messages[statusIndex][1];lastStatus=statusIndex;}
+    }
     if(value<100){frameId=requestAnimationFrame(frame);return;}
     intro.classList.add('build-complete');
     removeTimer=setTimeout(exitIntro,0);
@@ -2874,11 +2900,10 @@
     document.body.classList.add('asdg-intro-lock');
     document.body.classList.remove('editnex-welcome-lock');
     document.body.style.overflow='hidden';
+    lastPaint=0;lastStatus=-1;
     if(percent)percent.textContent='0%';
     if(track)track.style.setProperty('--load-angle','0deg');
-    if(bar){bar.style.width='0%';bar.style.transition='none';}
-    void intro.offsetWidth;
-    if(bar)requestAnimationFrame(()=>{bar.style.transition='width .08s linear';});
+    if(bar){bar.style.transition='none';bar.style.width='0%';}
     if(status)status.textContent=messages[0][1];
     startTime=performance.now();
     frameId=requestAnimationFrame(frame);
@@ -2929,12 +2954,23 @@
     if(welcome.classList.contains('is-active'))typeCreativeExperience();
   });
   welcomeObserver.observe(welcome,{attributes:true,attributeFilter:['class']});
+  let openingHome=false;
   const openHome=()=>{
-    welcome.classList.remove('is-active');
-    document.body.classList.remove('editnex-welcome-lock');
-    document.body.style.overflow='';
-    const home=document.getElementById('home');
-    if(home)home.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    if(openingHome)return;
+    openingHome=true;
+    start.classList.add('is-pressed');
+    start.setAttribute('aria-busy','true');
+    // The welcome layer is fixed and does not move document flow; the page is already at its top.
+    // Hide it and reveal the homepage directly instead of starting another long smooth-scroll animation.
+    window.setTimeout(()=>{
+      welcome.classList.remove('is-active');
+      document.body.classList.remove('editnex-welcome-lock');
+      document.body.style.overflow='';
+      window.scrollTo(0,0);
+      start.classList.remove('is-pressed');
+      start.removeAttribute('aria-busy');
+      openingHome=false;
+    },150);
   };
   start.addEventListener('click',openHome);
   menuButton?.addEventListener('click',()=>{
