@@ -66,4 +66,16 @@ document.getElementById('sendWhatsApp').addEventListener('click',()=>{const m=me
 document.getElementById('sendEmail').addEventListener('click',()=>{const m=message();if(m)location.href='mailto:asdigitalgraphics6@gmail.com?subject='+encodeURIComponent('Website Project Enquiry - Editnex')+'&body='+encodeURIComponent(m)});
 document.getElementById('year').textContent=new Date().getFullYear()})();
 </script>
+
+<style id="editnex-ai-portal-launcher">
+#editnex-ai-launcher{position:fixed!important;right:16px!important;bottom:16px!important;z-index:12000!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:auto!important;min-width:0!important;height:46px!important;padding:6px 15px 6px 9px!important;border:1px solid rgba(134,239,172,.58)!important;border-radius:15px!important;background:linear-gradient(135deg,rgba(18,65,37,.98),rgba(5,22,12,.98))!important;color:#effff2!important;text-decoration:none!important;box-shadow:0 8px 25px rgba(0,0,0,.34),0 0 18px rgba(34,197,94,.16)!important;transform:translateX(140%);opacity:0;animation:editnex-ai-slide-in .65s cubic-bezier(.2,.8,.2,1) .25s forwards!important}
+#editnex-ai-launcher:hover{transform:translateY(-2px)!important;box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 22px rgba(34,197,94,.22)!important}
+#editnex-ai-launcher .editnex-launch-logo{width:31px!important;height:31px!important;flex:0 0 31px!important;object-fit:contain!important;border-radius:0!important;background:transparent!important}
+#editnex-ai-launcher .editnex-launch-label{display:block!important;position:static!important;padding:0!important;border:0!important;background:transparent!important;color:#effff2!important;white-space:nowrap!important;font:800 12px Poppins,sans-serif!important;letter-spacing:.035em!important;box-shadow:none!important}
+@keyframes editnex-ai-slide-in{from{transform:translateX(140%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:480px){#editnex-ai-launcher{right:12px!important;bottom:12px!important;height:42px!important;gap:8px!important;padding:5px 12px 5px 8px!important;border-radius:13px!important}#editnex-ai-launcher .editnex-launch-logo{width:28px!important;height:28px!important;flex-basis:28px!important}#editnex-ai-launcher .editnex-launch-label{font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){#editnex-ai-launcher{animation:none!important;transform:none!important;opacity:1!important}}
+</style>
+<a id="editnex-ai-launcher" href="./editnex-ai-workspace.html" aria-label="Open EDITNEX AI workspace" title="EDITNEX AI"><img class="editnex-launch-logo" src="./logo.png" alt="AS Digital Graphics logo"><span class="editnex-launch-label">EDITNEX AI</span></a>
+
 </body></html>
