@@ -92,6 +92,15 @@ textarea::placeholder{color:#789582}
 
 @media(prefers-reduced-motion:no-preference){.hero-logo{animation:softGlow 4s ease-in-out infinite alternate}@keyframes softGlow{to{box-shadow:0 14px 48px #22c55e38;transform:translateY(-2px)}}}
 
+/* EDITNEX AI additive power tools — existing layout and controls stay intact */
+.message-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px;padding-top:8px;border-top:1px solid #73e7991c}
+.message-action{padding:6px 10px;border:1px solid #4acb7a40;border-radius:9px;background:#0b2114;color:#a9e9bb;font-size:10px;font-weight:750;cursor:pointer;transition:.18s}
+.message-action:hover{background:#17472a;border-color:#58db84;transform:translateY(-1px)}
+.message-action:focus-visible{outline:2px solid #86efac;outline-offset:2px}
+.message-feedback{font-size:10px;color:#7fa88b}
+.export-chat{width:100%;padding:10px 12px;border:1px solid #4acb7a35;border-radius:12px;background:#0d2416;color:#bce8c8;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
+.export-chat:hover{border-color:#58db84;background:#143a22}
+
 /* Voice input and answer read-aloud controls */
 .voice-lang{width:76px;flex:none;padding:8px 5px;border:1px solid #3cae654d;border-radius:11px;background:#102719;color:#bce8c8;font-size:11px;outline:none}
 .voice-btn{width:42px;height:42px;flex:none;border:1px solid #4acb7a55;border-radius:13px;background:#102719;color:#a9f2bf;font-size:18px;cursor:pointer;transition:.2s}
@@ -112,6 +121,7 @@ textarea::placeholder{color:#789582}
 <aside class="sidebar">
  <div class="brand"><img src="logo.png" alt="AS Digital Graphics logo"><div><div class="brand-name">EDITNEX AI</div><div class="brand-sub">BY AS DIGITAL GRAPHICS</div></div></div>
  <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>
+ <button class="export-chat" id="exportChat" type="button">⇩ &nbsp; Export conversation</button>
  <div><div class="side-heading">PAST CHATS</div><div class="history-list" id="historyList"><div class="nav-item">Your conversations will appear here</div></div></div>
  <div class="sidebar-foot">A smarter space for ideas, learning and creativity.</div>
 </aside>
@@ -158,6 +168,16 @@ function addAssistantControls(row,bubble,text){
  const status=document.createElement("span");status.className="read-status";status.textContent="Listen to response";
  read.addEventListener("click",()=>speakResponse(text,read,status));
  controls.append(read,status);bubble.append(controls);
+ const actions=document.createElement("div");actions.className="message-actions";
+ const copy=document.createElement("button");copy.type="button";copy.className="message-action";copy.textContent="⧉ Copy answer";
+ const feedback=document.createElement("span");feedback.className="message-feedback";feedback.setAttribute("role","status");
+ copy.addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(text);copy.textContent="✓ Copied";feedback.textContent="Answer copied";setTimeout(()=>{copy.textContent="⧉ Copy answer";feedback.textContent=""},1800)}
+   catch{feedback.textContent="Clipboard unavailable — select and copy the answer manually."}
+ });
+ const useful=document.createElement("button");useful.type="button";useful.className="message-action";useful.textContent="👍 Helpful";
+ useful.addEventListener("click",()=>{feedback.textContent="Thanks for the feedback!";useful.textContent="✓ Thanks";useful.disabled=true});
+ actions.append(copy,useful,feedback);bubble.append(actions);
 }
 function speakResponse(text,button,status){
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){status.textContent="Read aloud is not supported in this browser.";return}
@@ -180,6 +200,14 @@ function addMessage(text,who){const row=document.createElement("div");row.classN
 async function submitMessage(){const message=input.value.trim();if(!message||busy)return;welcome.hidden=true;welcome.style.display="none";const chat=ensureConversation(message);chat.messages.push({role:"user",content:message});chat.updated=Date.now();addMessage(message,"user");input.value="";input.style.height="auto";const pending=addMessage("Thinking…","assistant");busy=true;send.disabled=true;input.disabled=true;try{const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||"The AI service is temporarily unavailable. Please try again.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");pending.textContent=data.reply;addAssistantControls(pending.parentElement,pending,data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(history.length>20)history.splice(0,history.length-20);chat.messages.push({role:"assistant",content:data.reply});chat.updated=Date.now();saveConversations();renderHistory()}catch(error){const err=error instanceof TypeError?"Could not reach the EDITNEX AI server. Please check your connection and try again.":(error.message||"Could not connect to EDITNEX AI.");pending.textContent=err;chat.messages.push({role:"assistant",content:err});saveConversations();renderHistory()}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
 form.addEventListener("submit",e=>{e.preventDefault();submitMessage()});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitMessage()}});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,112)+"px"});
 document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{input.value=btn.querySelector("small").textContent;input.focus()}));
+function exportConversation(){
+ const chat=conversations.find(x=>x.id===activeId);
+ if(!chat||!chat.messages.length){alert("There is no conversation to export yet.");return}
+ const content=chat.messages.map(m=>(m.role==="user"?"YOU":"EDITNEX AI")+"\n"+m.content).join("\n\n------------------------------\n\n");
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="EDITNEX-AI-chat-"+new Date().toISOString().slice(0,10)+".txt";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+document.getElementById("exportChat").addEventListener("click",exportConversation);
 document.getElementById("newChat").addEventListener("click",newConversation);document.getElementById("menuToggle").addEventListener("click",()=>document.body.classList.toggle("sidebar-open"));document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);
 const voiceButton=document.getElementById("voiceInput"),voiceLang=document.getElementById("voiceLang"),voiceHint=document.getElementById("voiceHint");
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
