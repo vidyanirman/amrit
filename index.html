@@ -3589,3 +3589,37 @@
     #editnexWelcome .edx-welcome-cta{transition:none!important}
   }
 </style>
+\n<!-- EDITNEX INTRO GREEN CURTAIN + ENTER BUTTON FIX -->\n
+<style id="editnex-intro-green-curtain-fix">
+  /* Remove legacy green completion curtain and keep the intro surface clean. */
+  #asdgIntro.asdg-intro,
+  #asdgIntro.asdg-intro.build-complete{
+    background:
+      radial-gradient(ellipse at 50% 42%,rgba(36,105,150,.13),transparent 48%),
+      linear-gradient(145deg,#05080d 0%,#09111b 52%,#05080d 100%)!important;
+    isolation:isolate!important;
+  }
+  #asdgIntro.build-complete:before,
+  #asdgIntro.build-complete:after,
+  #asdgIntro .asdg-completion-curtain,
+  #asdgIntro .asdg-green-curtain,
+  #asdgIntro .build-complete-overlay{
+    display:none!important;content:none!important;opacity:0!important;visibility:hidden!important;
+  }
+  /* The HTML uses edx-enter-early; the old CSS targeted asdg-enter-early. */
+  #asdgIntro .edx-enter-early{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;z-index:50!important;pointer-events:auto!important;
+    align-items:center!important;justify-content:center!important;gap:18px!important;
+    min-width:220px!important;min-height:48px!important;margin:18px auto 0!important;
+    padding:13px 22px!important;border:1px solid rgba(111,190,255,.7)!important;
+    border-radius:10px!important;background:linear-gradient(110deg,#123c63,#17659a 58%,#174b75)!important;
+    color:#f4faff!important;font-size:11px!important;font-weight:900!important;
+    letter-spacing:.17em!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 22px rgba(55,155,235,.17)!important;
+    cursor:pointer!important;
+  }
+  #asdgIntro .edx-enter-early:hover{filter:brightness(1.13)!important;transform:translateY(-2px)!important}
+  #asdgIntro .edx-enter-early span{display:inline-block!important}
+  #asdgIntro.hide{pointer-events:none!important}
+  @media(max-width:480px){#asdgIntro .edx-enter-early{width:min(82vw,290px)!important;min-width:0!important}}
+</style>
