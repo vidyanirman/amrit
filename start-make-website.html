@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;displ
 <div class="section-head"><span class="eyebrow">Let's build something</span><h2>Project Order Form</h2><p>Fill in the details below. Your message will be prepared with all selected project information.</p></div>
 <div class="order">
 <aside class="order-info"><span class="eyebrow">Work with us</span><h2>Make your next idea live.</h2><p>Tell us what you want to create. We’ll review your brief and discuss the next steps with you.</p><ul><li>Business & portfolio websites</li><li>Landing pages & personal websites</li><li>School, education & service websites</li><li>Custom website design and development</li></ul>
-<div class="contact-chip"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp: +91 92771 3739</span></div><div class="contact-chip"><i class="fa-regular fa-envelope"></i><span>asdigitalgraphics6@gmail.com</span></div>
+<div class="contact-chip"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp: +91 92771 38739</span></div><div class="contact-chip"><i class="fa-regular fa-envelope"></i><span>asdigitalgraphics6@gmail.com</span></div>
 </aside>
 <div class="form-card"><form id="orderForm"><div class="form-grid">
 <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Enter your name"></div>
@@ -60,7 +60,7 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;displ
 <script>
 (()=>{const slides=document.getElementById('slides'),count=slides.children.length,dots=document.getElementById('dots');let current=0;function go(n){current=(n+count)%count;slides.style.transform='translateX(-'+(current*100)+'%)';[...dots.children].forEach((d,i)=>{d.classList.toggle('active',i===current);d.setAttribute('aria-current',i===current?'true':'false')})}for(let i=0;i<count;i++){const b=document.createElement('button');b.className='dot';b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));b.addEventListener('click',()=>go(i));dots.appendChild(b)}document.getElementById('prev').addEventListener('click',()=>go(current-1));document.getElementById('next').addEventListener('click',()=>go(current+1));let startX=0;slides.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});slides.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(current+(dx<0?1:-1))},{passive:true});go(0);
 const form=document.getElementById('orderForm');function message(){if(!form.reportValidity())return null;const d=new FormData(form);return 'WEBSITE PROJECT ENQUIRY - EDITNEX\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nWebsite type: '+d.get('type')+'\nBudget: '+d.get('budget')+'\nPreferred deadline: '+(d.get('deadline')||'Not specified')+'\n\nProject details:\n'+d.get('details')+'\n\nSent via Start Make Website portal.'}
-document.getElementById('sendWhatsApp').addEventListener('click',()=>{const m=message();if(m)window.open('https://wa.me/919277137139?text='+encodeURIComponent(m),'_blank','noopener')});
+document.getElementById('sendWhatsApp').addEventListener('click',()=>{const m=message();if(m)window.open('https://wa.me/919277138739?text='+encodeURIComponent(m),'_blank','noopener')});
 document.getElementById('sendEmail').addEventListener('click',()=>{const m=message();if(m)location.href='mailto:asdigitalgraphics6@gmail.com?subject='+encodeURIComponent('Website Project Enquiry - Editnex')+'&body='+encodeURIComponent(m)});
 document.getElementById('year').textContent=new Date().getFullYear()})();
 </script>
