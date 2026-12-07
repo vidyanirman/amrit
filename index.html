@@ -1162,9 +1162,9 @@
   </header>
   <main class="edx-welcome-main">
     <div class="edx-welcome-eyebrow"><span></span> CREATIVE DIGITAL STUDIO <span></span></div>
-    <h1 class="edx-welcome-title"><span id="editnexTitleLead"></span> <span class="edx-welcome-accent" id="editnexTitleAccent"></span><i class="edx-title-caret" aria-hidden="true"></i></h1>
+    <h1 class="edx-welcome-title"><span id="editnexTitleLead"></span> <span class="edx-welcome-accent" id="editnexTitleAccent"></span></h1>
     <div class="edx-welcome-rotator" aria-label="Creative design and digital experiences">
-      <span id="editnexCreativeType" aria-label="Creative Experience"></span><i aria-hidden="true"></i>
+      <span id="editnexCreativeType" aria-label="Creative Experience"></span>
     </div>
     <p>We design, create and build standout digital experiences — from graphics and branding to modern websites and creative tools.</p>
     <div class="edx-welcome-pills">
@@ -3479,3 +3479,17 @@
   else init();
 })();
 </script>
+
+
+<style id="editnex-welcome-cursor-removal-and-spacing-fix">
+  /* The typewriter text completes cleanly without a trailing blinking cursor. */
+  #editnexWelcome .edx-title-caret,
+  #editnexWelcome .edx-welcome-rotator > i{display:none!important;}
+  /* Bring “Creative Experience” closer to the animated main heading. */
+  #editnexWelcome .edx-welcome-main h1{margin-bottom:4px!important;}
+  #editnexWelcome .edx-welcome-rotator{margin-top:2px!important;}
+  @media(min-width:1024px){
+    #editnexWelcome .edx-welcome-main h1{margin-bottom:4px!important;}
+    #editnexWelcome .edx-welcome-rotator{margin-top:4px!important;}
+  }
+</style>
