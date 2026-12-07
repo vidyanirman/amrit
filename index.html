@@ -2889,47 +2889,6 @@
 
 
 
-<!-- EDITNEX SITE-WIDE LIGHT MODE CONTROL (homepage) -->
-<style id="editnex-light-mode-theme">
-  #editnex-theme-toggle{position:fixed;z-index:99980;right:22px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(134,239,172,.42);border-radius:999px;background:rgba(7,18,11,.94);color:#eaffef;font:700 12px Poppins,sans-serif;letter-spacing:.03em;box-shadow:0 12px 32px rgba(0,0,0,.28);backdrop-filter:blur(14px);cursor:pointer;transition:.25s ease}
-  #editnex-theme-toggle:hover{transform:translateY(-50%) scale(1.04);box-shadow:0 14px 38px rgba(34,197,94,.2)}
-  #editnex-theme-toggle .theme-icon{font-size:17px;line-height:1}
-  html.editnex-light-mode{color-scheme:light}
-  html.editnex-light-mode body{background:#f4f7fb!important;color:#172033!important}
-  html.editnex-light-mode header{background:rgba(255,255,255,.96)!important;border-color:#dbe4ef!important;box-shadow:0 8px 28px rgba(15,23,42,.09)!important}
-  html.editnex-light-mode header a,html.editnex-light-mode header nav a{color:#172033!important}
-  html.editnex-light-mode #mobile-menu{background:#fff!important;border-color:#dbe4ef!important}
-  html.editnex-light-mode #home,html.editnex-light-mode #about,html.editnex-light-mode #services,html.editnex-light-mode #gallery,html.editnex-light-mode #team,html.editnex-light-mode #leadership,html.editnex-light-mode #stats-banner,html.editnex-light-mode #contact{background:#f5f8fc!important;color:#172033!important}
-  html.editnex-light-mode #home{background:radial-gradient(ellipse at 12% 10%,rgba(37,99,235,.12),transparent 38%),linear-gradient(145deg,#f4f8ff,#fff 65%,#eefbf5)!important}
-  html.editnex-light-mode #about,html.editnex-light-mode #gallery,html.editnex-light-mode #services,html.editnex-light-mode #team,html.editnex-light-mode #leadership,html.editnex-light-mode #contact{background:linear-gradient(160deg,#fff,#f1f6fc)!important}
-  html.editnex-light-mode #featured-work{background:linear-gradient(145deg,#eaf2ff,#f8fbff 55%,#e9f8f1)!important;color:#172033!important}
-  html.editnex-light-mode #featured-work h2,html.editnex-light-mode #featured-work h3{color:#172033!important}
-  html.editnex-light-mode #booking{background:linear-gradient(135deg,#e8f0ff,#f7fbff 55%,#e8f8f0)!important;color:#172033!important}
-  html.editnex-light-mode footer{background:linear-gradient(145deg,#e8eef7,#dfe9f4)!important;color:#172033!important;border-color:#cbd8e8!important}
-  html.editnex-light-mode .glass-card,html.editnex-light-mode .glass-card-dark,html.editnex-light-mode .service-card,html.editnex-light-mode .gallery-item,html.editnex-light-mode .team-card,html.editnex-light-mode .leadership-card,html.editnex-light-mode #services .grid>div,html.editnex-light-mode #about .grid>div,html.editnex-light-mode #contact .bg-white,html.editnex-light-mode #booking form,html.editnex-light-mode .bg-white,html.editnex-light-mode .bg-slate-50,html.editnex-light-mode .bg-gray-50{background:#fff!important;color:#172033!important;border-color:#dce5f0!important;box-shadow:0 12px 32px rgba(15,23,42,.08)!important}
-  html.editnex-light-mode .bg-slate-100,html.editnex-light-mode .bg-gray-100,html.editnex-light-mode .bg-blue-50,html.editnex-light-mode .bg-indigo-50{background:#edf3fa!important;color:#26364d!important}
-  html.editnex-light-mode .text-white,html.editnex-light-mode .text-slate-100,html.editnex-light-mode .text-slate-200,html.editnex-light-mode .text-gray-100,html.editnex-light-mode .text-gray-200{color:#243247!important}
-  html.editnex-light-mode .text-slate-300,html.editnex-light-mode .text-slate-400,html.editnex-light-mode .text-gray-300,html.editnex-light-mode .text-gray-400{color:#526176!important}
-  html.editnex-light-mode .text-slate-900,html.editnex-light-mode .text-slate-800,html.editnex-light-mode .text-gray-900,html.editnex-light-mode .text-gray-800{color:#172033!important}
-  html.editnex-light-mode input,html.editnex-light-mode select,html.editnex-light-mode textarea{background:#fff!important;color:#172033!important;border:1px solid #cbd7e5!important}
-  html.editnex-light-mode input::placeholder,html.editnex-light-mode textarea::placeholder{color:#8492a6!important}
-  html.editnex-light-mode #editnex-auth-panel{background:linear-gradient(145deg,#fff,#edf4fb)!important;color:#172033!important;border-color:#cbd8e8!important}
-  html.editnex-light-mode #editnex-auth-panel label,html.editnex-light-mode #editnex-auth-subtitle{color:#526176!important}
-  html.editnex-light-mode #editnex-auth-panel input{background:#fff!important;color:#172033!important;border-color:#cbd7e5!important}
-  html.editnex-light-mode #editnex-theme-toggle{background:rgba(255,255,255,.96);color:#172033;border-color:#cbd8e8;box-shadow:0 12px 32px rgba(15,23,42,.14)}
-  html.editnex-light-mode ::-webkit-scrollbar-track{background:#e8eef6}
-  html.editnex-light-mode ::-webkit-scrollbar-thumb{background:#7c91ad}
-  @media(max-width:640px){#editnex-theme-toggle{top:auto;bottom:74px;right:12px;transform:none;padding:10px 13px}#editnex-theme-toggle:hover{transform:scale(1.03)}}
-  @media(prefers-reduced-motion:reduce){#editnex-theme-toggle{transition:none}}
-</style>
-<button id="editnex-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light Mode</span></button>
-<script id="editnex-light-mode-controller">
-(()=>{const root=document.documentElement,btn=document.getElementById('editnex-theme-toggle');if(!btn)return;
-const apply=light=>{root.classList.toggle('editnex-light-mode',light);btn.setAttribute('aria-pressed',String(light));btn.setAttribute('aria-label',light?'Switch to default dark mode':'Switch to light mode');btn.querySelector('.theme-icon').textContent=light?'☾':'☀';btn.querySelector('.theme-label').textContent=light?'Default Mode':'Light Mode';};
-let saved='dark';try{saved=localStorage.getItem('editnex-colour-mode')||'dark';}catch(e){}apply(saved==='light');
-btn.addEventListener('click',()=>{const light=!root.classList.contains('editnex-light-mode');apply(light);try{localStorage.setItem('editnex-colour-mode',light?'light':'dark');}catch(e){}});
-})();
-</script>
 
 </body>
 </html>
