@@ -1296,6 +1296,36 @@
   @media(prefers-reduced-motion:reduce){#editnexWelcome,#asdgIntro,#editnexWelcome *{transition:none!important;animation:none!important}}
 </style>
 
+<style id="editnex-intro-panel-removal-final">
+  /* The green rectangle was coming from legacy intro layers inside the content card. */
+  #asdgIntro.asdg-intro{
+    background:#03070d!important;
+    background-image:radial-gradient(ellipse at 50% 48%,rgba(25,105,155,.10),transparent 48%),linear-gradient(145deg,#02050a,#07111d 52%,#02050a)!important;
+  }
+  #asdgIntro .edx-intro-atmosphere,
+  #asdgIntro .edx-intro-atmosphere:before,
+  #asdgIntro .edx-intro-atmosphere:after,
+  #asdgIntro .edx-intro-content,
+  #asdgIntro .edx-orbit-mark,
+  #asdgIntro .edx-orbit-mark:before,
+  #asdgIntro .edx-orbit-mark:after,
+  #asdgIntro .edx-orbit-center,
+  #asdgIntro .edx-loader-caption,
+  #asdgIntro .edx-progress-track,
+  #asdgIntro .edx-ready-line{
+    background-color:transparent!important;
+    background-image:none!important;
+    box-shadow:none!important;
+  }
+  #asdgIntro .edx-intro-atmosphere{opacity:.18!important}
+  #asdgIntro .edx-orbit-mark:before{border-color:rgba(75,165,220,.10)!important}
+  #asdgIntro .edx-enter-early{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    background:linear-gradient(110deg,#123c63,#17659a 58%,#174b75)!important;
+    border:1px solid rgba(111,190,255,.7)!important;color:#f4faff!important;
+  }
+  #asdgIntro .edx-intro-content{width:min(92vw,540px)!important;padding:20px 8px!important}
+</style>
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
