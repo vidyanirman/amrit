@@ -2992,6 +2992,112 @@
 })();
 </script>
 
+
+<style id="asdg-logo-grid-build-v2">
+  #asdgIntro .asdg-new-logo-wrap{isolation:isolate}
+  #asdgIntro .asdg-build-logo.asdg-particle-building{opacity:0!important;animation:none!important}
+  #asdgIntro .asdg-logo-grid-canvas{position:absolute;z-index:5;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity .65s ease;overflow:visible}
+  #asdgIntro .asdg-new-logo-wrap.asdg-particles-complete .asdg-logo-grid-canvas{opacity:0}
+  #asdgIntro .asdg-new-logo-wrap.asdg-particles-complete .asdg-build-logo{opacity:1!important;filter:drop-shadow(0 0 34px rgba(70,255,145,.62)) drop-shadow(0 15px 28px rgba(0,0,0,.4))}
+  #asdgIntro .asdg-logo-grid-halo{position:absolute;z-index:1;inset:12%;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(69,255,142,.25),rgba(20,125,68,.08) 45%,transparent 72%);filter:blur(16px);transform:scale(.55);transition:opacity .8s ease,transform 1.2s cubic-bezier(.16,.8,.2,1)}
+  #asdgIntro .asdg-new-logo-wrap.asdg-particles-active .asdg-logo-grid-halo{opacity:1;transform:scale(1.12)}
+  #asdgIntro .asdg-new-logo-wrap.asdg-particles-complete .asdg-logo-grid-halo{opacity:.55;transform:scale(1)}
+  @media(prefers-reduced-motion:reduce){#asdgIntro .asdg-logo-grid-canvas{display:none!important}#asdgIntro .asdg-build-logo.asdg-particle-building{opacity:1!important}}
+</style>
+
+
+<script id="asdg-logo-grid-build-v2">
+(() => {
+  const start = () => {
+    const intro = document.getElementById('asdgIntro');
+    const img = document.getElementById('asdgBuildLogo');
+    const wrap = img && img.closest('.asdg-new-logo-wrap');
+    if (!intro || !img || !wrap || wrap.dataset.gridBuildReady) return;
+    wrap.dataset.gridBuildReady = '1';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const build = () => {
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width * 1.5));
+      const h = Math.max(220, Math.round(rect.height * 1.5));
+      const canvas = document.createElement('canvas');
+      canvas.className = 'asdg-logo-grid-canvas';
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d', {alpha:true});
+      if (!ctx) return;
+      const source = document.createElement('canvas');
+      source.width = 420; source.height = 420;
+      const sourceCtx = source.getContext('2d', {willReadFrequently:true});
+      const ratio = Math.min(source.width / img.naturalWidth, source.height / img.naturalHeight);
+      const iw = img.naturalWidth * ratio, ih = img.naturalHeight * ratio;
+      const ox = (source.width-iw)/2, oy = (source.height-ih)/2;
+      sourceCtx.drawImage(img,ox,oy,iw,ih);
+      let pixels;
+      try { pixels = sourceCtx.getImageData(0,0,source.width,source.height).data; } catch(e) { return; }
+      const points = [];
+      const scaleX = w/source.width, scaleY = h/source.height;
+      for(let y=0;y<source.height;y+=5){
+        for(let x=0;x<source.width;x+=5){
+          const p=(y*source.width+x)*4, a=pixels[p+3], r=pixels[p],g=pixels[p+1],b=pixels[p+2];
+          const bright=(r+g+b)/3, chroma=Math.max(r,g,b)-Math.min(r,g,b);
+          if(a>45 && (bright<246 || chroma>18)){
+            const tx=(x+.5)*scaleX, ty=(y+.5)*scaleY;
+            const grid=16;
+            points.push({x:tx,y:ty,r,g,b,a:a/255,
+              sx:Math.round((Math.random()*w)/grid)*grid,
+              sy:Math.round((Math.random()*h)/grid)*grid,
+              size:1.05+Math.random()*1.25,delay:Math.random()*.32});
+          }
+        }
+      }
+      if(points.length<80) return;
+      wrap.insertBefore(canvas, img.nextSibling);
+      wrap.classList.add('asdg-particles-active');
+      img.classList.add('asdg-particle-building');
+      const started=performance.now();
+      const duration=2450;
+      const ease=t=>1-Math.pow(1-t,3);
+      let raf=0;
+      const frame=now=>{
+        const elapsed=(now-started)/duration;
+        const t=Math.min(1,Math.max(0,elapsed));
+        ctx.clearRect(0,0,w,h);
+        const global=ease(t);
+        for(const p of points){
+          const local=Math.max(0,Math.min(1,(t-p.delay)/(1-p.delay)));
+          const e=ease(local);
+          const x=p.sx+(p.x-p.sx)*e;
+          const y=p.sy+(p.y-p.sy)*e;
+          const alpha=Math.min(1,local*2.5)*p.a;
+          const flicker=.78+.22*Math.sin(now*.012+p.x*.04);
+          ctx.fillStyle='rgba('+p.r+','+p.g+','+p.b+','+(alpha*flicker)+')';
+          const sz=p.size*(.6+.4*local);
+          ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+          if(local<.72 && (p.x+p.y)%7<1.5){
+            ctx.strokeStyle='rgba(91,255,155,'+((1-local)*.12)+')';
+            ctx.beginPath();ctx.moveTo(p.sx,p.sy);ctx.lineTo(x,y);ctx.stroke();
+          }
+        }
+        if(t<1) raf=requestAnimationFrame(frame);
+        else{
+          ctx.clearRect(0,0,w,h);
+          ctx.drawImage(source,ox*scaleX,oy*scaleY,iw*scaleX,ih*scaleY);
+          wrap.classList.add('asdg-particles-complete');
+          img.classList.remove('asdg-particle-building');
+          setTimeout(()=>{canvas.remove();wrap.classList.remove('asdg-particles-active');},750);
+        }
+      };
+      raf=requestAnimationFrame(frame);
+      intro.addEventListener('transitionstart',()=>{cancelAnimationFrame(raf);},{once:true});
+    };
+    if(img.complete && img.naturalWidth) build();
+    else img.addEventListener('load',build,{once:true});
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+
 </body>
 </html>
 
