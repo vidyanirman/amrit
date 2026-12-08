@@ -2674,7 +2674,7 @@
   const intro=document.getElementById('asdgIntro');
   if(!intro)return;
   const bar=document.getElementById('asdgProgress');
-  const track=intro.querySelector('.asdg-track');
+  const track=intro.querySelector('.edx-progress-track');
   const percent=document.getElementById('asdgPercent');
   const status=document.getElementById('asdgStatus');
   const enterEarly=document.getElementById('asdgEnterEarly');
@@ -2694,7 +2694,9 @@
     if(exited||!intro.isConnected)return;
     const value=Math.min(100,Math.round(((now-startTime)/4000)*100));
     percent.textContent=value+'%';
+    if(bar)bar.style.width=value+'%';
     track?.style.setProperty('--load-angle',(value*3.6)+'deg');
+    intro.style.setProperty('--intro-progress',value+'%');
     const current=[...messages].reverse().find(([threshold])=>value>=threshold);
     if(current)status.textContent=current[1];
     if(value<100){frameId=requestAnimationFrame(frame);return;}
@@ -2709,6 +2711,7 @@
     document.body.classList.add('asdg-intro-lock');
     document.body.style.overflow='hidden';
     percent.textContent='0%';
+    intro.style.setProperty('--intro-progress','0%');
     if(track)track.style.setProperty('--load-angle','0deg');
     if(bar){bar.style.width='0%';bar.style.transition='none';}
     void intro.offsetWidth;
@@ -2718,9 +2721,6 @@
     frameId=requestAnimationFrame(frame);
   };
   enterEarly?.addEventListener('click',exitIntro);
-
-  // Keep the intro for a fresh website load only. When the browser restores
-  // this page from BFCache (for example, Back from a portal), skip the intro.
   window.addEventListener('pagehide',()=>{
     if(frameId){cancelAnimationFrame(frameId);frameId=null;}
     clearTimeout(removeTimer);
@@ -2734,7 +2734,6 @@
     document.body.classList.remove('asdg-intro-lock');
     document.body.style.overflow='';
   });
-
   startIntro();
 })();
 </script>
@@ -3548,3 +3547,59 @@
   else init();
 })();
 </script>
+
+
+<!-- EDITNEX INTRO: FULL BLUE + GREEN ORBIT AND LIVE PROGRESS FILL -->
+<style id="editnex-intro-full-orbit-progress">
+  #asdgIntro .edx-orbit-mark{isolation:isolate}
+  #asdgIntro .edx-orbit-mark svg{
+    transform-origin:50% 50%;
+    animation:edx-full-orbit-spin 5.5s linear infinite;
+    will-change:transform;
+  }
+  #asdgIntro .edx-arc-green{
+    stroke:#22e58b!important;
+    filter:drop-shadow(0 0 9px rgba(34,229,139,.85))!important;
+    animation:edx-orbit-green-pulse 2.4s ease-in-out infinite alternate!important;
+  }
+  #asdgIntro .edx-arc-cyan{
+    stroke:#258bff!important;
+    filter:drop-shadow(0 0 10px rgba(37,139,255,.9))!important;
+    animation:edx-orbit-blue-pulse 2.8s ease-in-out infinite alternate-reverse!important;
+  }
+  #asdgIntro .edx-dot-green{fill:#22e58b!important}
+  #asdgIntro .edx-dot-cyan{fill:#258bff!important}
+  #asdgIntro .edx-progress-track{
+    position:relative;
+    height:8px!important;
+    overflow:hidden;
+    background:rgba(123,151,174,.19)!important;
+    box-shadow:0 0 0 1px rgba(75,154,255,.2),0 0 22px rgba(37,139,255,.12)!important;
+  }
+  #asdgIntro .edx-progress-track .asdg-progress{
+    display:block;
+    width:0;
+    height:100%;
+    background:linear-gradient(90deg,#22e58b 0%,#20cfa8 48%,#258bff 100%)!important;
+    box-shadow:0 0 12px rgba(34,229,139,.65),0 0 20px rgba(37,139,255,.48)!important;
+    transition:width .08s linear!important;
+    position:relative;
+  }
+  #asdgIntro .edx-progress-track .asdg-progress:after{
+    content:"";
+    position:absolute;
+    top:0;right:0;width:34px;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));
+    filter:blur(3px);
+    opacity:.9;
+  }
+  #asdgIntro .edx-orbit-center strong{
+    text-shadow:0 0 24px rgba(34,229,139,.26),0 0 30px rgba(37,139,255,.2)!important;
+  }
+  @keyframes edx-full-orbit-spin{to{transform:rotate(360deg)}}
+  @keyframes edx-orbit-green-pulse{from{opacity:.7}to{opacity:1}}
+  @keyframes edx-orbit-blue-pulse{from{opacity:.68}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){
+    #asdgIntro .edx-orbit-mark svg{animation:none!important}
+  }
+</style>
