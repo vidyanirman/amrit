@@ -594,5 +594,28 @@ a:hover{color:#f9a8d4!important}
 ::selection{background:#be185d!important;color:#fff!important}
 ::-webkit-scrollbar-track{background:#1b0815!important}::-webkit-scrollbar-thumb{background:#9d174d!important}::-webkit-scrollbar-thumb:hover{background:#ec4899!important}
 </style>
+
+<style id="studio-owner-pill-pink-glow">
+  .video-lab-owner-line{
+    position:relative!important;
+    isolation:isolate!important;
+    border:1px solid rgba(249,168,212,.78)!important;
+    background:linear-gradient(115deg,rgba(112,20,63,.98),rgba(190,24,93,.96) 52%,rgba(131,24,67,.98))!important;
+    box-shadow:0 8px 24px rgba(190,24,93,.28),0 0 18px rgba(236,72,153,.42),inset 0 0 16px rgba(255,255,255,.07)!important;
+    animation:studio-owner-pink-pulse 3.2s ease-in-out infinite!important;
+  }
+  .video-lab-owner-line span,.video-lab-owner-line span i,
+  .video-lab-owner-line strong,.video-lab-owner-line b{
+    color:#fff1f7!important;
+    text-shadow:0 0 10px rgba(249,168,212,.34)!important;
+  }
+  .video-lab-owner-line span{font-weight:900!important}
+  @keyframes studio-owner-pink-pulse{
+    0%,100%{box-shadow:0 8px 24px rgba(190,24,93,.26),0 0 16px rgba(236,72,153,.32),inset 0 0 16px rgba(255,255,255,.06)}
+    50%{box-shadow:0 10px 30px rgba(190,24,93,.42),0 0 28px rgba(236,72,153,.62),inset 0 0 20px rgba(255,255,255,.1)}
+  }
+  @media(prefers-reduced-motion:reduce){.video-lab-owner-line{animation:none!important}}
+</style>
+
 </body>
 </html>
