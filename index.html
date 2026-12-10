@@ -3809,3 +3809,34 @@
     #portal-shortcuts .portal-shortcut{animation:none!important}
   }
 </style>
+
+
+<style id="portals-static-no-motion">
+  /* Keep portal cards visually unchanged, but remove scroll/reveal and hover motion. */
+  .creative-portal-grid > .creative-portal-card,
+  .creative-portal-grid > .creative-portal-card:hover,
+  .creative-portal-grid > .creative-portal-card:focus,
+  #portal-shortcuts .portal-shortcut,
+  #portal-shortcuts .portal-shortcut:hover,
+  #portal-shortcuts .portal-shortcut:focus,
+  .creative-portal-grid > .creative-portal-card.reveal-ready,
+  .creative-portal-grid > .creative-portal-card.reveal-ready.is-visible {
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    opacity:1!important;
+    filter:none!important;
+  }
+  .creative-portal-grid > .creative-portal-card:before,
+  .creative-portal-grid > .creative-portal-card:after,
+  #portal-shortcuts .portal-shortcut:before,
+  #portal-shortcuts .portal-shortcut:after {
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+  }
+  .creative-portal-grid > .creative-portal-card:hover,
+  #portal-shortcuts .portal-shortcut:hover {
+    transform:none!important;
+  }
+</style>
