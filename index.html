@@ -3658,3 +3658,93 @@
     #portal-shortcuts > .max-w-7xl{opacity:1!important;transform:none!important}
   }
 </style>
+
+
+<style id="all-portal-tabs-unified-emerald-glow">
+  /* One emerald-green identity across all compact portal tabs. */
+  #portal-shortcuts .portal-shortcut{
+    --portal-accent:#4ade80!important;
+    --portal-tint:rgba(22,163,74,.30)!important;
+    position:relative!important;
+    isolation:isolate;
+    overflow:hidden;
+    border:1px solid rgba(74,222,128,.42)!important;
+    background:linear-gradient(135deg,rgba(6,78,45,.48),rgba(7,18,11,.97) 78%)!important;
+    box-shadow:0 8px 25px rgba(0,0,0,.24),inset 0 1px 0 rgba(220,252,231,.06)!important;
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #portal-shortcuts .portal-shortcut>i:first-child{
+    background:rgba(34,197,94,.14)!important;
+    border-color:rgba(134,239,172,.48)!important;
+    color:#86efac!important;
+    box-shadow:inset 0 0 14px rgba(34,197,94,.08);
+    transition:background .24s ease,box-shadow .24s ease,transform .24s ease!important;
+  }
+  #portal-shortcuts .portal-shortcut b{color:#f0fdf4!important}
+  #portal-shortcuts .portal-shortcut small{color:#b7d9c0!important}
+  #portal-shortcuts .portal-shortcut:before{
+    content:""!important;
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    pointer-events:none!important;
+    opacity:0!important;
+    background:radial-gradient(circle at 50% 50%,rgba(74,222,128,.25),transparent 68%)!important;
+    transition:opacity .25s ease!important;
+  }
+  #portal-shortcuts .portal-shortcut:after{
+    content:""!important;
+    position:absolute!important;
+    z-index:2!important;
+    top:-130%!important;
+    left:-65%!important;
+    width:38%!important;
+    height:360%!important;
+    pointer-events:none!important;
+    opacity:0!important;
+    transform:rotate(25deg)!important;
+    background:linear-gradient(90deg,transparent,rgba(220,252,231,.42),rgba(74,222,128,.20),transparent)!important;
+  }
+  #portal-shortcuts .portal-shortcut:hover,
+  #portal-shortcuts .portal-shortcut:focus-visible{
+    transform:translateY(-3px)!important;
+    border-color:#86efac!important;
+    box-shadow:0 12px 30px rgba(0,0,0,.3),0 0 12px rgba(74,222,128,.28),0 0 28px rgba(34,197,94,.18)!important;
+    outline:none;
+  }
+  #portal-shortcuts .portal-shortcut:hover:before,
+  #portal-shortcuts .portal-shortcut:focus-visible:before{opacity:1!important}
+  #portal-shortcuts .portal-shortcut:hover:after,
+  #portal-shortcuts .portal-shortcut:focus-visible:after{
+    opacity:1!important;
+    animation:portal-tab-light-run .8s ease-out 1!important;
+  }
+  #portal-shortcuts .portal-shortcut:hover>i:first-child,
+  #portal-shortcuts .portal-shortcut:focus-visible>i:first-child{
+    transform:scale(1.06)!important;
+    background:rgba(34,197,94,.24)!important;
+    box-shadow:0 0 18px rgba(74,222,128,.28)!important;
+  }
+  #portal-shortcuts .portal-shortcut:active{
+    transform:scale(.975)!important;
+    border-color:#bbf7d0!important;
+    box-shadow:0 0 0 2px rgba(74,222,128,.18),0 0 18px rgba(34,197,94,.38),0 0 34px rgba(34,197,94,.22)!important;
+  }
+  #portal-shortcuts .portal-shortcut:active:before{opacity:1!important}
+  #portal-shortcuts .portal-shortcut:active:after{
+    opacity:1!important;
+    animation:portal-tab-light-run .55s ease-out 1!important;
+  }
+  @keyframes portal-tab-light-run{
+    0%{left:-65%;opacity:0}
+    18%{opacity:1}
+    100%{left:135%;opacity:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #portal-shortcuts .portal-shortcut,
+    #portal-shortcuts .portal-shortcut:before,
+    #portal-shortcuts .portal-shortcut>i:first-child{transition:none!important}
+    #portal-shortcuts .portal-shortcut:after{animation:none!important}
+  }
+</style>
