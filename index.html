@@ -1119,6 +1119,13 @@
     .edx-welcome-main::before{width:min(31vw,430px)}
   }
 </style>
+<style id="remove-your-bg-portal-style">
+.remove-bg-portal{border-color:rgba(232,121,249,.48)!important;background:radial-gradient(circle at 90% 0%,rgba(232,121,249,.2),transparent 48%),linear-gradient(145deg,rgba(112,26,117,.32),#080d14 78%)!important;box-shadow:0 14px 38px rgba(0,0,0,.25),0 0 25px rgba(232,121,249,.08)!important}
+.remove-bg-portal .portal-card-icon{background:linear-gradient(145deg,#a21caf,#ec4899)!important;color:#fff!important;border-color:rgba(240,171,252,.6)!important}
+.remove-bg-portal .portal-card-tag,.remove-bg-portal .portal-card-action,.remove-bg-shortcut{--portal-accent:#e879f9!important;--portal-tint:rgba(112,26,117,.3)!important}
+.remove-bg-portal .portal-card-watermark{color:rgba(240,171,252,.18)!important}
+.remove-bg-portal:hover{border-color:#e879f9!important;box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 30px rgba(232,121,249,.18)!important}
+</style>
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
@@ -1434,6 +1441,7 @@
       <a href="vidya-nirman.html" class="portal-shortcut"><i class="fas fa-graduation-cap"></i><span><b>Vidya Nirman</b><small>Learning & knowledge hub</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="creative-brief.html" class="portal-shortcut"><i class="fas fa-lightbulb"></i><span><b>Creative Brief</b><small>Plan your next big idea</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="editnex-ai-workspace.html" class="portal-shortcut"><i class="fas fa-wand-magic-sparkles"></i><span><b>EDITNEX AI Workspace</b><small>Your AI creative workspace</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="remove-your-bg.html" class="portal-shortcut remove-bg-shortcut"><i class="fas fa-scissors"></i><span><b>Remove Your BG</b><small>Remove & replace photo backgrounds</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="photoqr.html" class="portal-shortcut photoqr-shortcut"><i class="fas fa-qrcode"></i><span><b>PHOTOQR</b><small>Turn photos into QR codes</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="brand-palette-lab.html" class="portal-shortcut"><i class="fas fa-palette"></i><span><b>Brand Palette Lab</b><small>Explore colour identities</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
     </div>
@@ -1688,6 +1696,14 @@
           </a>
 
 
+          <a class="creative-portal-card remove-bg-portal" href="remove-your-bg.html">
+            <span class="portal-card-icon"><i class="fas fa-scissors"></i></span>
+            <span class="portal-card-tag">AI BACKGROUND EDITOR</span>
+            <h3>Remove Your BG</h3>
+            <p>Remove photo backgrounds, add a new colour or your own background image, and download your finished PNG.</p>
+            <span class="portal-card-action">Edit your photo <i class="fas fa-arrow-right"></i></span>
+            <span class="portal-card-watermark"><i class="fas fa-image"></i></span>
+          </a>
           <a class="creative-portal-card photoqr-portal-card" href="photoqr.html">
             <span class="portal-card-icon"><i class="fas fa-qrcode"></i></span>
             <span class="portal-card-tag">PHOTO TO QR CONVERTER</span>
