@@ -3840,3 +3840,30 @@
     transform:none!important;
   }
 </style>
+
+
+<style id="all-portal-scroll-reveal-fully-disabled">
+  /* Show every portal immediately; no delayed reveal when scrolling down. */
+  #creative-hub .creative-portal-grid > a,
+  #creative-hub .creative-portal-grid > a.ecosystem-portal-visible,
+  #portal-shortcuts > .max-w-7xl,
+  #portal-shortcuts.portals-section-visible > .max-w-7xl,
+  #portal-shortcuts .portal-shortcut,
+  #portal-shortcuts .portal-shortcut.ed-portal-reveal,
+  #portal-shortcuts .portal-shortcut.ed-portal-visible {
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    filter:none!important;
+    animation:none!important;
+    transition:none!important;
+    transition-delay:0ms!important;
+    will-change:auto!important;
+  }
+  #creative-hub .creative-portal-grid > a,
+  #creative-hub .creative-portal-grid > a *,
+  #portal-shortcuts .portal-shortcut,
+  #portal-shortcuts .portal-shortcut * {
+    animation:none!important;
+  }
+</style>
