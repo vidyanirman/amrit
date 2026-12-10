@@ -1418,7 +1418,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="portal-shortcuts-heading">
       <span><i class="fas fa-layer-group"></i> QUICK PORTAL ACCESS</span>
-      <h2>Explore <em>12 Portals</em></h2>
+      <h2>Explore <em>13 Portals</em></h2>
       <p>Choose a destination and jump directly into the experience.</p>
     </div>
     <div class="portal-shortcuts-grid">
@@ -1434,6 +1434,7 @@
       <a href="vidya-nirman.html" class="portal-shortcut"><i class="fas fa-graduation-cap"></i><span><b>Vidya Nirman</b><small>Learning & knowledge hub</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="creative-brief.html" class="portal-shortcut"><i class="fas fa-lightbulb"></i><span><b>Creative Brief</b><small>Plan your next big idea</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="editnex-ai-workspace.html" class="portal-shortcut"><i class="fas fa-wand-magic-sparkles"></i><span><b>EDITNEX AI Workspace</b><small>Your AI creative workspace</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
+      <a href="photoqr.html" class="portal-shortcut photoqr-shortcut"><i class="fas fa-qrcode"></i><span><b>PHOTOQR</b><small>Turn photos into QR codes</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
       <a href="brand-palette-lab.html" class="portal-shortcut"><i class="fas fa-palette"></i><span><b>Brand Palette Lab</b><small>Explore colour identities</small></span><i class="fas fa-arrow-up-right-from-square shortcut-arrow"></i></a>
     </div>
   </div>
@@ -1549,7 +1550,17 @@
             </div>
     </section>
 
-    <!-- AS Digital Graphics: Creative Hub Portal Dashboard -->
+    
+<style id="photoqr-portal-card-theme">
+.photoqr-portal-card{--large-portal-accent:#c4b5fd;--large-portal-tint:rgba(109,40,217,.32);border-color:rgba(167,139,250,.58)!important;background:radial-gradient(circle at 90% 0%,rgba(167,139,250,.23),transparent 48%),linear-gradient(145deg,rgba(76,29,149,.42),#080d18 78%)!important;box-shadow:0 14px 38px rgba(0,0,0,.28),0 0 25px rgba(139,92,246,.1)!important}
+.photoqr-portal-card .portal-card-icon{background:linear-gradient(145deg,#7c3aed,#2563eb)!important;color:#fff!important;border-color:rgba(196,181,253,.6)!important}
+.photoqr-portal-card .portal-card-tag,.photoqr-portal-card .portal-card-action{color:#c4b5fd!important}
+.photoqr-portal-card h3{color:#f5f3ff!important}.photoqr-portal-card p{color:#c4bfd8!important}.photoqr-portal-card .portal-card-watermark{color:rgba(196,181,253,.16)!important}
+.photoqr-portal-card:hover{border-color:#c4b5fd!important;box-shadow:0 20px 48px rgba(0,0,0,.4),0 0 32px rgba(139,92,246,.22)!important}
+.portal-shortcut.photoqr-shortcut{--portal-accent:#c4b5fd;--portal-tint:rgba(109,40,217,.32)}
+</style>
+
+<!-- AS Digital Graphics: Creative Hub Portal Dashboard -->
     <section id="creative-hub" class="creative-hub-section relative overflow-hidden py-20 sm:py-24">
       <div class="creative-hub-glow creative-hub-glow-a"></div>
       <div class="creative-hub-glow creative-hub-glow-b"></div>
@@ -1676,6 +1687,15 @@
             <span class="portal-card-watermark"><i class="fas fa-wand-magic-sparkles"></i></span>
           </a>
 
+
+          <a class="creative-portal-card photoqr-portal-card" href="photoqr.html">
+            <span class="portal-card-icon"><i class="fas fa-qrcode"></i></span>
+            <span class="portal-card-tag">PHOTO TO QR CONVERTER</span>
+            <h3>PHOTOQR</h3>
+            <p>Upload a photo, create a shareable QR code and let anyone open your image with a quick scan.</p>
+            <span class="portal-card-action">Create your QR code <i class="fas fa-arrow-right"></i></span>
+            <span class="portal-card-watermark"><i class="fas fa-qrcode"></i></span>
+          </a>
         </div>
         <div class="hub-bottom-note"><i class="fas fa-shield-halved"></i><span>Simple navigation. Direct links. A connected creative experience.</span></div>
       </div>
