@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editnex | Orders & Tracking</title>
+<link rel="icon" href="./logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050907;--panel:#0c1710;--line:rgba(74,222,128,.2);--green:#22c55e;--muted:#9caf9f;--text:#effaf1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(22,101,52,.22),transparent 40%),radial-gradient(ellipse at 90% 100%,rgba(16,185,129,.1),transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+a{color:#86efac;text-decoration:none}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--green)}.nav{display:flex;gap:18px;font-size:13px;font-weight:700}
+.hero{padding:48px 0 28px;text-align:center}.eyebrow{color:#86efac;font-size:11px;font-weight:900;letter-spacing:.22em}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.055em;margin:14px 0}.hero p{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}.service{border:1px solid var(--line);background:linear-gradient(145deg,#102018,#09120c);border-radius:18px;padding:19px;text-align:left;cursor:pointer;color:var(--text);transition:.2s}.service:hover,.service.selected{border-color:var(--green);transform:translateY(-3px);box-shadow:0 15px 35px #0007}.service .price{font-size:23px;font-weight:900;margin-top:13px}.service small{color:var(--muted);line-height:1.6}.tag{font-size:10px;color:#86efac;letter-spacing:.14em;font-weight:900}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:22px 0 60px}.panel{background:rgba(12,23,16,.94);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0004}.panel h2{margin:0 0 7px;font-size:22px}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 20px}
+label{display:block;font-size:11px;color:#b8cdbd;font-weight:800;margin:14px 0 7px}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #284432;border-radius:11px;background:#06100a;color:#effaf1;font:inherit;font-size:14px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #22c55e1c}textarea{min-height:90px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pay{display:flex;gap:10px;flex-wrap:wrap}.pay label{display:flex;align-items:center;gap:8px;border:1px solid #284432;padding:11px 13px;border-radius:11px;margin:0;cursor:pointer}.pay input{width:auto}.pay .disabled{opacity:.45;cursor:not-allowed}
+button{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(110deg,#166534,#22c55e);color:#041108;font-weight:900;cursor:pointer;width:100%;margin-top:18px}button:disabled{opacity:.55;cursor:not-allowed}
+.notice{font-size:12px;color:#fcd34d;line-height:1.6;margin-top:10px}.status{font-size:13px;line-height:1.6;color:#a7f3d0;min-height:22px;margin-top:12px}.result{display:none;margin-top:18px;padding:16px;border:1px solid #22c55e66;border-radius:14px;background:#052e16}.result.show{display:block}.code{font-size:23px;font-weight:900;letter-spacing:.04em;word-break:break-word}.token{font-size:12px;word-break:break-all;color:#d1fae5;margin-top:8px}.trackrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timeline{margin-top:16px;display:grid;gap:10px}.event{padding:12px;border-left:3px solid var(--green);background:#102018;border-radius:0 10px 10px 0;font-size:13px}.muted{color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.hero{padding-top:30px}.panel{padding:19px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.two,.trackrow{grid-template-columns:1fr}.nav{gap:10px;font-size:11px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="./index.html">EDITNEX<span>.</span></a><nav class="nav"><a href="./index.html">Home</a><a href="#place-order">Place Order</a><a href="#track">Track Order</a></nav></header>
+<section class="hero"><div class="eyebrow">EDITNEX ORDER MANAGEMENT</div><h1>Your creative work.<br><span style="color:#4ade80">One clear order journey.</span></h1><p>Choose a digital service, place your order and follow its progress with your private Order ID and tracking token.</p></section>
+<section><div class="tag">01 / CHOOSE A SERVICE</div><div class="grid" id="services">
+<button type="button" class="service selected" data-code="thumbnail"><span class="tag">YOUTUBE</span><h3>YouTube Thumbnail</h3><small>Custom thumbnail design for videos.</small><div class="price">₹199</div></button>
+<button type="button" class="service" data-code="logo"><span class="tag">IDENTITY</span><h3>Logo Design</h3><small>Custom brand logo concept and design.</small><div class="price">₹499</div></button>
+<button type="button" class="service" data-code="poster"><span class="tag">SOCIAL</span><h3>Social Media Poster</h3><small>Creative poster for social platforms.</small><div class="price">₹299</div></button>
+<button type="button" class="service" data-code="banner"><span class="tag">CHANNEL</span><h3>YouTube Banner</h3><small>Channel cover artwork and layout.</small><div class="price">₹399</div></button>
+<button type="button" class="service" data-code="branding"><span class="tag">BUSINESS</span><h3>Business Branding</h3><small>Starter visual identity package.</small><div class="price">₹999</div></button>
+<button type="button" class="service" data-code="website"><span class="tag">WEB</span><h3>Website Development</h3><small>Starter website package. Scope confirmed before work.</small><div class="price">₹2,999</div></button>
+</div></section>
+<div class="layout">
+<section class="panel" id="place-order"><h2>Place your order</h2><p class="sub">Enter accurate details. The service price is calculated and verified by the server.</p>
+<form id="orderForm">
+<div class="two"><div><label for="name">Full name *</label><input id="name" required maxlength="80" autocomplete="name"></div><div><label for="phone">Phone number *</label><input id="phone" required inputmode="tel" maxlength="16" placeholder="+91..." autocomplete="tel"></div></div>
+<label for="email">Email (optional)</label><input id="email" type="email" maxlength="160" autocomplete="email">
+<label for="requirements">Project requirements</label><textarea id="requirements" maxlength="2000" placeholder="Describe text, colours, dimensions, reference details, etc."></textarea>
+<label>Payment method *</label><div class="pay">
+<label><input type="radio" name="payment" value="manual" checked> Manual payment</label>
+<label class="disabled" title="Online checkout will be enabled after secure gateway setup"><input type="radio" name="payment" value="online" disabled> Online payment (setup pending)</label>
+</div><div class="notice">Online checkout is not active yet. It will be enabled only after a verified payment-gateway account and server secrets are configured. Manual orders can be submitted now; payment is confirmed by the admin.</div>
+<div class="muted" id="selectedPrice" style="margin-top:15px">Selected: YouTube Thumbnail · ₹199</div>
+<button id="submitOrder" type="submit">Place order securely</button><div class="status" id="orderStatus" role="status"></div>
+</form>
+<div class="result" id="orderResult"><div class="tag">ORDER CREATED</div><div class="code" id="newOrderCode"></div><div style="margin-top:8px;font-size:13px">Private tracking token (save it now):</div><div class="token" id="newOrderToken"></div><p class="muted">Keep both values private. The tracking token is shown only once and is required to view your order.</p><button type="button" id="copyOrder">Copy Order ID + Token</button></div>
+</section>
+<section class="panel" id="track"><h2>Track an order</h2><p class="sub">Use the Order ID and private token shown after placing the order.</p>
+<form id="trackForm"><label for="trackCode">Order ID</label><input id="trackCode" placeholder="EDX-YYYYMMDD-XXXXXX" required>
+<label for="trackToken">Private tracking token</label><input id="trackToken" placeholder="Paste your private token" required>
+<button type="submit" id="trackButton">Track order</button><div class="status" id="trackStatus" role="status"></div></form>
+<div id="trackResult" style="display:none;margin-top:18px"><div class="tag">ORDER STATUS</div><h3 id="trackService"></h3><div class="code" id="trackOrderCode"></div><p id="trackMeta" class="muted"></p><div class="timeline" id="timeline"></div></div>
+</section></div>
+<footer class="footer">EDITNEX · Secure digital service ordering · <a href="./index.html">Return to homepage</a></footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL = "https://pvnkqkmbdoklcwwdiayz.supabase.co";
+ const SUPABASE_ANON_KEY = "sb_publishable_XBGh4G_O6vhpGoJg0I89Kw_H0x_8QoD";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+ const prices = {thumbnail:199,logo:499,poster:299,banner:399,branding:999,website:2999};
+ const names = {thumbnail:"YouTube Thumbnail",logo:"Logo Design",poster:"Social Media Poster",banner:"YouTube Banner",branding:"Business Branding",website:"Website Development"};
+ let selected = "thumbnail", lastOrder = null;
+ const $ = id => document.getElementById(id);
+ document.querySelectorAll(".service").forEach(card => card.addEventListener("click", () => {
+   document.querySelectorAll(".service").forEach(x=>x.classList.remove("selected"));
+   card.classList.add("selected"); selected=card.dataset.code;
+   $("selectedPrice").textContent = "Selected: "+names[selected]+" · ₹"+prices[selected].toLocaleString("en-IN");
+ }));
+ $("orderForm").addEventListener("submit", async e => {
+   e.preventDefault(); const btn=$("submitOrder"); btn.disabled=true; btn.textContent="Creating order...";
+   $("orderStatus").textContent=""; $("orderResult").classList.remove("show");
+   try {
+     const paymentMethod=document.querySelector('input[name="payment"]:checked').value;
+     const {data,error}=await client.functions.invoke("order-create",{body:{
+       name:$("name").value, phone:$("phone").value, email:$("email").value,
+       serviceCode:selected, requirements:$("requirements").value, paymentMethod
+     }});
+     if(error) throw error;
+     if(data.error) throw new Error(data.error);
+     lastOrder={code:data.order.order_code,token:data.trackingToken};
+     $("newOrderCode").textContent=lastOrder.code; $("newOrderToken").textContent=lastOrder.token;
+     $("orderResult").classList.add("show"); $("orderStatus").textContent="Order placed. Save your Order ID and private tracking token.";
+     $("trackCode").value=lastOrder.code; $("trackToken").value=lastOrder.token;
+   } catch(err) { $("orderStatus").textContent=err.message||"Could not create order. Please try again."; }
+   finally {btn.disabled=false;btn.textContent="Place order securely";}
+ });
+ $("copyOrder").addEventListener("click",async()=>{
+   if(!lastOrder)return;
+   try{await navigator.clipboard.writeText("Order ID: "+lastOrder.code+"\nTracking token: "+lastOrder.token);$("copyOrder").textContent="Copied";}
+   catch{$("copyOrder").textContent="Copy unavailable — select the details above";}
+ });
+ $("trackForm").addEventListener("submit",async e=>{
+   e.preventDefault();const btn=$("trackButton");btn.disabled=true;btn.textContent="Checking...";
+   $("trackStatus").textContent="";$("trackResult").style.display="none";
+   try{
+     const {data,error}=await client.functions.invoke("order-track",{body:{orderCode:$("trackCode").value,trackingToken:$("trackToken").value}});
+     if(error)throw error;if(data.error)throw new Error(data.error);
+     const o=data.order;$("trackService").textContent=o.service_name;$("trackOrderCode").textContent=o.order_code;
+     $("trackMeta").textContent="Amount ₹"+(o.amount_paise/100).toLocaleString("en-IN")+" · Payment: "+o.payment_status.replaceAll("_"," ")+" · Status: "+o.status.replaceAll("_"," ");
+     $("timeline").innerHTML="";
+     (data.updates||[]).forEach(item=>{const div=document.createElement("div");div.className="event";const strong=document.createElement("strong");strong.textContent=item.status.replaceAll("_"," ");const p=document.createElement("div");p.textContent=item.note||"";const small=document.createElement("small");small.className="muted";small.textContent=new Date(item.created_at).toLocaleString();div.append(strong,p,small);$("timeline").append(div);});
+     $("trackResult").style.display="block";
+   }catch(err){$("trackStatus").textContent=err.message||"Could not find this order."}
+   finally{btn.disabled=false;btn.textContent="Track order";}
+ });
+})();
+</script></body></html>
