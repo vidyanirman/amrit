@@ -99,7 +99,7 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
    throw new Error(result.error||'Photo upload failed. Please try again or use a public image URL.');
   }
   const pageUrl=result.files[0].url;
-  return pageUrl.replace(/\\/$/,'')+'/preview';
+  return new URL('preview', pageUrl.endsWith('/') ? pageUrl : pageUrl + '/').toString();
  }
  function makeQR(url){
   if(!window.QRCode)throw new Error('QR generator did not load. Check your internet connection and refresh the page.');
