@@ -45,13 +45,13 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
 <div class="file-row" id="fileRow"><img class="file-thumb" id="fileThumb" alt="Selected photo preview"><div class="file-info"><b id="fileName">photo.jpg</b><small id="fileSize">0 MB</small></div><button class="remove" id="removeFile" type="button" aria-label="Remove photo"><i class="fa-solid fa-xmark"></i></button></div>
 <div class="divider-label">OR USE AN IMAGE LINK</div>
 <label class="field-label" for="imageUrl">Public image URL</label><input class="field" id="imageUrl" type="url" placeholder="https://example.com/your-photo.jpg"><p class="hint">Use a direct, publicly accessible image link. No upload needed.</p>
-<div class="key-wrap"><div class="key-top"><label><i class="fa-solid fa-bolt"></i> Automatic photo hosting</label><span style="font-size:10px;color:#86efac">No API key needed</span></div><p class="hint">PHOTOQR optimizes your photo and uploads it to PixelVault temporary hosting. Links expire automatically after 24 hours. No API key or account is required.</p></div>
+<div class="key-wrap"><div class="key-top"><label><i class="fa-solid fa-bolt"></i> Automatic photo hosting</label><span style="font-size:10px;color:#86efac">No API key needed</span></div><p class="hint">PHOTOQR optimizes your photo and uploads it to PixelVault temporary hosting. Links stay available for up to 30 days. No API key or account is required.</p></div>
 <button class="primary" id="generateBtn" type="button"><i class="fa-solid fa-qrcode"></i> Generate my QR code</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </div></div>
-<aside class="panel preview-panel"><div class="panel-head"><span class="step">02</span><div><h2>Your QR code</h2><p>Ready to preview and download</p></div></div><div class="preview-body"><div class="preview-stage"><div class="empty-state" id="emptyState"><i class="fa-solid fa-qrcode"></i><p>Your generated QR code will appear here after you add a photo.</p></div><div class="qr-frame" id="qrFrame"><div id="qrcode"></div></div></div><p class="qr-caption" id="qrCaption">Waiting for your image</p><div class="actions" id="actions"><button class="action" id="downloadBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button><button class="action" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy photo link</button></div><div class="link-box" id="linkBox"><label class="field-label" for="resultUrl">Shareable photo link</label><input class="field" id="resultUrl" readonly></div><div class="note"><i class="fa-solid fa-shield-halved"></i> <strong>Privacy & expiry:</strong> Uploaded photos are temporarily hosted by PixelVault and the public link expires after 24 hours. Anyone with the QR/link can view it while active. Only upload images you are comfortable sharing publicly; do not upload private or sensitive photos.</div></div></aside>
+<aside class="panel preview-panel"><div class="panel-head"><span class="step">02</span><div><h2>Your QR code</h2><p>Ready to preview and download</p></div></div><div class="preview-body"><div class="preview-stage"><div class="empty-state" id="emptyState"><i class="fa-solid fa-qrcode"></i><p>Your generated QR code will appear here after you add a photo.</p></div><div class="qr-frame" id="qrFrame"><div id="qrcode"></div></div></div><p class="qr-caption" id="qrCaption">Waiting for your image</p><div class="actions" id="actions"><button class="action" id="downloadBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button><button class="action" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy photo link</button></div><div class="link-box" id="linkBox"><label class="field-label" for="resultUrl">Shareable photo link</label><input class="field" id="resultUrl" readonly></div><div class="note"><i class="fa-solid fa-shield-halved"></i> <strong>Privacy & expiry:</strong> Uploaded photos are temporarily hosted by PixelVault and the public link expires after 30 days. Anyone with the QR/link can view it while active. Only upload images you are comfortable sharing publicly; do not upload private or sensitive photos.</div></div></aside>
 </section>
-<section class="steps"><article class="mini-step"><i class="fa-solid fa-cloud-arrow-up"></i><div><b>1. Upload</b><p>Pick an image or paste its public URL.</p></div></article><article class="mini-step"><i class="fa-solid fa-link"></i><div><b>2. Create a link</b><p>Your photo gets a temporary public address (24 hours).</p></div></article><article class="mini-step"><i class="fa-solid fa-qrcode"></i><div><b>3. Share your QR</b><p>Download the code and let anyone scan it.</p></div></article></section>
+<section class="steps"><article class="mini-step"><i class="fa-solid fa-cloud-arrow-up"></i><div><b>1. Upload</b><p>Pick an image or paste its public URL.</p></div></article><article class="mini-step"><i class="fa-solid fa-link"></i><div><b>2. Create a link</b><p>Your photo gets a temporary public address (up to 30 days).</p></div></article><article class="mini-step"><i class="fa-solid fa-qrcode"></i><div><b>3. Share your QR</b><p>Download the code and let anyone scan it.</p></div></article></section>
 </main>
 <footer><div class="shell">Made for easy sharing · <strong>PHOTOQR</strong> by VidyaNirman / AS Digital Graphics</div></footer>
 <script>
@@ -96,13 +96,13 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
   const optimized=await optimizeImage(file);
   const data=new FormData();data.append('file',optimized,optimized.name);
   let response;
-  try{response=await fetch('https://api.pixelvault.dev/v1/playground/upload',{method:'POST',body:data});}
-  catch{throw new Error('Upload connection failed. Please check your internet connection or try again in a moment.');}
+  try{response=await fetch('https://api.pixelvault.dev/v1/images',{method:'POST',body:data});}
+  catch{throw new Error('The image host could not be reached from this browser. Check your connection, disable any content blocker for this page, or use a public image URL instead.');}
   let result;try{result=await response.json();}catch{throw new Error('The image host returned an unreadable response. Please try again.');}
   if(!response.ok||!result.data?.url){
-   if(response.status===429)throw new Error('Free upload limit reached. Please wait and try again later.');
-   if(response.status===413)throw new Error('The optimized photo is over the 2 MB upload limit. Please choose a smaller image.');
-   if(response.status===503)throw new Error('Temporary image hosting is unavailable right now. Please try again shortly.');
+   if(response.status===429)throw new Error('Upload limit reached for this network. Please try again later.');
+   if(response.status===413)throw new Error('The optimized photo is over the 5 MB upload limit. Please choose a smaller image.');
+   if(response.status===503)throw new Error('Image hosting is temporarily unavailable. Please try again shortly.');
    throw new Error(result.error?.message||result.message||'Photo upload failed. Please try again or use a public image URL.');
   }
   return result.data.url;
@@ -122,7 +122,7 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
   try{
    photoLink=selectedFile?await uploadImage(selectedFile):direct;
    generate.innerHTML='<i class="fa-solid fa-qrcode"></i> Creating QR code…';
-   makeQR(photoLink);showStatus(selectedFile?'Photo uploaded successfully. Your QR is ready. The public photo link expires in 24 hours.':'QR code generated from your public image link.','success');
+   makeQR(photoLink);showStatus(selectedFile?'Photo uploaded successfully. Your QR is ready. The public photo link stays available for up to 30 days.':'QR code generated from your public image link.','success');
   }catch(err){showStatus(err.message||'Something went wrong. Please try again.','error');}
   finally{generate.disabled=false;generate.innerHTML='<i class="fa-solid fa-qrcode"></i> Generate my QR code';}
  });
