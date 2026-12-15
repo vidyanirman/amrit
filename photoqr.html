@@ -45,11 +45,11 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
 <div class="file-row" id="fileRow"><img class="file-thumb" id="fileThumb" alt="Selected photo preview"><div class="file-info"><b id="fileName">photo.jpg</b><small id="fileSize">0 MB</small></div><button class="remove" id="removeFile" type="button" aria-label="Remove photo"><i class="fa-solid fa-xmark"></i></button></div>
 <div class="divider-label">OR USE AN IMAGE LINK</div>
 <label class="field-label" for="imageUrl">Public image URL</label><input class="field" id="imageUrl" type="url" placeholder="https://example.com/your-photo.jpg"><p class="hint">Use a direct, publicly accessible image link. No upload needed.</p>
-<div class="key-wrap"><div class="key-top"><label><i class="fa-solid fa-bolt"></i> Automatic photo hosting</label><span style="font-size:10px;color:#86efac">No API key needed</span></div><p class="hint">PHOTOQR securely prepares your photo and uploads it to a temporary public file host. Links expire automatically after 24 hours. No API key or account is required.</p></div>
+<div class="key-wrap"><div class="key-top"><label><i class="fa-solid fa-bolt"></i> Automatic photo hosting</label><span style="font-size:10px;color:#86efac">No API key needed</span></div><p class="hint">PHOTOQR optimizes your photo and uploads it to PixelVault temporary hosting. Links expire automatically after 24 hours. No API key or account is required.</p></div>
 <button class="primary" id="generateBtn" type="button"><i class="fa-solid fa-qrcode"></i> Generate my QR code</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </div></div>
-<aside class="panel preview-panel"><div class="panel-head"><span class="step">02</span><div><h2>Your QR code</h2><p>Ready to preview and download</p></div></div><div class="preview-body"><div class="preview-stage"><div class="empty-state" id="emptyState"><i class="fa-solid fa-qrcode"></i><p>Your generated QR code will appear here after you add a photo.</p></div><div class="qr-frame" id="qrFrame"><div id="qrcode"></div></div></div><p class="qr-caption" id="qrCaption">Waiting for your image</p><div class="actions" id="actions"><button class="action" id="downloadBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button><button class="action" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy photo link</button></div><div class="link-box" id="linkBox"><label class="field-label" for="resultUrl">Shareable photo link</label><input class="field" id="resultUrl" readonly></div><div class="note"><i class="fa-solid fa-shield-halved"></i> <strong>Privacy & expiry:</strong> Uploaded photos are temporarily hosted by TempFile.org and the public link expires after 24 hours. Anyone with the QR/link can view it while active. Only upload images you are comfortable sharing publicly; do not upload private or sensitive photos.</div></div></aside>
+<aside class="panel preview-panel"><div class="panel-head"><span class="step">02</span><div><h2>Your QR code</h2><p>Ready to preview and download</p></div></div><div class="preview-body"><div class="preview-stage"><div class="empty-state" id="emptyState"><i class="fa-solid fa-qrcode"></i><p>Your generated QR code will appear here after you add a photo.</p></div><div class="qr-frame" id="qrFrame"><div id="qrcode"></div></div></div><p class="qr-caption" id="qrCaption">Waiting for your image</p><div class="actions" id="actions"><button class="action" id="downloadBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button><button class="action" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy photo link</button></div><div class="link-box" id="linkBox"><label class="field-label" for="resultUrl">Shareable photo link</label><input class="field" id="resultUrl" readonly></div><div class="note"><i class="fa-solid fa-shield-halved"></i> <strong>Privacy & expiry:</strong> Uploaded photos are temporarily hosted by PixelVault and the public link expires after 24 hours. Anyone with the QR/link can view it while active. Only upload images you are comfortable sharing publicly; do not upload private or sensitive photos.</div></div></aside>
 </section>
 <section class="steps"><article class="mini-step"><i class="fa-solid fa-cloud-arrow-up"></i><div><b>1. Upload</b><p>Pick an image or paste its public URL.</p></div></article><article class="mini-step"><i class="fa-solid fa-link"></i><div><b>2. Create a link</b><p>Your photo gets a temporary public address (24 hours).</p></div></article><article class="mini-step"><i class="fa-solid fa-qrcode"></i><div><b>3. Share your QR</b><p>Download the code and let anyone scan it.</p></div></article></section>
 </main>
@@ -78,28 +78,34 @@ footer{border-top:1px solid rgba(167,139,250,.13);padding:22px 0;color:#77718e;f
  async function optimizeImage(file){
   if(!('createImageBitmap' in window)) throw new Error('This browser cannot optimize the photo. Please use a modern browser or choose a smaller image.');
   const bitmap=await createImageBitmap(file);
-  const scale=Math.min(1,2000/Math.max(bitmap.width,bitmap.height));
-  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
-  let quality=.86, blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
-  while(blob&&blob.size>1.9*1024*1024&&quality>.48){quality-=.08;blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));}
-  if(!blob||blob.size>8*1024*1024)throw new Error('This photo is still too large after optimization. Please choose a smaller image.');
+  let scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  const render=async quality=>{
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   return await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+  };
+  let quality=.84,blob=await render(quality);
+  while(blob&&blob.size>1.85*1024*1024&&quality>.32){quality=Math.max(.32,quality-.08);blob=await render(quality);}
+  while(blob&&blob.size>1.85*1024*1024&&scale>.35){scale*=.8;quality=.55;blob=await render(quality);}
+  bitmap.close?.();
+  if(!blob||blob.size>1.9*1024*1024)throw new Error('This image could not be reduced below the 2 MB upload limit. Please choose a smaller photo.');
   return new File([blob],(file.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'});
  }
  async function uploadImage(file){
   const optimized=await optimizeImage(file);
-  const data=new FormData();data.append('files',optimized,optimized.name);data.append('expiryHours','24');
+  const data=new FormData();data.append('file',optimized,optimized.name);
   let response;
-  try{response=await fetch('https://tempfile.org/api/upload/local',{method:'POST',body:data});}
-  catch{throw new Error('Could not connect to the temporary photo host. Check your internet connection and try again.');}
-  let result;try{result=await response.json();}catch{throw new Error('The photo host returned an invalid response. Please try again.');}
-  if(!response.ok||!result.success||!result.files?.[0]?.url){
-   if(response.status===429)throw new Error('Upload limit reached for now. Please wait and try again later.');
-   if(response.status===413)throw new Error('The photo is too large for the temporary host. Choose a smaller image.');
-   throw new Error(result.error||'Photo upload failed. Please try again or use a public image URL.');
+  try{response=await fetch('https://api.pixelvault.dev/v1/playground/upload',{method:'POST',body:data});}
+  catch{throw new Error('Upload connection failed. Please check your internet connection or try again in a moment.');}
+  let result;try{result=await response.json();}catch{throw new Error('The image host returned an unreadable response. Please try again.');}
+  if(!response.ok||!result.data?.url){
+   if(response.status===429)throw new Error('Free upload limit reached. Please wait and try again later.');
+   if(response.status===413)throw new Error('The optimized photo is over the 2 MB upload limit. Please choose a smaller image.');
+   if(response.status===503)throw new Error('Temporary image hosting is unavailable right now. Please try again shortly.');
+   throw new Error(result.error?.message||result.message||'Photo upload failed. Please try again or use a public image URL.');
   }
-  const pageUrl=result.files[0].url;
-  return new URL('preview', pageUrl.endsWith('/') ? pageUrl : pageUrl + '/').toString();
+  return result.data.url;
  }
  function makeQR(url){
   if(!window.QRCode)throw new Error('QR generator did not load. Check your internet connection and refresh the page.');
