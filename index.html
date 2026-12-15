@@ -3837,3 +3837,89 @@
     transform:none!important;
   }
 </style>
+
+
+<style id="editnex-desktop-portal-premium-curve-glow">
+  /* Desktop/laptop only: refined emerald + teal portal finish with a curved travelling light. */
+  @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    #portal-shortcuts .portal-shortcut {
+      --portal-accent:#6ee7b7!important;
+      --portal-tint:rgba(16,185,129,.20)!important;
+      border:1px solid rgba(110,231,183,.42)!important;
+      border-radius:20px!important;
+      background:
+        radial-gradient(ellipse at 12% 0%,rgba(52,211,153,.19),transparent 52%),
+        linear-gradient(128deg,rgba(5,70,53,.82),rgba(5,24,20,.98) 58%,rgba(7,17,15,.99))!important;
+      box-shadow:0 12px 30px rgba(0,0,0,.30),0 0 12px rgba(16,185,129,.10),inset 0 1px 0 rgba(236,253,245,.10)!important;
+      animation:none!important;
+      transition:transform .32s cubic-bezier(.2,.75,.2,1),border-color .32s ease,box-shadow .32s ease,background .32s ease!important;
+    }
+    #portal-shortcuts .portal-shortcut>i:first-child {
+      color:#a7f3d0!important;
+      border:1px solid rgba(110,231,183,.42)!important;
+      background:linear-gradient(145deg,rgba(16,185,129,.25),rgba(13,78,62,.26))!important;
+      box-shadow:0 0 16px rgba(16,185,129,.13),inset 0 0 12px rgba(167,243,208,.06)!important;
+    }
+    #portal-shortcuts .portal-shortcut b {color:#ecfdf5!important;text-shadow:0 0 16px rgba(110,231,183,.12)}
+    #portal-shortcuts .portal-shortcut small {color:#b8d9ce!important}
+    #portal-shortcuts .portal-shortcut:before {
+      inset:-1px!important;
+      border-radius:inherit!important;
+      opacity:.42!important;
+      background:
+        radial-gradient(ellipse at 14% 0%,rgba(52,211,153,.22),transparent 48%),
+        radial-gradient(ellipse at 100% 100%,rgba(45,212,191,.13),transparent 48%)!important;
+      transition:opacity .35s ease!important;
+    }
+    #portal-shortcuts .portal-shortcut:after {
+      content:""!important;
+      position:absolute!important;
+      z-index:3!important;
+      top:-92%!important;
+      left:-58%!important;
+      width:48%!important;
+      height:285%!important;
+      border-radius:50%!important;
+      pointer-events:none!important;
+      opacity:0!important;
+      transform:rotate(24deg)!important;
+      filter:blur(5px)!important;
+      background:linear-gradient(90deg,transparent 5%,rgba(167,243,208,.04) 28%,rgba(167,243,208,.66) 48%,rgba(45,212,191,.34) 57%,transparent 82%)!important;
+      box-shadow:0 0 22px rgba(52,211,153,.22)!important;
+    }
+    #portal-shortcuts .portal-shortcut:hover,
+    #portal-shortcuts .portal-shortcut:focus-visible {
+      transform:translateY(-5px)!important;
+      border-color:rgba(167,243,208,.9)!important;
+      box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 18px rgba(16,185,129,.27),0 0 38px rgba(45,212,191,.13),inset 0 1px 0 rgba(236,253,245,.18)!important;
+    }
+    #portal-shortcuts .portal-shortcut:hover:before,
+    #portal-shortcuts .portal-shortcut:focus-visible:before {opacity:1!important}
+    #portal-shortcuts .portal-shortcut:hover:after,
+    #portal-shortcuts .portal-shortcut:focus-visible:after {
+      opacity:1!important;
+      animation:editnex-portal-curved-light 1.15s cubic-bezier(.2,.7,.2,1) 1!important;
+    }
+    #portal-shortcuts .portal-shortcut:hover>i:first-child,
+    #portal-shortcuts .portal-shortcut:focus-visible>i:first-child {
+      transform:translateY(-1px) scale(1.07)!important;
+      color:#ecfdf5!important;
+      background:linear-gradient(145deg,rgba(16,185,129,.42),rgba(13,78,62,.38))!important;
+      box-shadow:0 0 22px rgba(52,211,153,.32)!important;
+    }
+    #portal-shortcuts .portal-shortcut:nth-child(3n+2):hover:after {animation-delay:.08s!important}
+    #portal-shortcuts .portal-shortcut:nth-child(3n):hover:after {animation-delay:.16s!important}
+    @keyframes editnex-portal-curved-light {
+      0% {left:-62%;top:-105%;opacity:0;transform:rotate(24deg) scale(.92)}
+      18% {opacity:.95}
+      72% {opacity:.8}
+      100% {left:126%;top:-78%;opacity:0;transform:rotate(24deg) scale(1.08)}
+    }
+  }
+  @media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+    #portal-shortcuts .portal-shortcut,
+    #portal-shortcuts .portal-shortcut:before,
+    #portal-shortcuts .portal-shortcut:after,
+    #portal-shortcuts .portal-shortcut>i:first-child {animation:none!important;transition:none!important}
+  }
+</style>
