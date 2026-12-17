@@ -3999,3 +3999,54 @@
     #portal-shortcuts .portal-shortcut:after{animation:none!important}
   }
 </style>
+
+
+<style id="editnex-compact-portals-match-individual-large-colours">
+  /* Each compact shortcut inherits the same colour identity as its matching large portal. */
+  #portal-shortcuts .portal-shortcut{
+    border-color:color-mix(in srgb,var(--portal-accent) 62%,transparent)!important;
+    background:
+      radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--portal-accent) 24%,transparent),transparent 55%),
+      linear-gradient(130deg,var(--portal-tint),rgba(8,12,20,.98) 68%)!important;
+    box-shadow:0 9px 25px rgba(0,0,0,.3),0 0 13px color-mix(in srgb,var(--portal-accent) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  }
+  #portal-shortcuts .portal-shortcut>i:first-child{
+    color:var(--portal-accent)!important;
+    background:color-mix(in srgb,var(--portal-accent) 19%,#101722)!important;
+    border-color:color-mix(in srgb,var(--portal-accent) 68%,transparent)!important;
+    box-shadow:0 0 14px color-mix(in srgb,var(--portal-accent) 17%,transparent)!important;
+  }
+  #portal-shortcuts .portal-shortcut .shortcut-arrow{color:var(--portal-accent)!important}
+  #portal-shortcuts .portal-shortcut b{color:#f8fafc!important;text-shadow:0 0 12px color-mix(in srgb,var(--portal-accent) 16%,transparent)!important}
+  #portal-shortcuts .portal-shortcut small{color:#cbd5e1!important}
+  #portal-shortcuts .portal-shortcut:before{
+    background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--portal-accent) 22%,transparent),transparent 54%)!important;
+  }
+  #portal-shortcuts .portal-shortcut:hover,
+  #portal-shortcuts .portal-shortcut:focus-visible{
+    border-color:var(--portal-accent)!important;
+    background:
+      radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--portal-accent) 32%,transparent),transparent 55%),
+      linear-gradient(130deg,color-mix(in srgb,var(--portal-tint) 90%,#172033),rgba(10,15,25,.99) 68%)!important;
+    box-shadow:0 14px 32px rgba(0,0,0,.38),0 0 20px color-mix(in srgb,var(--portal-accent) 24%,transparent)!important;
+  }
+  #portal-shortcuts .portal-shortcut:active{border-color:var(--portal-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--portal-accent) 24%,transparent),0 0 20px color-mix(in srgb,var(--portal-accent) 22%,transparent)!important}
+  #portal-shortcuts .portal-shortcut[href="about-us.html"]{--portal-accent:#38bdf8!important;--portal-tint:rgba(14,116,144,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="portfolio-gallery.html"]{--portal-accent:#c084fc!important;--portal-tint:rgba(107,33,168,.34)!important}
+  #portal-shortcuts .portal-shortcut.work-with-team-shortcut{--portal-accent:#4ade80!important;--portal-tint:rgba(6,95,70,.38)!important}
+  #portal-shortcuts .portal-shortcut[href="instagram-services.html"]{--portal-accent:#ff8ac2!important;--portal-tint:rgba(219,39,119,.42)!important}
+  #portal-shortcuts .portal-shortcut[href="contact-support.html"]{--portal-accent:#f97316!important;--portal-tint:rgba(154,52,18,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="video-editing.html"]{--portal-accent:#2dd4bf!important;--portal-tint:rgba(15,118,110,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="founders-gallery.html"]{--portal-accent:#f472b6!important;--portal-tint:rgba(157,23,77,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="design-services.html"]{--portal-accent:#fbbf24!important;--portal-tint:rgba(146,64,14,.36)!important}
+  #portal-shortcuts .portal-shortcut[href="vidya-nirman.html"]{--portal-accent:#34d399!important;--portal-tint:rgba(6,95,70,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="creative-brief.html"]{--portal-accent:#a78bfa!important;--portal-tint:rgba(91,33,182,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="editnex-ai-workspace.html"]{--portal-accent:#60a5fa!important;--portal-tint:rgba(30,64,175,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="remove-your-bg.html"]{--portal-accent:#a3e635!important;--portal-tint:rgba(63,98,18,.34)!important}
+  #portal-shortcuts .portal-shortcut.photoqr-shortcut{--portal-accent:#c4b5fd!important;--portal-tint:rgba(109,40,217,.34)!important}
+  #portal-shortcuts .portal-shortcut[href="brand-palette-lab.html"]{--portal-accent:#e879f9!important;--portal-tint:rgba(134,25,143,.34)!important}
+  @media(prefers-reduced-motion:reduce){
+    #portal-shortcuts .portal-shortcut,#portal-shortcuts .portal-shortcut:before,
+    #portal-shortcuts .portal-shortcut>i:first-child{transition:none!important}
+  }
+</style>
