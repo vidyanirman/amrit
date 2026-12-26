@@ -2928,6 +2928,11 @@
    <label for="editnex-auth-password">Password</label><input id="editnex-auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Enter password" required>
    <button id="editnex-auth-submit" type="submit">Sign In</button>
   </form>
+  <div class="flex items-center gap-3 my-4 text-xs text-slate-500"><span class="h-px flex-1 bg-green-900"></span><span>OR</span><span class="h-px flex-1 bg-green-900"></span></div>
+  <button id="editnex-auth-google" type="button" class="w-full min-h-12 rounded-xl border border-green-700/70 bg-white text-slate-900 font-bold flex items-center justify-center gap-3 hover:bg-green-50 transition">
+   <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.05 13.22l7.98 6.19C11.96 13.72 17.48 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.77 7.18l7.73 6C44.4 37.95 46.98 31.85 46.98 24.55z"/><path fill="#FBBC05" d="M10.03 28.59A14.4 14.4 0 0 1 9.25 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.58 10.78l7.45-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.17 2.3-6.52 0-12.04-4.22-14.02-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+   Continue with Google
+  </button>
   <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
    <button id="editnex-auth-switch" class="editnex-auth-link" type="button">Create an account</button>
    <button id="editnex-auth-forgot" class="editnex-auth-link" type="button">Forgot password?</button>
@@ -2970,11 +2975,18 @@
   password.autocomplete=signup?'new-password':'current-password';
  };
  const refreshUser=async()=>{
-  const {data}=await client.auth.getUser();
-  currentUser=data?.user||null;
+  try{
+   const {data,error}=await client.auth.getUser();
+   if(error)throw error;
+   currentUser=data?.user||null;
+  }catch(error){
+   currentUser=null;
+   console.warn('EDITNEX auth session check failed:',error);
+  }
   if(headerLabel)headerLabel.textContent=currentUser?'Account':'Sign In';
   if(openBtn){openBtn.title=currentUser?currentUser.email:'Sign In';}
   if(openMobile)openMobile.textContent=currentUser?'Account / Sign Out':'Sign In / Create Account';
+  return currentUser;
  };
  openBtn?.addEventListener('click',async()=>{await refreshUser();if(currentUser){if(confirm('Sign out of Editnex?')){const {error}=await client.auth.signOut();showStatus(error?error.message:'Signed out successfully.');await refreshUser();}}else{setMode('signin');open();}});
  openMobile?.addEventListener('click',async()=>{await refreshUser();if(currentUser){if(confirm('Sign out of Editnex?')){const {error}=await client.auth.signOut();await refreshUser();if(error)alert(error.message);else alert('Signed out successfully.');}}else{setMode('signin');open();}});
@@ -2989,17 +3001,32 @@
  });
  form.addEventListener('submit',async e=>{
   e.preventDefault();submit.disabled=true;submit.textContent='Please wait...';showStatus('');
-  const credentials={email:email.value.trim(),password:password.value};
-  let result;
-  if(mode==='signup')result=await client.auth.signUp(credentials);
-  else result=await client.auth.signInWithPassword(credentials);
-  const {data,error}=result;
-  if(error)showStatus(error.message,true);
-  else if(mode==='signup'){
-   showStatus(data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.');
-   if(data.session){await refreshUser();setTimeout(close,1200);}
-  }else{showStatus('Signed in successfully.');await refreshUser();setTimeout(close,800);}
-  submit.disabled=false;submit.textContent=mode==='signup'?'Create Account':'Sign In';
+  try{
+   const credentials={email:email.value.trim(),password:password.value};
+   const {data,error}=mode==='signup'?await client.auth.signUp(credentials):await client.auth.signInWithPassword(credentials);
+   if(error)throw error;
+   if(mode==='signup'){
+    showStatus(data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.');
+    if(data.session){await refreshUser();setTimeout(close,1200);}
+   }else{showStatus('Signed in successfully.');await refreshUser();setTimeout(close,800);}
+  }catch(error){
+   console.error('EDITNEX email authentication failed:',error);
+   showStatus(error instanceof TypeError?'Could not reach the authentication server. Check your connection and try again.':(error.message||'Sign in failed. Please try again.'),true);
+  }finally{
+   submit.disabled=false;submit.textContent=mode==='signup'?'Create Account':'Sign In';
+  }
+ });
+ const googleBtn=document.getElementById('editnex-auth-google');
+ googleBtn?.addEventListener('click',async()=>{
+  googleBtn.disabled=true;googleBtn.textContent='Connecting to Google...';showStatus('');
+  try{
+   const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+  }catch(error){
+   console.error('EDITNEX Google authentication failed:',error);
+   showStatus(error instanceof TypeError?'Could not reach the authentication server. Check your connection and try again.':(error.message||'Google sign-in could not start.'),true);
+   googleBtn.disabled=false;googleBtn.textContent='Continue with Google';
+  }
  });
  client.auth.onAuthStateChange(()=>{refreshUser();});
  refreshUser();
