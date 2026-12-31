@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vidyanirman.github.io/amrit/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vidyanirman.github.io/amrit/amrit-singh.jpg</image:loc>
+      <image:title>Amrit Singh Official — Amrit Pratap Singh, Founder of AS Digital Technologies</image:title>
+      <image:caption>Official founder portrait of Amrit Pratap Singh, also known as Amrit Singh, Founder of AS Digital Technologies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidyanirman.github.io/amrit/yatharth.jpg</image:loc>
+      <image:title>Yatharth Prakash Yadav — Co-Founder of AS Digital Technologies</image:title>
+      <image:caption>Official co-founder portrait of Yatharth Prakash Yadav.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://vidyanirman.github.io/amrit/founders-gallery.html</loc>
