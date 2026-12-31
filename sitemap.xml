@@ -2,13 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://editnex.site/</loc>
+    <loc>https://vidyanirman.github.io/amrit/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://editnex.site/amrit-singh.jpg</image:loc>
-      <image:title>Amrit Singh - Founder of AS Digital Technologies</image:title>
-      <image:caption>Official portrait of Amrit Singh</image:caption>
+      <image:loc>https://vidyanirman.github.io/amrit/amrit-singh.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vidyanirman.github.io/amrit/founders-gallery.html</loc>
+    <image:image>
+      <image:loc>https://vidyanirman.github.io/amrit/amrit-singh.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
