@@ -1152,6 +1152,81 @@
 .remove-bg-portal .portal-card-watermark{color:rgba(240,171,252,.18)!important}
 .remove-bg-portal:hover{border-color:#e879f9!important;box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 30px rgba(232,121,249,.18)!important}
 </style>
+
+<style id="amrit-horizon-inspired-hero">
+  .amrit-horizon-hero{
+    isolation:isolate;min-height:calc(100svh - 80px);display:flex;align-items:center;
+    padding:76px 0 94px;color:#f8fafc!important;
+    background-image:linear-gradient(90deg,rgba(3,12,8,.98) 0%,rgba(3,15,10,.94) 32%,rgba(3,15,10,.72) 58%,rgba(3,15,10,.30) 100%),linear-gradient(0deg,rgba(3,10,7,.88),transparent 42%),url('https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=2200&q=90')!important;
+    background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  }
+  .amrit-horizon-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 14% 15%,rgba(22,101,52,.28),transparent 38%),linear-gradient(115deg,rgba(2,10,6,.30),transparent 65%)}
+  .amrit-hero-inner{width:min(1320px,calc(100% - 56px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.65fr);gap:46px;align-items:center}
+  .amrit-hero-copy{max-width:760px;position:relative;z-index:2}
+  .amrit-hero-eyebrow{display:inline-flex;align-items:center;gap:12px;color:#f4dfaa;font-size:11px;font-weight:800;letter-spacing:.19em;margin-bottom:24px}
+  .amrit-hero-eyebrow i{height:1px;width:34px;background:#d5ad60;display:inline-block}
+  .amrit-hero-live{width:8px;height:8px;border-radius:50%;background:#86efac;box-shadow:0 0 0 5px rgba(134,239,172,.12),0 0 15px #4ade80}
+  .amrit-hero-copy h1{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(48px,6.2vw,88px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:500!important;color:#fff!important;max-width:850px;margin:0 0 24px!important}
+  .amrit-hero-copy h1 span{color:#e4c17b;background:linear-gradient(100deg,#f5e5bd,#c99b4c 70%,#f2dca7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .amrit-hero-description{font-size:clamp(15px,1.35vw,18px)!important;line-height:1.85!important;color:#d2ddd5!important;max-width:660px;margin:0 0 30px!important}
+  .amrit-hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .amrit-hero-actions a{min-height:56px;padding:0 23px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:14px;font-weight:750;text-decoration:none!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .amrit-hero-actions a:hover{transform:translateY(-3px)}
+  .amrit-hero-primary{background:linear-gradient(120deg,#c69a4d,#e7c77f)!important;color:#172015!important;box-shadow:0 12px 30px rgba(190,145,65,.22)}
+  .amrit-hero-primary:hover{box-shadow:0 16px 34px rgba(190,145,65,.34)}
+  .amrit-hero-secondary{border:1px solid rgba(231,220,190,.55);background:rgba(5,18,11,.38);color:#fff!important;backdrop-filter:blur(12px)}
+  .amrit-hero-secondary:hover{border-color:#e7c77f;background:rgba(5,18,11,.68)}
+  .amrit-hero-contact{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;padding-top:20px;border-top:1px solid rgba(226,232,240,.18)}
+  .amrit-hero-contact a{display:inline-flex;align-items:center;gap:9px;color:#d6e0d8!important;font-size:12px;text-decoration:none!important}
+  .amrit-hero-contact i{color:#e3bf78}
+  .amrit-hero-side{display:flex;justify-content:flex-end;align-items:center;position:relative;z-index:1}
+  .amrit-hero-side-card{width:min(100%,360px);min-height:340px;padding:30px;border:1px solid rgba(231,199,127,.40);border-radius:20px;background:linear-gradient(145deg,rgba(8,24,15,.76),rgba(4,12,9,.58));backdrop-filter:blur(14px);box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden}
+  .amrit-hero-side-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(231,199,127,.22);border-radius:50%;right:-105px;bottom:-100px;box-shadow:0 0 0 24px rgba(231,199,127,.035),0 0 0 48px rgba(231,199,127,.025)}
+  .amrit-side-kicker{display:flex;align-items:center;gap:9px;color:#e9cd92;font-size:9px;font-weight:800;letter-spacing:.14em}
+  .amrit-side-kicker i{font-size:14px}
+  .amrit-hero-side-card strong{display:block;margin:32px 0 20px;font:500 clamp(38px,4vw,55px)/1.06 Georgia,serif;color:#fff;letter-spacing:-.04em}
+  .amrit-hero-side-card strong em{font-style:normal;color:#e2bd73}
+  .amrit-side-caption{display:block;max-width:225px;color:#c4d0c7;font-size:12px;line-height:1.8}
+  .amrit-side-mark{position:absolute;right:24px;bottom:22px;font:700 27px Georgia,serif;color:rgba(255,255,255,.22);letter-spacing:-.08em}
+  .amrit-side-mark span{color:#d8b36d}
+  .amrit-hero-featurebar{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:0;margin-top:18px;padding:17px 12px;border:1px solid rgba(224,203,157,.34);border-radius:16px;background:linear-gradient(105deg,rgba(8,22,14,.86),rgba(19,31,24,.72));backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
+  .amrit-feature,.amrit-hero-featurebar .amrit-feature-founder{display:flex;align-items:center;gap:12px;padding:8px 14px;min-width:0;border-right:1px solid rgba(226,232,240,.14)}
+  .amrit-feature-icon{width:42px;height:42px;flex:none;border:1px solid rgba(231,199,127,.46);border-radius:50%;display:grid;place-items:center;color:#e6c47e;font-size:16px;background:rgba(231,199,127,.07)}
+  .amrit-feature b,.amrit-feature-founder b{display:block;color:#fff;font-size:12px;line-height:1.4}
+  .amrit-feature small,.amrit-feature-founder small{display:block;color:#b9c8bd;font-size:9px;line-height:1.5;margin-top:3px}
+  .amrit-hero-featurebar .amrit-feature-founder{border:0}
+  .amrit-feature-founder>i{color:#e4c17b;font-size:22px;flex:none}
+  .amrit-hero-scroll{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);width:38px;height:38px;border:1px solid rgba(231,199,127,.35);border-radius:50%;display:grid;place-items:center;color:#e6c47e!important;text-decoration:none!important;animation:amritHeroScroll 2s ease-in-out infinite}
+  @keyframes amritHeroScroll{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+  @media(max-width:900px){
+    .amrit-horizon-hero{padding:65px 0 82px;background-position:62% center!important}
+    .amrit-hero-inner{grid-template-columns:1fr;gap:30px;width:min(100% - 36px,760px)}
+    .amrit-hero-copy{max-width:720px}
+    .amrit-hero-side{display:none}
+    .amrit-hero-featurebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:16px}
+    .amrit-feature:nth-child(2n){border-right:0}
+    .amrit-feature-founder{grid-column:1/-1;border-top:1px solid rgba(226,232,240,.14)!important;padding-top:14px!important}
+  }
+  @media(max-width:560px){
+    .amrit-horizon-hero{min-height:calc(100svh - 70px);padding:54px 0 76px;background-position:60% center!important}
+    .amrit-hero-inner{width:calc(100% - 34px);gap:24px}
+    .amrit-hero-eyebrow{font-size:8px;letter-spacing:.13em;gap:8px;margin-bottom:19px}
+    .amrit-hero-eyebrow i{width:20px}
+    .amrit-hero-copy h1{font-size:clamp(42px,12vw,58px)!important;line-height:1.04!important;margin-bottom:18px!important}
+    .amrit-hero-description{font-size:14px!important;line-height:1.75!important;margin-bottom:22px!important}
+    .amrit-hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+    .amrit-hero-actions a{width:100%;min-height:52px}
+    .amrit-hero-contact{gap:12px;margin-top:20px;padding-top:15px}
+    .amrit-hero-contact a{font-size:10px}
+    .amrit-hero-featurebar{padding:10px 5px;border-radius:13px}
+    .amrit-feature,.amrit-hero-featurebar .amrit-feature-founder{padding:9px 7px;gap:8px}
+    .amrit-feature-icon{width:34px;height:34px;font-size:13px}
+    .amrit-feature b,.amrit-feature-founder b{font-size:10px}
+    .amrit-feature small,.amrit-feature-founder small{font-size:8px}
+    .amrit-hero-scroll{bottom:12px}
+  }
+  @media(prefers-reduced-motion:reduce){.amrit-hero-scroll{animation:none!important}.amrit-hero-actions a{transition:none!important}}
+</style>
 </head>
 <body class="overflow-x-hidden antialiased">
 <section class="asdg-intro asdg-blueprint-intro" id="asdgIntro" aria-label="Editnex intro">
@@ -1285,110 +1360,52 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-gradient-to-b from-blue-50/60 via-white to-slate-50">
-        <!-- Abstract Background Blobs -->
-        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-300/20 rounded-full blur-3xl -z-10"></div>
-        <div class="absolute -top-10 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-2xl -z-10"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
-                    <div class="hero-studio-label" aria-label="Creative Media World">
-                        <span class="hero-label-spark"><i class="fas fa-sparkles"></i></span>
-                        <span class="hero-label-live" aria-hidden="true"></span>
-                        <span>CREATIVE MEDIA WORLD</span>
-                        <span class="hero-label-divider" aria-hidden="true"></span>
-                        <small>AS Digital Technologies</small>
-                    </div>
-                    
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-                        Transforming Ideas into <span class="gradient-text">Stunning Digital</span> Reality
-                    </h1>
-                    
-                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                        Welcome to <strong class="text-slate-800">AS Digital Technologies</strong>. We craft eye-catching custom Banners, Posters, Social Media Templates, Thumbnails, and high-impact Video Editing tailored to elevate your personal or business brand.
-                    </p>
-
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-xl gradient-blue text-white font-semibold text-center shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-1 transition-all duration-300">
-                            <i class="fas fa-shopping-cart mr-2"></i> Place an Order
-                        </a>
-                        <a href="#gallery" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-slate-700 font-semibold text-center border border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all duration-200">
-                            <i class="fas fa-layer-group mr-2 text-blue-600"></i> View Work Gallery
-                        </a>
-                    </div>
-
-                    <div class="hero-proof-strip" aria-label="Studio strengths">
-                        <span><i class="fas fa-gem"></i> Detail-focused design</span>
-                        <span><i class="fas fa-bullseye"></i> Brand-first visuals</span>
-                        <span><i class="fas fa-bolt"></i> Clear project workflow</span>
-                    </div>
-
-                    <!-- Direct Contact Quick Pill -->
-                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-600 border-t border-slate-200/80">
-                        <a href="tel:9277138739" class="flex items-center gap-2 hover:text-blue-600 transition-colors">
-                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <span class="font-medium">+91 9277138739</span>
-                        </a>
-                        <a href="mailto:asdigitalgraphics6@gmail.com" class="flex items-center gap-2 hover:text-blue-600 transition-colors">
-                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <span class="font-medium">asdigitalgraphics6@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Visual Showcase -->
-                <div class="lg:col-span-5 relative">
-                    <!-- Main Card -->
-                    <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl bg-white p-4 shadow-2xl border border-slate-100 transform lg:rotate-1 hover:rotate-0 transition-transform duration-500">
-                        <div class="relative overflow-hidden rounded-2xl bg-slate-900 aspect-[4/3] flex items-center justify-center group">
-                            <!-- Background Mock Image -->
-                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Graphics Showcase" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-                            <div class="absolute bottom-5 left-5 right-5 text-white space-y-2">
-                                <span class="inline-block px-2.5 py-1 rounded bg-blue-600 text-[10px] font-bold uppercase tracking-wider">Premium Quality</span>
-                                <h3 class="text-lg font-bold">Creative Digital Branding</h3>
-                                <p class="text-xs text-slate-300">Custom Banners, High-converting Templates & Visual Designs</p>
-                            </div>
-
-                            <div class="absolute top-4 right-4 w-10 h-10 rounded-full glass-card flex items-center justify-center text-white text-sm shadow">
-                                <i class="fas fa-crown text-amber-400"></i>
-                            </div>
-                        </div>
-
-                        <!-- Floating Badge 1 -->
-                        <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-white">
-                            <div class="w-12 h-12 rounded-xl gradient-blue flex items-center justify-center text-white text-xl">
-                                <i class="fas fa-check-circle"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-slate-500 uppercase">Satisfied Clients</p>
-                                <p class="text-lg font-extrabold text-slate-800">500+ Projects</p>
-                            </div>
-                        </div>
-
-                        <!-- Floating Badge 2 -->
-                        <div class="absolute -top-6 -right-6 glass-card p-3 rounded-2xl shadow-xl flex items-center gap-2 border border-white">
-                            <div class="flex -space-x-2">
-                                <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center border-2 border-white">AS</div>
-                                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center border-2 border-white">YP</div>
-                            </div>
-                            <span class="text-xs font-bold text-slate-700 pl-1">Founder Led</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section id="home" class="amrit-horizon-hero relative overflow-hidden" aria-label="AS Digital Technologies introduction">
+      <div class="amrit-hero-inner">
+        <div class="amrit-hero-copy">
+          <div class="amrit-hero-eyebrow"><span class="amrit-hero-live"></span> AS DIGITAL TECHNOLOGIES <i></i> CREATIVE DIGITAL STUDIO</div>
+          <h1>Turning Ideas Into <span>Digital Excellence.</span></h1>
+          <p class="amrit-hero-description">We create powerful digital experiences through modern websites, creative graphic design, brand visuals and professional video editing — helping ideas become memorable brands.</p>
+          <div class="amrit-hero-actions">
+            <a href="#booking" class="amrit-hero-primary"><i class="fas fa-paper-plane"></i> Start a Project <i class="fas fa-arrow-right"></i></a>
+            <a href="#gallery" class="amrit-hero-secondary"><i class="fas fa-play-circle"></i> Explore Our Work <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="amrit-hero-contact">
+            <a href="tel:9277138739"><i class="fas fa-phone-alt"></i> +91 9277138739</a>
+            <a href="mailto:asdigitalgraphics6@gmail.com"><i class="fas fa-envelope"></i> asdigitalgraphics6@gmail.com</a>
+          </div>
         </div>
+        <div class="amrit-hero-side">
+          <div class="amrit-hero-side-card">
+            <span class="amrit-side-kicker"><i class="fas fa-crown"></i> FOUNDER LED CREATIVE STUDIO</span>
+            <strong>Design.<br>Develop.<br><em>Deliver.</em></strong>
+            <span class="amrit-side-caption">Creative thinking. Smart technology. Meaningful digital impact.</span>
+            <div class="amrit-side-mark">AS<span>.</span></div>
+          </div>
+        </div>
+        <div class="amrit-hero-featurebar" aria-label="Our capabilities">
+          <div class="amrit-feature">
+            <span class="amrit-feature-icon"><i class="fas fa-laptop-code"></i></span>
+            <span><b>Web Development</b><small>Modern digital experiences</small></span>
+          </div>
+          <div class="amrit-feature">
+            <span class="amrit-feature-icon"><i class="fas fa-pen-nib"></i></span>
+            <span><b>Graphic Design</b><small>Creative brand visuals</small></span>
+          </div>
+          <div class="amrit-feature">
+            <span class="amrit-feature-icon"><i class="fas fa-photo-video"></i></span>
+            <span><b>Video Editing</b><small>Stories that stand out</small></span>
+          </div>
+          <div class="amrit-feature">
+            <span class="amrit-feature-icon"><i class="fas fa-bullseye"></i></span>
+            <span><b>Digital Solutions</b><small>Ideas built for impact</small></span>
+          </div>
+          <div class="amrit-feature-founder">
+            <i class="fas fa-shield-alt"></i><span><b>Founder</b><small>Kunwar Amrit Pratap Singh</small></span>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="amrit-hero-scroll" aria-label="Scroll to learn more"><i class="fas fa-chevron-down"></i></a>
     </section>
 
 
